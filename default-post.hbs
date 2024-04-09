@@ -96,7 +96,6 @@
 
                     {{#if access}}
                         <div class="text">
-                            
                             {{content}}
                             
                             {{#if @member}}
@@ -116,7 +115,9 @@
                         </div>
                         {{/if}}
                     {{else}}
+                        <div class="text">
                         {{> content-cta}}
+                        </div>
                     {{/if}}
 
                     {{#if tags}}
