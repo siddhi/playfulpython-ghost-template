@@ -16,10 +16,10 @@
                     {{/if}}              
                     <div class="social">                        
                         {{#if twitter}}
-                            <a href="{{twitter_url}}" class="twitter translate-effect tooltip" title="{{t 'Follow me on Twitter' }}" target="_blank"><i class="fa fa-twitter"></i></a>
+                            <a href="{{social_url type="twitter"}}" class="twitter translate-effect tooltip" title="{{t 'Follow me on Twitter' }}" target="_blank"><i class="fa fa-twitter"></i></a>
                         {{/if}}
                         {{#if facebook}}
-                            <a href="{{facebook_url}}" class="facebook translate-effect tooltip" title="{{t 'Follow me on Facebook' }}" target="_blank"><i class="fa fa-facebook"></i></a>
+                            <a href="{{social_url type="facebook"}}" class="facebook translate-effect tooltip" title="{{t 'Follow me on Facebook' }}" target="_blank"><i class="fa fa-facebook"></i></a>
                         {{/if}}
                         {{#if website}}
                             <a href="{{website}}" class="website translate-effect tooltip" title="{{t 'Website' }}: {{website}}" target="_blank"><i class="fa fa-globe"></i></a>
