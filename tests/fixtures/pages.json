@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "ai-enhanced-coding",
+    "title": "AI-Enhanced Coding",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "#course",
+      "#homepage-course"
+    ],
+    "custom_excerpt": "Use GitHub Copilot, Cursor and Claude Code to build maintainable features.",
+    "feature_image": "images/chip.svg",
+    "feature_image_alt": "Processor with branching circuit traces",
+    "html": "<p>Use GitHub Copilot, Cursor and Claude Code to build maintainable features.</p><h2>Workshop format</h2><p>2 days of practical exercises and discussion.</p>"
+  },
+  {
+    "slug": "intro-rag",
+    "title": "Introduction to Retrieval Augmented Generation",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "#course",
+      "#homepage-course"
+    ],
+    "custom_excerpt": "Ground a model’s answers in your own documents.",
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>Ground a model’s answers in your own documents.</p><h2>Workshop format</h2><p>1 day of practical exercises and discussion.</p>"
+  },
+  {
+    "slug": "intro-agentic",
+    "title": "Introduction to Agentic Applications",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "#course",
+      "#homepage-course"
+    ],
+    "custom_excerpt": "Build an agent that selects and calls tools.",
+    "feature_image": "images/graph.svg",
+    "feature_image_alt": "Connected nodes in a workflow",
+    "html": "<p>Build an agent that selects and calls tools.</p><h2>Workshop format</h2><p>1 day of practical exercises and discussion.</p>"
+  },
+  {
+    "slug": "rag-deep-dive",
+    "title": "Retrieval Augmented Generation Deep Dive",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "#course"
+    ],
+    "custom_excerpt": "Evaluate retrieval quality on a set of real questions.",
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Evaluate retrieval quality on a set of real questions.</p><h2>Workshop format</h2><p>2 days of practical exercises and discussion.</p>"
+  },
+  {
+    "slug": "agentic-deep-dive",
+    "title": "Agentic Applications Deep Dive",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "#course"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Explore memory, orchestration and agent evaluation.</p><h2>Workshop format</h2><p>2 days of practical exercises and discussion.</p>"
+  },
+  {
+    "slug": "courses",
+    "title": "Courses",
+    "status": "published",
+    "visibility": "public",
+    "tags": [],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Hands-on AI training for engineering teams. At least half the workshop is dedicated to labs and discussion.</p><ul><li><a href=\"/ai-enhanced-coding/\">AI-Enhanced Coding</a></li><li><a href=\"/intro-rag/\">Introduction to Retrieval Augmented Generation</a></li><li><a href=\"/intro-agentic/\">Introduction to Agentic Applications</a></li><li><a href=\"/rag-deep-dive/\">Retrieval Augmented Generation Deep Dive</a></li><li><a href=\"/agentic-deep-dive/\">Agentic Applications Deep Dive</a></li></ul>"
+  },
+  {
+    "slug": "about",
+    "title": "About Playful Python",
+    "status": "published",
+    "visibility": "public",
+    "tags": [],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Siddharta Govindaraj writes about Python and AI at Playful Python, a companion to the YouTube channel of the same name.</p>"
+  }
+]

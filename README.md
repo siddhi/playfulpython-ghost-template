@@ -4,6 +4,22 @@ Welcome to Luno! This guide helps you install, customize, and get the most out o
 
 If you're new to Ghost, you might find the [official Ghost documentation](https://ghost.org/docs/) helpful.
 
+## Homepage browser tests
+
+Run these commands from the theme directory with this theme active in a running
+Ghost development site. Playwright defaults to `http://localhost:2368`.
+Set `GHOST_URL` to use a different test site.
+
+```sh
+npm ci
+npx playwright install chromium --only-shell
+npm test
+```
+
+The read-only smoke test checks the homepage in headless Chromium at five
+viewport widths. Run `npm test -- --project=chromium-390` for one width.
+Failure screenshots and traces are saved under `test-results/`.
+
 ## Installation and Updates
 
 ### Installing the Theme

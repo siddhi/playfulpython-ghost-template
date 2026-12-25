@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "reviewing-ai-code",
+    "title": "Would you merge this AI-generated patch?",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "AI"
+    ],
+    "custom_excerpt": "A small test that catches a convincing but incorrect change.",
+    "feature_image": "images/chip.svg",
+    "feature_image_alt": "Processor with branching circuit traces",
+    "html": "<p>Ask a coding assistant to remove duplicates from a list. A set looks tempting. What happens if the caller expects the original order?</p><h2>Try it in Python</h2><pre><code>items = [3, 1, 3, 2]\nassert list(dict.fromkeys(items)) == [3, 1, 2]</code></pre><p>Keep that assertion in the test suite. Now review the patch against the contract.</p>",
+    "featured": false,
+    "published_at": "2025-05-25T12:00:00.000Z"
+  },
+  {
+    "slug": "deploying-to-serverless-functions",
+    "title": "Python Deployment Patterns - Serverless Functions (Part 1)",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>One of the common questions that is asked is how to deploy your web application to production. In this three part tutorial, we are going to take a look at one of the newer deployment options: Serverless Functions.</p><p>Serverless functions is one of the new ways to deploy cloud based applications. Before we understand serverlesss functions, let us take a moment to understand traditional deployment methods.</p>",
+    "featured": true,
+    "published_at": "2025-05-24T12:00:00.000Z"
+  },
+  {
+    "slug": "retrieval-checks",
+    "title": "Did the retriever find the right page?",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "AI"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Before grading an answer, look at the passages the system found. Choose a question about your installation guide and check whether the results mention the right version.</p>",
+    "featured": false,
+    "published_at": "2025-05-23T12:00:00.000Z"
+  },
+  {
+    "slug": "first-agent",
+    "title": "Building a read-only coding agent",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "AI"
+    ],
+    "custom_excerpt": "Start with one tool and a repository you know.",
+    "feature_image": "images/graph.svg",
+    "feature_image_alt": "Connected nodes in a workflow",
+    "html": "<p>Give the agent a search tool and ask where the application loads its settings. Check the file and line number before adding another tool.</p>",
+    "featured": false,
+    "published_at": "2025-05-22T12:00:00.000Z"
+  },
+  {
+    "slug": "rag-evaluation",
+    "title": "How to tell whether a retrieval augmented generation pipeline can answer questions about your Python project",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "AI"
+    ],
+    "custom_excerpt": "Three questions for a small evaluation set.",
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>Pick one question answered by the README, one that needs two files and one whose answer is missing. Record the expected source for each.</p>",
+    "featured": true,
+    "published_at": "2025-05-21T12:00:00.000Z"
+  },
+  {
+    "slug": "python-lab-pretty-print-python-list",
+    "title": "Python Lab: Pretty Print a list",
+    "status": "published",
+    "visibility": "members",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>A Python Lab exercise for newsletter members.</p><!--members-only--><p>PRIVATE_FIXTURE_python-lab-pretty-print-python-list</p>",
+    "featured": false,
+    "published_at": "2025-05-20T12:00:00.000Z"
+  },
+  {
+    "slug": "environment-tools-hatch",
+    "title": "Environment Tools: Hatch",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Now let us take a look at another tool for managing python environments: Hatch.</p><p>Hatch is primarily used when you want to manage multiple environments for a single codebase.</p>",
+    "featured": false,
+    "published_at": "2025-05-19T12:00:00.000Z"
+  },
+  {
+    "slug": "python-lab-how-to-flatten-a-list",
+    "title": "Python Lab: How to flatten a list",
+    "status": "published",
+    "visibility": "members",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>A Python Lab exercise for newsletter members.</p><!--members-only--><p>PRIVATE_FIXTURE_python-lab-how-to-flatten-a-list</p>",
+    "featured": false,
+    "published_at": "2025-05-18T12:00:00.000Z"
+  },
+  {
+    "slug": "supercharge-your-code-with-the-match-statement",
+    "title": "Supercharge your code with the match statement",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>A little while ago, I had the opportunity to speak at the local Chennai Python user group about how to use the new match statement in python to write much better code. We discuss what the match statement is, how it differs from the switch-case statement in other languages, and how understanding that difference allows us to take advantage of the full power of the statement. We also take a look at some common use cases where the match statement shines.</p><p>If you have never used match before, this presentation will take you from zero to hero.</p>",
+    "featured": false,
+    "published_at": "2025-05-17T12:00:00.000Z"
+  },
+  {
+    "slug": "type-hinting",
+    "title": "Type Hinting: Other Useful Features",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>The previous articles in this series were about some of the bigger concepts that we need to know to make good use of Python's type hinting feature. In this, the final article of the series, we look at some of the smaller features that are really useful to know.</p><p>One of the reasons why Python is so popular is that it's dynamically typed. The very fact that you don't need to specify the types and a variable could potentially refer to different types is what gives the language its flexibility and power.</p>",
+    "featured": true,
+    "published_at": "2025-05-16T12:00:00.000Z"
+  },
+  {
+    "slug": "environment-tools-pyenv",
+    "title": "Environment Tools: pyenv & pipx",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>Before we get into the heavy duty tools, I wanted to mention two tools that are used independently of virtual environments: pyenv and pipx.</p><p>If you have been programming in python for a while, you probably have many projects on your computer. Most likely, each of these projects use different versions of Python. At this point you encounter the first pain point as a developer - how to easily switch versions between projects.</p>",
+    "featured": false,
+    "published_at": "2025-05-15T12:00:00.000Z"
+  },
+  {
+    "slug": "an-overview-of-the-python-packaging-landscape",
+    "title": "The Python environment tools landscape",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Once we start working on more than one python project, the question of creating isolated environment for each project crops up. After all, we don't want any packages that we installed for the first project to impact the second one and vice versa.</p><p>In this article, we will learn about the different requirements that different projects need. Then in followup articles, we will take a look at different tools, what features they provide and how it relates to these requirements.</p>",
+    "featured": false,
+    "published_at": "2025-05-14T12:00:00.000Z"
+  },
+  {
+    "slug": "configuring-neovim-as-a-python-ide",
+    "title": "Configuring NeoVim as a Python IDE",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>The article below has been republished from /home/siddhi with the permission of the author.</p><p>Apart from VSCode and PyCharm, NeoVim (and Vim more generally) is probably the third most popular programming editor / IDE. One reason why developers like NeoVim is that it is very customisable. You can make it behave like a pure text editor, or customise it to a full blown IDE with debugging support and other features.</p>",
+    "featured": false,
+    "published_at": "2025-05-13T12:00:00.000Z"
+  },
+  {
+    "slug": "environment-tools-pipenv",
+    "title": "Environment Tools: Pipenv",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": "images/book.svg",
+    "feature_image_alt": "Open reference book",
+    "html": "<p>In the last few articles we have talked about pyenv, pipx, and pip-tools. Now lets move on to the next tool - Pipenv.</p><p>Like pip-tools, pipenv also mainly focuses on resolving dependencies and creating the lock file. Unlike pip-tools, which requires a pre-existing virtual environment, pipenv also creates and manages the virtual environment.</p>",
+    "featured": false,
+    "published_at": "2025-05-12T12:00:00.000Z"
+  },
+  {
+    "slug": "type-hinting-the-basics",
+    "title": "Type Hinting: The Basics",
+    "status": "published",
+    "visibility": "public",
+    "tags": [
+      "Python"
+    ],
+    "custom_excerpt": null,
+    "feature_image": null,
+    "feature_image_alt": null,
+    "html": "<p>Earlier this month, mypy released version 1.0.</p><p>In case you were not aware, python allows you to specify \"type hints\" whereby, much like in static typed languages, you can declare the data type of a variable. In fact, you may be surprised to know that Python's type hint system is much more expressive and powerful than popular static typed languages like Java!</p>",
+    "featured": false,
+    "published_at": "2025-05-11T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "title": "Playful Python",
+  "description": "Practical Python and AI for developers",
+  "posts_per_page": 12,
+  "newsletter": {
+    "name": "Playful Python"
+  },
+  "tags": [
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "AI",
+      "slug": "ai"
+    },
+    {
+      "name": "#course",
+      "slug": "hash-course"
+    },
+    {
+      "name": "#homepage-course",
+      "slug": "hash-homepage-course"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Latest",
+      "url": "/"
+    },
+    {
+      "label": "Python",
+      "url": "/tag/python/"
+    },
+    {
+      "label": "Artificial Intelligence",
+      "url": "/tag/ai/"
+    },
+    {
+      "label": "AI Training",
+      "url": "/courses/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    }
+  ]
+}

@@ -20,6 +20,7 @@
     "mobile": "assets/screenshots/mobile.jpeg"
   },
   "scripts": {
+    "test": "playwright test",
     "dev": "vite build --watch",
     "build": "vite build"
   },
@@ -32,6 +33,7 @@
   },
   "devDependencies": {
     "@bravobit/icon-font-generator": "^1.1.3",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.19",
     "autoprefixer": "^10.4.23",
     "postcss": "^8.5.6",
