@@ -1,0 +1,85 @@
+:is(.review-post, .review-page) {
+  & .review-name { font-size: clamp(2rem, 9vw, 4rem); padding-block: .75rem; }
+  & .review-article {
+    display: block;
+    max-width: 46rem;
+    padding-block: var(--space) 3rem;
+  }
+  & .review-cover { margin: 0 0 var(--space); }
+  & .review-cover img {
+    display: block;
+    width: 100%;
+    height: clamp(10rem, 32vw, 21rem);
+    object-fit: contain;
+  }
+  & figcaption, & .review-meta, & .review-credits, & table-of-contents {
+    font: 500 clamp(.8125rem, 1.4vw, .875rem)/1.5 var(--ui);
+    color: var(--ink-secondary);
+  }
+  & figcaption { margin-top: .5rem; text-align: center; }
+  & h1 { font-size: clamp(2.25rem, 5vw, 3.625rem); line-height: 1.08; }
+  & .review-article > .review-label { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  & .review-deck { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.41; margin-top: .5rem; }
+  & .review-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-block: 1rem 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  & .review-tools { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  & .review-meta > div:first-child { margin-inline-end: auto; }
+  & :is(.review-meta,.review-credits,figcaption,table-of-contents) a { text-decoration: underline; }
+  & table-of-contents:defined { display: block; margin-bottom: 2rem; }
+  & table-of-contents:not(:defined) { display: none; }
+  & table-of-contents a { display: flex; align-items: center; min-height: 2.75rem; }
+  & table-of-contents [data-active] { color: var(--vermilion); font-weight: 700; }
+  & :is(.review-credits,.review-next,#comments) { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5rem; }
+  & .review-credits p { margin-top: .75rem; }
+  & .review-next a { font-size: 1.5rem; line-height: 1.25; margin-top: .5rem; }
+}
+
+:is(.review-post, .review-page) .review-prose {
+  font: 400 clamp(1.125rem, 2vw, 1.25rem)/1.6 var(--gh-font-body, "Source Serif 4"), Georgia, serif;
+  & > * + * { margin-top: 1.25rem; }
+  & :is(h2,h3,h4) { margin-top: 2.5rem; scroll-margin-top: 1rem; font-family: var(--editorial); }
+  & :first-child:is(h2,h3,h4) { margin-top: 0; }
+  & :is(ul,ol) { list-style: revert; padding-inline-start: 1.5em; }
+  & li + li { margin-top: .5em; }
+  & blockquote { border-inline-start: 3px solid var(--vermilion); padding-inline-start: 1rem; font-style: italic; }
+  & :is(p,li,blockquote,td) a, & > a { color: var(--vermilion); text-decoration: underline; }
+  & :is(pre,code) { font: 400 clamp(.9375rem, 1.6vw, 1rem)/1.5625 ui-monospace, Consolas, monospace; }
+  & .gh-post-upgrade-cta-content { background: var(--paper-deep) !important; color: var(--ink); }
+  & .gh-post-upgrade-cta-content .gh-btn { background: var(--vermilion); color: #fff !important; }
+  & pre, & table { display: block; max-width: 100%; overflow-x: auto; }
+  & pre, & :not(pre) > code { background: var(--paper-deep); color: var(--ink); padding: 1rem; }
+  & :not(pre) > code { padding: .1em .25em; }
+  & pre code { white-space: pre; }
+  & pre code.hljs { display: inline-block; min-width: 100%; padding: 1rem; color: #1b130f; background: #fcf8ef; overflow: visible; }
+  & pre:has(.hljs) { padding: 0; }
+  & .review-copy { color: var(--vermilion); display: block; margin-inline-start: auto; min-height: 2.75rem; }
+  & .review-copy + pre { margin-top: 0; }
+  & :is(th,td) { padding: .5rem .75rem; border-bottom: 1px solid var(--rule); text-align: start; }
+  & :is(img,video,iframe) { max-width: 100%; }
+  & .kg-width-wide, & .kg-width-full {
+    max-width: calc(100vw - 2 * var(--gutter));
+    width: min(64rem, 100vw - 2 * var(--gutter)) !important;
+  }
+  & .kg-width-full { width: calc(100vw - 2 * var(--gutter)) !important; }
+}
+
+.review-page {
+  & .review-article > .review-action { margin-bottom: 1rem; }
+  & :is(h1, .review-deck) + .review-prose {
+    margin-top: var(--space);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space);
+  }
+  /* The legacy paywall fade extends outside the reading column. */
+  & .gh-post-upgrade-cta::before { content: none; }
+  & .review-prose .kg-btn { min-height: 2.75rem; font-family: var(--ui); }
+  & .review-prose .kg-bookmark-content { min-width: 0; }
+}
+.review-page.review-page-wide .review-article { max-width: 75rem; }

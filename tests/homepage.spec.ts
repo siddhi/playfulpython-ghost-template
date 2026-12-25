@@ -16,3 +16,79 @@ test('homepage serves the theme and fits the viewport', async ({ page }) => {
   }));
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 });
+
+test('Sunday Review columns follow the viewport without scripts', async ({ browser }, testInfo) => {
+  const viewport = testInfo.project.use.viewport!;
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport });
+  try {
+    const page = await context.newPage();
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('.review-stories')).toHaveCSS('display', 'grid');
+    for (const selector of ['.review-stories > *', '.review-courses > article', '.review-topics > section']) {
+      const boxes = await page.locator(selector).evaluateAll(items =>
+        items.map(item => item.getBoundingClientRect().toJSON())
+      );
+      if (boxes.length < 2) continue;
+      const [first, second] = boxes;
+      if (viewport.width < 768) {
+        expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+      } else {
+        expect(second.top).toBeCloseTo(first.top);
+        expect(second.left).toBeGreaterThanOrEqual(first.right);
+      }
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('homepage respects saved scheme and follows system changes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const scheme of ['light', 'dark', 'system']) {
+    await page.goto('/?color-scheme=' + scheme, { waitUntil: 'domcontentloaded' });
+    const review = page.locator('.sunday-review');
+    const light = 'rgb(252, 248, 239)';
+    await expect(review).toHaveCSS('background-color', scheme === 'light' ? light : 'rgb(27, 21, 18)');
+    if (scheme === 'system') {
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expect(review).toHaveCSS('background-color', light);
+    }
+    expect(await page.evaluate(() => sessionStorage.getItem('color-scheme'))).toBe(scheme);
+  }
+});
+
+test('navigation switches between full links and a keyboard-accessible mobile menu', async ({ page, viewport }) => {
+
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const toggle = page.locator('.review-toggle');
+  const menu = page.locator('#review-menu');
+  if (viewport && viewport.width >= 768) {
+    await expect(toggle).toBeHidden();
+    await expect(menu.locator('a').first()).toBeVisible();
+    return;
+  }
+  await expect(toggle).toBeVisible();
+  await expect(menu).toBeHidden();
+  await expect(page.locator('.review-nav a[href="/courses/"]')).toBeVisible();
+  await expect(page.locator('.review-nav .review-action')).toBeVisible();
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Tab');
+  await expect(menu.locator('a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('server-rendered cover, digest and archive contain distinct stories', async ({ request }) => {
+  const response = await request.get('/');
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).not.toContain('PRIVATE_FIXTURE_');
+  const main = html.split('<main id="site-main">')[1].split('</main>')[0];
+  const stories = Array.from(main.matchAll(/<(?:h1|h3|li)><a href="([^"]+)"/g), match => match[1]);
+  expect(new Set(stories).size).toBe(stories.length);
+});

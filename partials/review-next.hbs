@@ -1,0 +1,22 @@
+{{!-- A single tagged destination wins. Fall back to one same-topic article. --}}
+{{#get "pages" filter="tag:hash-next-{{slug}}+tag:hash-course+visibility:public" limit="2" as |courses|}}
+  {{#match courses.length 1}}
+    {{#foreach courses}}{{> "review-next-link" label=(t "Related workshop")}}{{/foreach}}
+  {{else}}
+    {{#with ../this}}
+      {{#get "posts" filter="tag:hash-next-{{slug}}+id:-{{id}}" limit="2" as |lessons|}}
+        {{#match lessons.length 1}}
+          {{#foreach lessons}}{{> "review-next-link" label=(t "Next lesson")}}{{/foreach}}
+        {{else}}
+          {{#with ../this}}
+            {{#if primary_tag}}
+              {{#get "posts" filter="tag:{{primary_tag.slug}}+id:-{{id}}" limit="1"}}
+                {{#foreach posts}}{{> "review-next-link" label=(t "More on this topic")}}{{/foreach}}
+              {{/get}}
+            {{/if}}
+          {{/with}}
+        {{/match}}
+      {{/get}}
+    {{/with}}
+  {{/match}}
+{{/get}}

@@ -1,0 +1,12 @@
+  <footer class="review-width" data-footer>
+    {{#if @custom.show_color_scheme_switcher}}
+      <button type="button" data-color-scheme-toggle>{{t "Toggle color scheme"}}</button>
+    {{/if}}
+    {{navigation type="secondary"}}
+    <social-icons aria-label="{{t "Social links"}}"></social-icons>
+    {{#if @custom.copyright_text}}
+      {{{@custom.copyright_text}}}
+    {{else}}
+      &copy; {{date format="YYYY"}} {{@site.title}} · {{t "Published with"}} <a href="https://ghost.org">Ghost</a>
+    {{/if}}
+  </footer>

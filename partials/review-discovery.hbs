@@ -1,0 +1,11 @@
+{{!-- Select stories outside the cover and digest. Request a second AI result
+      in case the first one is also the chosen Python story. --}}
+{{#with this as |edition|}}
+  {{#get "posts" order="featured desc,published_at desc" limit="1" include="tags" as |cover|}}
+    {{#foreach cover}}
+      {{#get "posts" filter="id:-{{id}}" order="published_at desc" limit="3" include="tags" as |digest|}}
+        {{> "review-topic-selection" edition=edition omit=(concat cover.[0].id digest.[0].id digest.[1].id digest.[2].id separator=",")}}
+      {{/get}}
+    {{/foreach}}
+  {{/get}}
+{{/with}}

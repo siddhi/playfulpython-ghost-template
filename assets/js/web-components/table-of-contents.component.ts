@@ -138,7 +138,7 @@ export class TableOfContentsComponent extends HTMLElement {
     if (targetId) {
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetElement.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
 
         // Update URL without jumping
         history.pushState(null, '', `#${targetId}`);

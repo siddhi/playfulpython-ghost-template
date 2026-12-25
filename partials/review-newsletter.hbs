@@ -1,0 +1,44 @@
+<section id="newsletter" class="review-width">
+  {{#match @site.members_signup_access "all"}}
+    {{#if @member}}
+      <div>
+        <h2>{{t "Newsletter"}}</h2>
+        {{#get "posts" filter="tag:newsletter" order="published_at desc" limit="1"}}
+          {{#foreach posts}}
+            <div hidden data-review-issue="{{@custom.homepage_newsletter}}">
+              <a class="review-action" href="{{url}}">{{t "Latest issue"}} — {{title}}</a>
+            </div>
+          {{/foreach}}
+        {{/get}}
+      </div>
+      <a class="review-action" href="#/portal/account/newsletters">{{t "Newsletter preferences"}}</a>
+    {{else}}
+      <div>
+        <h2>{{t "A letter from Siddharta"}}</h2>
+        <p>{{t "Python lessons and AI experiments in your inbox."}}</p>
+      </div>
+      {{#if @site.members_enabled}}
+        {{#get "newsletters"}}
+          {{#foreach newsletters}}
+            {{#match name @custom.homepage_newsletter}}
+              <form data-members-form="subscribe">
+                <input type="hidden" data-members-newsletter value="{{name}}">
+                <label class="sr-only" for="review-email">{{t "Email address"}}</label>
+                <input id="review-email" data-members-email type="email" autocomplete="email" required placeholder="{{t "Email address"}}">
+                <button type="submit">
+                  <span data-content="default">{{t "Subscribe"}} <span aria-hidden="true">→</span></span>
+                  <span data-content="loading">{{t "Subscribing…"}}</span>
+                </button>
+                <p data-content="success" role="status">{{t "Check your inbox to confirm your subscription."}}</p>
+                <p data-content="error" role="alert">{{t "We couldn’t send the confirmation. Check your address and try again."}}</p>
+              </form>
+            {{/match}}
+          {{/foreach}}
+        {{/get}}
+      {{/if}}
+    {{/if}}
+  {{else}}
+    <h2>{{t "Browse past articles"}}</h2>
+    <a class="review-action" href="/#archive">{{t "From the archive"}} <span aria-hidden="true">→</span></a>
+  {{/match}}
+</section>

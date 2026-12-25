@@ -1,0 +1,12 @@
+<div class="review-meta">
+  <div>
+    {{authors}}
+    <div><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time> · {{reading_time}}
+      {{#has tag="#revised"}} · {{t "Updated"}} {{date updated_at format="MMMM D, YYYY"}}{{/has}}
+    </div>
+  </div>
+  <div class="review-tools">
+    <a href="#share" class="review-action">{{t "Share"}}</a>
+    {{#if access}}{{#if comments}}<a href="#comments" class="review-action">{{t "Jump to comments"}}</a>{{/if}}{{/if}}
+  </div>
+</div>

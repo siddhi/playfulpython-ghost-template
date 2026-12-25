@@ -5,7 +5,7 @@
   Includes hover states and disabled styles.
 */
 
-button:not(.kg-video-card button, .kg-audio-card button, .kg-toggle-card-icon), 
+button:not(.sunday-review button, .kg-video-card button, .kg-audio-card button, .kg-toggle-card-icon),
 .button,
 .kg-btn,
 .gh-post-upgrade-cta .gh-post-upgrade-cta-content a.gh-btn,

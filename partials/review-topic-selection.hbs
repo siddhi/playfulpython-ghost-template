@@ -1,0 +1,9 @@
+{{#get "posts" filter=(concat "tag:python+id:-[" omit "]") limit="1" as |python|}}
+  {{#get "posts" filter=(concat "tag:ai+id:-[" ../omit "]") limit="2" as |ai|}}
+    {{#match python.[0].id ai.[0].id}}
+      {{> "review-archive" python=python.[0] ai=ai.[1] omit=../../omit edition=../../edition}}
+    {{else}}
+      {{> "review-archive" python=python.[0] ai=ai.[0] omit=../../omit edition=../../edition}}
+    {{/match}}
+  {{/get}}
+{{/get}}

@@ -18,6 +18,10 @@
     <a href="{{page_url next}}" data-pagination-next hidden></a>
     
     {{#unless infinite}}
+      <noscript>
+        <style>[data-pagination-load-more] { display: none; }</style>
+        <a class="button" href="{{page_url next}}">{{t "Older posts"}}</a>
+      </noscript>
       <div class="button group {{action_class}}" role="button" data-pagination-load-more>
         {{t "Load More"}}
         <span class="mt-0.5 text-xs -mr-1 opacity-0 max-w-0 group-hover:max-w-3 group-hover:opacity-100 transition-all duration-300 ease-out-cubic translate-x-0.5 group-hover:translate-x-0 group-hover:mr-0" data-icon="arrow_right"></span>

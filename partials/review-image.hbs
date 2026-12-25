@@ -1,0 +1,19 @@
+{{!-- SVGs scale directly. Reserve the editorial frame and contain other ratios. --}}
+<img
+  src="{{img_url feature_image}}"
+  {{#match feature_image "~" ".svg"}}
+  {{else}}
+    srcset="{{img_url feature_image size="s"}} 320w,
+            {{img_url feature_image size="m"}} 600w,
+            {{img_url feature_image size="l"}} 960w,
+            {{img_url feature_image size="xl"}} 1200w,
+            {{img_url feature_image size="xxl"}} 2000w"
+    sizes="{{#if lead}}(min-width: 1280px) 800px, (min-width: 768px) 64vw, 100vw{{else}}auto, (min-width: 768px) 33vw, 100vw{{/if}}"
+  {{/match}}
+  {{#if lead}}
+    width="1200" height="400" fetchpriority="high"
+  {{else}}
+    width="600" height="400" loading="lazy"
+  {{/if}}
+  alt="{{feature_image_alt}}"
+>

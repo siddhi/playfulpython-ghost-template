@@ -1,3 +1,4 @@
+import './review-code';
 /*
   Main Entry
   ---------
@@ -5,6 +6,8 @@
   Loads and configures all site features.
 */
 
+import './review-menu';
+import './review-signup';
 import reframe from "reframe.js";
 
 import './web-components/svg-icon.component';

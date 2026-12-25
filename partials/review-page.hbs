@@ -1,0 +1,16 @@
+<div class="sunday-review review-page{{#if wide}} review-page-wide{{/if}}">
+  {{#post}}
+    {{> "review-header" locked=true}}
+    <main id="site-main">
+      <article class="review-width review-article {{post_class}}">
+        {{#has tag="#course"}}
+          <a class="review-action" href="/courses/"><span aria-hidden="true">←</span>&nbsp;{{t "View all courses"}}</a>
+        {{/has}}
+        {{> "review-title"}}
+        {{> "review-content"}}
+      </article>
+    </main>
+  {{/post}}
+  {{> "review-footer"}}
+</div>
+{{#if @custom.show_scroll_indicator}}<scroll-indicator icon="arrow_up"></scroll-indicator>{{/if}}

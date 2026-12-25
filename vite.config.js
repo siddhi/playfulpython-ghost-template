@@ -83,6 +83,7 @@ async function generateIconFont() {
 }
 
 export default defineConfig({
+  base: "./",
   build: {
     outDir: "assets/build",
     assetsDir: ".",

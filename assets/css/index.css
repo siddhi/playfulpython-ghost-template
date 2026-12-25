@@ -3,6 +3,8 @@
 @import "@blossom-carousel/core/style.css";
 
 @import "./variables.css";
+@import "./components/sunday-review.css";
+@import "./components/review-post.css";
 @import "./base/tailwind-utilities.css";
 
 

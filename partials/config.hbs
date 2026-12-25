@@ -4,11 +4,11 @@
   Global configuration variables and theme settings.
 --}}
 
-{{!-- Load fonts from Bunny Fonts --}}
+{{^is "home"}}
 <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.heading_font}}&display=swap">
 <link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.body_font}}&display=swap">
-
+{{/is}}
 
 {{!-- Set theme CSS variables --}}
 <style>
@@ -53,22 +53,3 @@
     }
   }
 </script>
-
-{{!-- Set order of featured tags like they appear in settings --}}
-{{#if @custom.featured_tags}}
-  <script>
-    const featuredTags = ("{{@custom.featured_tags}}").split(',');
-
-    const featuredStyles = featuredTags.map((tag, index) => {
-      return `
-        [data-featured-tag="${tag.trim()}"] {
-          order: ${index + 1};
-        }
-      `;
-    }).join('');
-
-    const style = document.createElement('style');
-    style.textContent = featuredStyles;
-    document.head.appendChild(style);
-  </script>
-{{/if}}

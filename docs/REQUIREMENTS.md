@@ -103,3 +103,13 @@ The milestone is complete when the following checks pass in Ghost.
 - [ ] The editor workflow and site-specific settings are documented, and desktop and mobile previews are available for review before release.
 
 Before launch, verify the actual newsletter, topic URLs, archive route, catalog links and initial course selection in the target Ghost installation. The mockup supplies examples, not production configuration.
+
+---
+
+## Post page requirements
+
+### Headline and feature image
+
+On the default post page, place the feature image at the top of the article, followed by its optional caption and then the headline on a solid page background. No part of the headline may overlap the image at any viewport width or zoom level. Let long headlines wrap naturally below the image. If there is no feature image, start with the headline and leave no empty image space.
+
+- [ ] Verify that a multiline headline stays fully below light, dark and visually busy feature images at all five test widths and at 200% zoom.
