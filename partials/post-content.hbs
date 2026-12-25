@@ -1,0 +1,70 @@
+{{!--
+  Post Content
+  -----------
+  Main  template for single post view.
+  Includes content, author info, comments section,
+  and related posts.
+
+  Parameters:
+  - class: Additional classes for the main element
+--}}
+
+<article class="post-content mb-0 {{class}}">
+  <div class="post-body prose" data-content>
+    {{content}}
+  </div>
+
+  {{#if access}}
+    {{#is 'post'}}
+      <div class="flex gap-4 justify-between items-center -mb-4">
+        <div class="sm:hidden text-lg font-semibold">{{t "Share this article"}}</div>
+        <a
+          href="#share"
+          class="flex items-center px-4 gap-2 py-2 bg-page-alt hover:bg-accent/10 text-content-alt hover:text-accent rounded-full transition-all duration-200 font-semibold text-sm h-9"
+          title="{{t "Share this article"}}"
+          aria-label="{{t "Share this article"}}">
+          <div data-icon="share" class="scale-115 font-thin -mx-1 -mt-0.5"></div>
+          {{t "Share"}}
+        </a>
+
+        {{#if tags}}
+          <div class="hidden sm:flex items-center gap-2 ">
+            {{#foreach tags limit="3"}}
+              <a href="{{url}}" class="flex items-center shrink-0 px-4 py-2 rounded-full text-xs font-semibold min-w-14 text-center transition-all duration-200 whitespace-nowrap h-9 bg-page-alt hover:bg-accent/10">{{name}}</a>
+            {{/foreach}}
+          </div>
+        {{/if}}
+      </div>
+      <p class="-mb-4 pt-4 border-t text-lg font-semibold">{{t "Written by"}}</p>
+      <div class="flex flex-col gap-6">
+        {{#foreach authors}}
+          <div class="flex items-center gap-6">
+            <a href="{{url}}" class="shrink-0 hover:-translate-y-0.5 transition-all duration-200" aria-label="{{name}}">
+              {{#if profile_image}}
+                <img src="{{profile_image}}" alt="{{name}}" class="w-28 h-28 rounded-full object-cover ring-3 ring-offset-3 ring-content-alt/5 ring-offset-transparent">
+              {{else}}
+                <div class="w-28 h-28 rounded-full bg-page-alt ring-3 ring-offset-3 ring-content-alt/5 ring-offset-transparent"></div>
+              {{/if}}
+            </a>
+
+            <div class="flex flex-col gap-1 max-w-xl">
+              <a href="{{url}}" class="hover:underline font-semibold">{{name}}</a>
+              <div class="text-sm text-muted line-clamp-2">{{bio}}</div>
+              <div class="flex flex-1 items-center gap-2 text-sm mt-0.5">
+                  {{> "author-social-links" itemClass="flex items-center justify-center text-content-alt hover:text-accent w-7 h-7 text-xs bg-page-alt rounded-lg hover:bg-accent/10 transition-all duration-200"}}
+                </div>
+            </div>
+            
+          </div>
+        {{/foreach}}
+      </div>
+      {{#if comments}}
+        <div id="comments" class="p-4 mt-2 bg-page-alt rounded-2xl">
+          {{comments title="" count=false}}
+        </div>
+      {{/if}}
+    {{/is}}
+  {{/if}}
+</article>
+
+

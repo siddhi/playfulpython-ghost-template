@@ -1,0 +1,110 @@
+{{!--
+  Post Card
+  ---------
+  Flexible post card component for displaying a single post.
+  All styling is controlled via Tailwind v4 class parameters.
+
+  Parameters:
+  * imageClass: Classes for the feature image wrapper
+  * contentClass: Classes for the content section
+  * headerClass: Classes for the header section
+  * tagClass: Classes for tag/private icon elements
+  * titleClass: Classes for the title
+  * excerptClass: Classes for the excerpt
+  * footerClass: Classes for the footer
+  * class: Additional CSS classes for the card container
+  * attrs: Additional HTML attributes for the card container
+  * style: Inline CSS styles
+
+  Context:
+  Expects to be called within a Ghost post context.
+
+  Usage:
+  {{> "post-card"}} - Default card with overlaid tags
+  {{> "post-card" class="aspect-(--post-card-image-aspect-ratio)" imageClass="absolute w-full h-full" contentClass="absolute inset-0"}} - Cover layout
+--}}
+
+<article
+  {{attrs}}
+  data-post-id="{{id}}"
+  style="--hover-bg-color:{{#if primary_tag.accent_color}}color-mix(in srgb, {{primary_tag.accent_color}} 10%, transparent 90%);{{else}}var(--color-page-alt);{{/if}} {{#if style}}{{style}}{{/if}}"
+  class="
+    post-card group relative z-0 flex flex-col [--post-card-roundness:calc(var(--radius-card)*2)]
+    before:absolute before:-inset-3 before:rounded-(--post-card-roundness) before:content-[''] before:bg-(--hover-bg-color) before:opacity-0 before:scale-95 before:transition-all before:-z-10 before:duration-240 before:ease-out-quad hover:before:opacity-100 hover:before:scale-100
+    {{^feature_image}}p-6 bg-page-alt rounded-card justify-center hover:bg-transparent transition-all duration-240 ease-out-quad{{/feature_image}}
+    {{class}}
+  ">
+
+  {{!-- Feature Image --}}
+  {{#if feature_image}}
+    {{> "feature-image"
+      class=(concat "post-card-image w-full aspect-(--post-card-image-aspect-ratio) rounded-card overflow-hidden object-cover " imageClass)
+      img_class="group-hover:scale-102 transition-all duration-230 ease-out-quad"
+      caption_class="hidden"
+      href=url
+      aria_label=(concat "Read: " title)}}
+  {{/if}}
+
+  {{!-- Cover Link --}}
+  <a href="{{url}}" class="absolute inset-0 z-0" aria-label="Read: {{title}}"></a>
+
+  {{!-- Content --}}
+  <div class="post-card-content flex flex-col {{contentClass}}">
+
+    {{!-- Header with Tag/Private Icon --}}
+    <div class="post-card-meta flex items-center gap-2 mb-2 min-h-7
+      {{#if feature_image}}-mt-9 mb-5 mx-3 relative z-10{{/if}}
+      {{headerClass}}">
+
+      {{#if primary_tag}}
+        <a href="{{primary_tag.url}}" class="post-card__tag flex items-center w-fit rounded-full px-3 py-1.5 text-[10px] font-semibold tracking-wide transition-colors duration-300
+          bg-black/35 backdrop-blur-sm text-white shadow-[0_0_0_2px_rgba(255,255,255,0.1)] hover:bg-black/50 hover:opacity-100
+          {{tagClass}}">
+          {{primary_tag.name}}
+        </a>
+      {{/if}}
+
+      {{#unless access}}
+        <div class="post-card-private-icon flex items-center w-fit rounded-full p-1.5 aspect-square text-[10px] font-normal transition-colors duration-300
+          {{#if feature_image}}bg-black/35 backdrop-blur-sm text-white shadow-[0_0_0_2px_rgba(255,255,255,0.1)] hover:bg-black/50 hover:opacity-100{{else}}bg-page-alt text-content hover:opacity-80{{/if}}
+          {{tagClass}}"
+          data-icon="lock"></div>
+      {{/unless}}
+    </div>
+
+    {{!-- Title --}}
+    <h2 class="post-card-title text-xl leading-snug font-semibold line-clamp-2 {{titleClass}}">
+      <a href="{{url}}">{{title}}</a>
+    </h2>
+
+    {{!-- Excerpt --}}
+    <a href="{{url}}" class="post-card-excerpt line-clamp-3 text-sm leading-normal mt-2 opacity-95 {{excerptClass}}">
+      {{#if custom_excerpt}}
+        {{custom_excerpt}}
+      {{else}}
+        {{excerpt words="120"}}
+      {{/if}}
+    </a>
+
+    {{!-- Footer --}}
+    <footer class="flex items-center gap-1.5 mt-2 text-xs {{footerClass}}">
+      {{#primary_author}}
+        <div class="post-card-author flex items-center gap-2">
+          {{#if profile_image}}
+            <img src="{{profile_image}}" alt="{{name}}" class="post-card-author-image w-7 h-7 rounded-full object-cover">
+          {{else}}
+            <div class="flex items-center justify-center w-7 h-7 rounded-full bg-page-alt text-gray-600 text-shadow-none border border-stroke/75">
+              <div class="text-0 first-letter:text-base font-medium">{{name}}</div>
+            </div>
+          {{/if}}
+          <a href="{{url}}" class="post-card-author-name opacity-80 hover:underline">{{name}}</a>
+        </div>
+        <span class="text-[0.75em] opacity-65">•</span>
+      {{/primary_author}}
+      <time class="opacity-80" datetime="{{date format="YYYY-MM-DD"}}">
+        <span>{{date format="MMMM DD, YYYY" timeago="true"}}</span>
+        <span class="hidden">{{date format="MMM DD, YYYY"}}</span>
+      </time>
+    </footer>
+  </div>
+</article>

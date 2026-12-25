@@ -1,0 +1,38 @@
+/*
+  Tooltip Component
+  ----------------
+  Styles for the tooltip component.
+*/
+
+tooltip-component[arrow="true"] > [slot="content"]::after {
+  content: '';
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  top: var(--arrow-top);
+  inset-inline-start: var(--arrow-left);
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: inherit;
+  border: inherit;
+}
+
+tooltip-component[data-arrow-direction="top"] > [slot="content"]::after {
+  border-top: none;
+  border-inline-start: none;
+}
+tooltip-component[data-arrow-direction="bottom"] > [slot="content"]::after {
+  border-bottom: none;
+  border-inline-end: none;
+}
+tooltip-component[data-arrow-direction="left"] > [slot="content"]::after {
+  border-bottom: none;
+  border-inline-start: none;
+}
+tooltip-component[data-arrow-direction="right"] > [slot="content"]::after {
+  border-top: none;
+  border-inline-end: none;
+}
+
+tooltip-component:not([data-ready="true"]) > [slot="content"] {
+  display: none;
+}

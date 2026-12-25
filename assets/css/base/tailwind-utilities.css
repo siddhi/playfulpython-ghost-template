@@ -1,0 +1,6 @@
+/* Custom Tailwind Utilities */
+
+@utility text-0 {
+  font-size: 0;
+}
+

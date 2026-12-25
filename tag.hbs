@@ -1,41 +1,30 @@
+{{!--
+  Tag archive page displaying posts filtered by tag.
+--}}
+
 {{!< default}}
 
-<main id="archives" class="main">
 
-    <div class="grid-container">
+{{#tag}}
+  <section class="flex flex-col md:flex-row items-center gap-6 md:gap-10 py-6 mb-4">
+    {{#if feature_image}}
+      <img src="{{img_url feature_image size="s"}}" alt="{{name}}" class="w-48 h-48 bg-page-alt object-cover rounded-full ring-4 ring-offset-4 ring-content-alt/5 ring-offset-transparent shrink-0"/>
+    {{/if}}
 
-        {{#tag}}
-
-            <div class="tag-description section">
-                <div class="left grid-35 tablet-grid-45 np-mobile">
-                    <h1 class="title large fw-semibold no-margin ctag-{{slug}}">{{name}}</h1>
-                    <div class="total">{{plural ../pagination.total empty=(t "0  Articles") singular=(t "1 Article") plural=(t "% Articles")}}</div>
-                    <div class="epcl-decoration-counter">{{../pagination.total}}</div>
-                </div>
-                {{#if description}}
-                    <div class="right grid-65 tablet-grid-55 np-tablet np-mobile">
-                        <p>{{description}}</p>
-                    </div>
-                {{/if}}
-                <div class="clear"></div>
-            </div>
-         
-        {{/tag}}
-
+    <div class="relative flex flex-col gap-4">
+      <h1 class="text-center md:text-left">{{name}}</h1>
+      {{#if description}}
+        <p class="max-w-lg text-sm  text-center md:text-left">{{description}}</p>
+      {{/if}}
     </div>
+  </section>
+  {{> "tags-filters-list" active_slug=slug}}
+{{/tag}}
 
-    <div class="grid-container {{#match @custom.archives_layout "Masonry"}}grid-large{{/match}}">
-        <div class="epcl-row">
-            <!-- start: .content-wrapper -->
-            <div class="content-wrapper content">      
-                {{#match @custom.archives_layout "Masonry"}}
-                    {{> home-blocks/grid-posts}}
-                {{else}}
-                    {{> home-blocks/classic-posts}}
-                {{/match}}                 
-            </div>
-            <!-- end: .content-wrapper -->
-        </div>
-    </div>
+<hr class="mb-6 sm:mb-8"/>
 
-</main>
+{{> "loop" attrs="data-posts"}}
+
+<div class="hidden">
+  {{pagination infinite=true}}
+</div>

@@ -1,0 +1,67 @@
+{{!--
+  Post Meta
+  ----------
+  Post meta information including authors, publishing date, reading time, and actions.
+
+  Features:
+  - Author avatars and names with links
+  - Publishing date and reading time
+  - Share button that opens a dialog with sharing options (see post-share.hbs)
+  - Comments button (if comments are enabled)
+
+  Parameters:
+  * class: Additional CSS classes for the meta section
+--}}
+
+<div class="flex items-center justify-between {{class}}">
+  <div class="flex items-center">
+    <div class="flex items-center flex-shrink-0">
+      {{#foreach authors}}
+        {{#if profile_image}}
+          <a href="{{url}}" class="min-w-12 min-h-12 hover:-translate-y-0.5 transition-all duration-200 last:mr-4">
+            <img src="{{profile_image}}" alt="{{name}}" class="w-12 h-12 rounded-full object-cover border-page-alt border {{#unless @first}}-ml-2{{/unless}}">
+          </a>
+        {{/if}}
+      {{/foreach}}
+    </div>
+    <div class="flex flex-col">
+      <div class="leading-1">
+        {{#foreach authors}}
+          <a href="{{url}}" class="text-sm font-semibold hover:underline">{{name}}</a>{{#unless @last}}, {{/unless}}
+        {{/foreach}}
+      </div>
+      <div class="text-xs opacity-80">
+        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM DD, YYYY"}}</time>
+        – {{reading_time}}
+      </div>
+    </div>
+  </div>
+
+  {{!-- Actions on the right --}}
+  <div class="flex-shrink-0 flex items-center gap-2">
+    {{!-- Share button --}}
+    <a
+      href="#share"
+      class="flex items-center px-4 gap-2 py-2 bg-page-alt hover:bg-accent/10 text-content-alt hover:text-accent rounded-full transition-all duration-200 font-semibold text-sm"
+      title="{{t "Share this article"}}"
+      aria-label="{{t "Share this article"}}">
+      <div data-icon="share" class="scale-115 font-thin -mx-1 -mt-0.5"></div>
+      {{t "Share"}}
+    </a>
+
+    {{!-- Share Dialog --}}
+    {{> "post-share"}}
+
+    {{!-- Comments button --}}
+    {{#if comments}}
+      <a
+        href="#comments"
+        class="flex items-center gap-2 px-4 py-2 bg-page-alt hover:bg-accent/10 text-content-alt hover:text-accent rounded-full transition-all duration-200 font-semibold text-sm"
+        title="{{t "Jump to comments"}}"
+        aria-label="{{t "Jump to comments"}}">
+        <div data-icon="comment" class="scale-90 font-thin -mx-1 mt-0.5"></div>
+        {{comment_count empty="0"}}
+      </a>
+    {{/if}}
+  </div>
+</div>

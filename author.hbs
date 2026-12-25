@@ -1,34 +1,35 @@
+{{!--
+  Author profile page displaying author information and their posts.
+--}}
+
 {{!< default}}
 
-<main id="archives" class="main">
+{{#author}}
+  <section class="flex flex-col md:flex-row items-center gap-6 md:gap-10 py-6 mb-4">
+    {{#if profile_image}}
+      <img src="{{profile_image}}" alt="{{name}}" class="w-48 h-48 bg-page-alt object-cover rounded-full ring-4 ring-offset-4 ring-content-alt/5 ring-offset-transparent shrink-0"/>
+    {{/if}}
 
-    <!-- start: .content-wrapper -->
-    <div class="content-wrapper">
-    
-        {{#author}}
-            <div class="grid-container">
-                {{> author-box }}
-            </div>
-        {{/author}}
-        
-        <div class="clear"></div>
-    
-    </div>
-    <!-- end: .content-wrapper -->
+    <div class="relative flex flex-col gap-4">
+      <h1 class="text-center md:text-left">{{name}}</h1>
 
-    <div class="grid-container {{#match @custom.archives_layout "Masonry"}}grid-large{{/match}}">
-        <div class="epcl-row">
-            <!-- start: .content-wrapper -->
-            <div class="content-wrapper">      
-                {{#match @custom.archives_layout "Masonry"}}
-                    {{> home-blocks/grid-posts}}
-                {{else}}
-                    {{> home-blocks/classic-posts}}
-                {{/match}}                 
-            </div>
-            <!-- end: .content-wrapper -->
+      {{#if bio}}
+        <p class="max-w-lg text-sm text-center md:text-left">{{bio}}</p>
+      {{/if}}
+
+      {{#if (concat website facebook twitter instagram tiktok youtube linkedin threads bluesky mastodon)}}
+        <div class="flex items-center gap-2 justify-center md:justify-start">
+          {{> "author-social-links" itemClass="flex items-center justify-center text-content-alt hover:text-accent w-8 h-8 text-sm bg-page-alt rounded-lg hover:bg-accent/10 transition-all duration-200" }}
         </div>
+      {{/if}}
     </div>
+  </section>
+{{/author}}
 
+<hr class="mb-6 sm:mb-8"/>
 
-</main>
+{{> "loop" attrs="data-posts"}}
+
+<div class="hidden">
+  {{pagination infinite=true}}
+</div>

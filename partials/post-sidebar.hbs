@@ -1,0 +1,85 @@
+{{!--
+  Post Sidebar
+  ------------
+  Sidebar with table of contents and related posts.
+
+  Parameters:
+  * class: Additional CSS classes for the sidebar element
+  * postsListClass: Additional CSS classes for the related posts list
+--}}
+
+<div class="max-w-(--post-content-max-width) w-full min-w-80 flex-1 {{class}}">
+  <div class="flex flex-col gap-4 sticky top-0 lg:pt-4 max-lg:-mt-8">
+    {{!-- Table of Contents - only if post has #table-of-content tag --}}
+    {{#has tag="#table-of-content"}}
+      <table-of-contents
+        class="mb-12 max-lg:hidden"
+        list-class="list-none"
+        h2-class="block py-1.5 pl-5 text-sm text-content-alt font-medium hover:text-content-muted transition-colors duration-200 no-underline border-l hover:border-content-muted [&[data-active]]:text-accent [&[data-active]]:border-accent"
+        h3-class="block py-1.5 pl-8 text-sm text-content hover:text-content-muted transition-colors duration-200 no-underline border-l hover:border-content-muted [&[data-active]]:text-accent [&[data-active]]:border-accent">
+        <h3 class="text-base font-semibold text-content flex items-center gap-2 -ml-0.5 mb-2">
+          <span data-icon="menu" class="text-content-muted text-xs opacity-80 -mr-0.5"></span>
+          On this page
+        </h3>
+      </table-of-contents>
+    {{/has}}
+    <h3 class="text-xl font-heading lg:text-lg lg:font-semibold">{{t "What's Next?"}}</h3>
+    <div class="related-posts-list flex flex-col gap-6 max-lg:[&>*:nth-child(n+5)]:hidden lg:[&>*:nth-child(n+7)]:hidden {{postsListClass}}" data-posts>
+      {{!-- Next post --}}
+      {{#next_post}}
+        {{> "post-card"
+          class="@container !flex-row-reverse gap-3"
+          imageClass="!max-w-30 !max-h-24 !w-full !h-full shrink-0 @max-[18rem]:hidden "
+          headerClass="!hidden"
+          contentClass="!py-0"
+          titleClass="!text-base !leading-snug"
+          excerptClass="!line-clamp-2 !mt-1"
+          footerClass="[&_.post-card-author-image]:hidden !mt-1 text-xs flex-wrap"
+        }}
+      {{/next_post}}
+
+      {{!-- Previous post --}}
+      {{#prev_post}}
+        {{> "post-card"
+          class="@container !flex-row-reverse gap-3"
+          imageClass="!max-w-30 !max-h-24 !w-full !h-full shrink-0 @max-[18rem]:hidden "
+          headerClass="!hidden"
+          contentClass="!py-0"
+          titleClass="!text-base !leading-snug"
+          excerptClass="!line-clamp-2 !mt-1"
+          footerClass="[&_.post-card-author-image]:hidden !mt-1 text-xs flex-wrap"
+        }}
+      {{/prev_post}}
+
+      {{!-- Posts with same primary tag --}}
+      {{#get 'posts' limit='5' filter="id:-{{id}}+tag:{{primary_tag.slug}}+feature_image:-null" include="authors,tags" as |tag_posts|}}
+        {{#foreach tag_posts}}
+          {{> "post-card"
+            class="@container !flex-row-reverse gap-3"
+            imageClass="!max-w-30 !max-h-24 !w-full !h-full shrink-0 @max-[18rem]:hidden "
+            headerClass="!hidden"
+            contentClass="!py-0"
+            titleClass="!text-base !leading-snug"
+            excerptClass="!line-clamp-2 !mt-1"
+            footerClass="[&_.post-card-author-image]:hidden !mt-1 text-xs flex-wrap"
+          }}
+        {{/foreach}}
+      {{/get}}
+
+      {{!-- Featured posts --}}
+      {{#get 'posts' limit='5' filter="featured:true+feature_image:-null" include="authors,tags" as |featured_posts|}}
+        {{#foreach featured_posts}}
+          {{> "post-card"
+            class="@container !flex-row-reverse gap-3"
+            imageClass="!max-w-30 !max-h-24 !w-full !h-full shrink-0 @max-[18rem]:hidden "
+            headerClass="!hidden"
+            contentClass="!py-0"
+            titleClass="!text-base !leading-snug"
+            excerptClass="!line-clamp-2 !mt-1"
+            footerClass="[&_.post-card-author-image]:hidden !mt-1 text-xs flex-wrap"
+          }}
+        {{/foreach}}
+      {{/get}}
+    </div>
+  </div>
+</div>

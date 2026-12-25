@@ -1,0 +1,87 @@
+/*
+  Buttons
+  -------
+  Global button styles and variants.
+  Includes hover states and disabled styles.
+*/
+
+button:not(.kg-video-card button, .kg-audio-card button, .kg-toggle-card-icon), 
+.button,
+.kg-btn,
+.gh-post-upgrade-cta .gh-post-upgrade-cta-content a.gh-btn,
+[class$="-card-button"] {
+  display: flex;
+  font-family: var(--font-body) !important;
+  font-size: 1em !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+  padding: var(--button-padding) !important ;
+  height: var(--button-height) !important;
+  border-radius: var(--button-border-radius) !important;
+  border: var(--button-border);
+  cursor: pointer;
+  background: var(--button-background-color);
+  text-decoration: none !important;
+  text-align: center;
+  justify-content: center;
+  align-items: center !important;
+  gap: 0.25em;
+  white-space: nowrap;
+  transition:  0.15s ease-in-out !important;
+  color: var(--button-color);
+  touch-action: manipulation;
+  box-shadow: var(--button-shadow);
+  opacity: 1 !important;
+
+  &:hover {
+    filter: contrast(1.2);
+    transform: scale(1.01);
+    box-shadow: 
+      var(--button-shadow),
+      0 0 1rem color-mix(in srgb, var(--button-background-color) 17%, transparent),
+      0 0 2rem color-mix(in srgb, var(--button-background-color) 12%, transparent);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.button--alt {
+    color: var(--button-secondary-color) !important;
+    background: var(--button-secondary-background-color);
+    border: var(--button-secondary-border);
+  }
+
+  &.button--destructive {
+    color: var(--button-destructive-color);
+    background: var(--button-destructive-background-color);
+    border: var(--button-destructive-border);
+  }
+
+  &[disabled] {
+    color: var(--button-disabled-color);
+    background: var(--button-disabled-background-color);
+    border: var(--button-disabled-border);
+    cursor: not-allowed;
+  }
+
+  @media (width <= 768px) {
+    font-size: .875em !important;
+  }
+}
+
+[role="button"] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  &:hover {
+    transform: scale(1.01);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}

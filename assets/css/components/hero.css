@@ -1,0 +1,152 @@
+/* Hero Section Component Styles */
+
+/* Base hero structure */
+.hero {
+  @apply relative w-full mb-12;
+}
+
+.hero-main {
+  @apply flex flex-col;
+}
+
+.hero-title {
+  @apply text-3xl md:text-4xl lg:text-5xl font-bold mb-3;
+}
+
+.hero-image {
+  @apply w-full h-full object-cover overflow-hidden;
+}
+
+/* Hero Layout Variants */
+
+/* Default Layout */
+.hero--default {
+  @apply flex flex-col mx-auto gap-8;
+
+  .hero-main {
+    @apply items-start;
+  }
+
+  .hero-content {
+    @apply text-start;
+  }
+}
+
+/* Centered Layout */
+.hero--centered {
+  @apply flex flex-col items-center text-center gap-8;
+
+  .hero-main {
+    @apply items-center;
+  }
+
+  .hero-title {
+    @apply text-5xl mb-4;
+  }
+}
+
+/* Cover Layout - Image as background with overlay */
+.hero--cover {
+  --color-content: white;
+  --color-content-alt: white;
+
+  @apply relative min-h-[60vh] flex items-center justify-center overflow-hidden;
+  border-radius: calc(var(--radius-card) * 1.33);
+
+  .hero-image {
+    @apply !absolute inset-0 w-full h-full;
+  }
+
+  .hero-main {
+    @apply relative z-10 text-center px-6 py-20;
+  }
+
+  .hero-title {
+    @apply text-5xl md:text-6xl shadow-xs;
+  }
+
+  .hero-content {
+    @apply  shadow-xs;
+  }
+
+  /* Diagonal gradient overlay */
+  &::after {
+    @apply absolute inset-0 bg-gradient-to-br from-black/40 to-black/30 z-[1] content-[''];
+  }
+}
+
+/* Split Start Layout - Image on start, content on end */
+.hero--split-start {
+  @apply flex flex-col md:flex-row gap-8 mt-3 md:items-center;
+
+  .hero-image {
+    @apply w-full md:w-auto;
+  }
+
+  .hero-image--original,
+  .hero-image--same-as-post-card {
+    @apply md:flex-1;
+  }
+
+  .hero-main {
+    @apply text-center md:text-start flex-1;
+  }
+
+  .hero-content {
+    @apply text-center md:text-start;
+  }
+
+  .hero-title {
+    @apply md:text-4xl;
+  }
+}
+
+/* Split End Layout - Content on start, image on end */
+.hero--split-end {
+  @apply flex flex-col md:flex-row gap-8 mt-3 md:items-center;
+
+  .hero-image {
+    @apply w-full md:w-auto md:order-last;
+  }
+
+  .hero-image--original,
+  .hero-image--same-as-post-card {
+    @apply md:flex-1;
+  }
+
+  .hero-main {
+    @apply text-center md:text-start flex-1 md:order-first;
+  }
+
+  .hero-content {
+    @apply text-center md:text-start;
+  }
+
+  .hero-title {
+    @apply md:text-4xl;
+  }
+}
+
+/* Hero Image Style Variants */
+
+/* Original - No modifications */
+&:not(.hero--cover) {
+  .hero-image--original {
+    /* Inherits default styles */
+  }
+
+  /* Circle Image */
+  .hero-image--circle {
+    @apply rounded-full aspect-square object-cover max-w-60 ring-4 ring-offset-4 ring-content-alt/5 ring-offset-transparent;
+  }
+
+  /* Square Image */
+  .hero-image--square {
+    @apply aspect-square object-cover max-w-sm rounded-card;
+  }
+
+  /* Same as Post Card - Uses post card image settings */
+  .hero-image--same-as-post-card {
+    @apply aspect-(--post-card-image-aspect-ratio) rounded-card;
+  }
+}

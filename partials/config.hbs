@@ -1,0 +1,74 @@
+{{!--
+  Config
+  ------
+  Global configuration variables and theme settings.
+--}}
+
+{{!-- Load fonts from Bunny Fonts --}}
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.heading_font}}&display=swap">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.body_font}}&display=swap">
+
+
+{{!-- Set theme CSS variables --}}
+<style>
+  :root {
+    --color-accent: {{@site.accent_color}};
+    --cover-image: url({{@site.cover_image}});
+    --font-heading: var(--gh-font-heading, "{{@custom.heading_font}}");
+    --font-body: var(--gh-font-body, "{{@custom.body_font}}");
+    --post-card-image-aspect-ratio: {{@custom.post_card_image_aspect_ratio}};
+    --radius-card: {{@custom.card_radius}};
+  }
+</style>
+
+{{!-- Set theme configuration variables --}}
+<script>
+  window.themeConfig = {
+    colorScheme: "{{@custom.color_scheme}}",
+    site: {
+      url: "{{@site.url}}",
+      title: "{{@site.title}}",
+      description: "{{@site.description}}",
+      accentColor: "{{@site.accent_color}}",
+      icon: "{{@site.icon}}",
+      facebook: "{{@site.facebook}}",
+      twitter: "{{@site.twitter}}",
+      primaryNavigation: [
+        {{#foreach @site.navigation}}
+          {
+            label: "{{{label}}}",
+            url: "{{this.url}}"
+          },
+        {{/foreach}}
+      ],
+      secondaryNavigation: [
+        {{#foreach @site.secondary_navigation}}
+          {
+            label: "{{{label}}}",
+            url: "{{this.url}}"
+          },
+        {{/foreach}}
+      ]
+    }
+  }
+</script>
+
+{{!-- Set order of featured tags like they appear in settings --}}
+{{#if @custom.featured_tags}}
+  <script>
+    const featuredTags = ("{{@custom.featured_tags}}").split(',');
+
+    const featuredStyles = featuredTags.map((tag, index) => {
+      return `
+        [data-featured-tag="${tag.trim()}"] {
+          order: ${index + 1};
+        }
+      `;
+    }).join('');
+
+    const style = document.createElement('style');
+    style.textContent = featuredStyles;
+    document.head.appendChild(style);
+  </script>
+{{/if}}

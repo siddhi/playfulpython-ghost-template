@@ -1,0 +1,106 @@
+/*
+  Core Styles
+  ----------
+  Base styling and CSS reset.
+  Sets up fundamental layout and spacing rules.
+*/
+
+html {
+  /* Font size set in pixels as a fallback for browsers that don't support CSS custom properties */
+  font-size: 16px;
+  font-size: var(--rem-size);
+  background-color: var(--color-page);
+  overflow-x: hidden;
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-accent);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: var(--font-weight-body);
+  font-feature-settings: "ss01" 0, "ss02" 0, "ss03" 0;
+  line-height: var(--text-base--line-height);
+  letter-spacing: var(--tracking-body);
+  font-optical-sizing: auto;
+  font-style: normal;
+  color: var(--color-content);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  border-color: var(--color-stroke);
+  -webkit-user-drag: none;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion) {
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+hr {
+  border-color: var(--color-stroke);
+}
+
+mark {
+  background: var(--mark-background-color);
+  color: inherit;
+}
+
+pre {
+  background: var(--pre-background-color);
+  width: 100%;
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: end;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    display: block;
+    text-align: center;
+    font-size: var(--text-xs);
+    margin-top: 0.25rem;
+    opacity: 0.8;
+    color: var(--color-content-muted);
+
+    p {
+      margin: 0 !important;
+    }
+  }
+}
+
+[role="button"] {
+  cursor: pointer;
+}

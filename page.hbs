@@ -1,51 +1,37 @@
+{{!--
+  Default Page Template
+  ---------------------
+  Standard template for static pages.
+  
+  Features:
+  - Centered single-column layout
+  - Constrained width for readability
+  - No post meta, authors, or comments
+--}}
+
 {{!< default}}
 
 {{#post}}
+<article class="mt-2 {{#unless feature_image}}pt-12 lg:pt-16{{/unless}} {{post_class}}">
+  {{#match @page.show_title_and_feature_image}}
+    {{> "feature-image" 
+      class="rounded-[calc(var(--radius-card)*2)] overflow-hidden max-h-[75vh] mb-4 mx-auto max-w-(--post-content-max-width)" 
+      caption_class="absolute bottom-2 right-3.5 text-xs italic font-medium text-white text-shadow-md max-w-md text-right opacity-85 px-1.5 py-1 backdrop-blur-sm rounded-md"
+    }}
+  {{/match}}
 
-<!-- start: #page -->
-<main id="page" class="main grid-container">
-	
-    <!-- start: .center -->
-    <div id="single" class="content fullcover no-sidebar">
-        
-        {{#if feature_image }}
-            <div class="post-format-wrapper featured-image cover epcl-decoration-border">
-                <img src="{{asset '/images/transparent.gif'}}" data-src="{{img_url feature_image size="fullcover" }}" alt="{{title}}" class="lazy fullwidth">
-                <div class="info">
-                    <h1 class="title large white">{{title}}</h1>
-                </div>
-                <div class="epcl-overlay"></div>
-            </div>
+  <div class="flex flex-col items-center mb-16">
+    <div class="flex flex-col gap-4 max-w-(--post-content-max-width) w-full">
+      {{#match @page.show_title_and_feature_image}}
+        <h1 class="!text-5xl leading-[1.15] mb-3">{{title}}</h1>
+        {{#if custom_excerpt}}
+          <p class="opacity-80 text-lg font-light italic">{{custom_excerpt}}</p>
         {{/if}}
+      {{/match}}
 
-        <div class="content">
-        
-            <!-- start: .left-content -->
-            <div class="left-content grid-70 np-mobile">
-                <article class="main-article {{post_class}}">
-                
-                    <section class="post-content">
-                        {{^if feature_image }}
-                            <h1 class="title ularge bold bordered">{{title}}</h1>
-                        {{/if}}
-                        <div class="text">
-                            {{content}}
-                        </div>
-                        <div class="clear"></div>
-                    </section>
-                    
-                </article>
-            </div>
-            <!-- end: .content -->
-            
-            <div class="clear"></div>
-
-        </div>
-    
+      {{> "post-content"}}
     </div>
-    <!-- end: .center -->
-    
-</main>
-<!-- end: #page -->
-
+  </div>
+</article>
 {{/post}}
+

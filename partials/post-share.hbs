@@ -1,0 +1,209 @@
+{{!--
+  Post Share Dialog
+  -----------------
+  Social media sharing dialog with 12 platforms.
+
+  Usage:
+  {{> "post-share"}}
+--}}
+
+<dialog id="share-dialog" class="p-8 sm:max-w-96">
+
+  <div class="flex items-center mb-3.5 -mt-2 justify-between shrink-0">
+    <h3 class="text-base font-semibold text-content m-0">{{t "Share this article"}}</h3>
+    <div
+      role="button"
+      data-icon="close"
+      data-dialog-close
+      class="flex items-center justify-center w-8 h-8 hover:bg-page-alt text-content-alt rounded-full cursor-pointer transition-all duration-200 hover:opacity-90 scale-90"
+      aria-label="{{t "Close"}}">
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-hidden">
+    {{!-- Share options grid --}}
+    <div class="grid grid-cols-4 gap-4 -mx-1.75 py-2 overflow-hidden max-h-44 has-[:checked]:max-h-68 transition-all duration-150 ease-(--ease-out-quad)">
+      <input type="checkbox" id="show-more-share" class="hidden peer absolute" />
+      <a
+        href="https://www.facebook.com/sharer/sharer.php?u={{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Facebook">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#1877F2]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="facebook" class="text-white"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Facebook</span>
+      </a>
+
+      <a
+        href="https://x.com/intent/post?url={{url absolute="true"}}&text={{encode title}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="X (Twitter)">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#000000]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="x" class="text-white"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">X</span>
+      </a>
+
+      <a
+        href="https://www.linkedin.com/shareArticle?mini=true&url={{url absolute="true"}}&title={{encode title}}&summary={{excerpt}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="LinkedIn">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#0A66C2]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="linkedin" class="text-white scale-120 translate-x-0.25"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">LinkedIn</span>
+      </a>
+
+      <a
+        href="mailto:?subject={{encode title}}&body={{t "Check out this article:"}} {{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Email">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#EA4335]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="mail" class="text-white scale-110"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Email</span>
+      </a>
+
+      <a
+        href="https://api.whatsapp.com/send?text={{encode title}}%20{{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="WhatsApp">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#25D366]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="whatsapp" class="text-white scale-115"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">WhatsApp</span>
+      </a>
+
+      <a
+        href="https://t.me/share/url?url={{url absolute="true"}}&text={{encode title}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Telegram">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#0088cc]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="telegram" class="text-white scale-115 -translate-x-0.25 translate-y-0.25"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Telegram</span>
+      </a>
+
+      <a
+        href="https://www.threads.net/intent/post?text={{encode title}}%20{{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Threads">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#000000]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="threads" class="text-white"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Threads</span>
+      </a>
+
+      <label
+        for="show-more-share"
+        class="flex flex-1 flex-col items-center gap-2 group cursor-pointer peer-checked:hidden"
+        title="More options">
+        <div class="w-12 h-12 flex items-center justify-center bg-page-alt/90 rounded-full border border-stroke/40 transition-all duration-200 group-hover:scale-105">
+          <div data-icon="more_horiz" class="text-muted"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">More</span>
+      </label>
+
+      <a
+        href="https://bsky.app/intent/compose?text={{encode title}}%20{{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden peer-checked:flex flex-col items-center gap-2 group"
+        title="Bluesky">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#1185fe]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="bluesky" class="text-white scale-90 translate-y-0.25"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Bluesky</span>
+      </a>
+
+      <a
+        href="https://mastodon.social/share?text={{encode title}}%20{{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Mastodon">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#6364FF]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="mastodon" class="text-white scale-135 translate-y-0.25"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Mastodon</span>
+      </a>
+
+      <a
+        href="https://www.reddit.com/submit?url={{url absolute="true"}}&title={{encode title}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Reddit">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#FF4500]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="reddit" class="text-white scale-135"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Reddit</span>
+      </a>
+
+      <a
+        href="https://pinterest.com/pin/create/button/?url={{url absolute="true"}}&description={{encode title}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="Pinterest">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#E60023]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="pinterest" class="text-white scale-125"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">Pinterest</span>
+      </a>
+
+      <a
+        href="https://social-plugins.line.me/lineit/share?url={{url absolute="true"}}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex flex-1 flex-col items-center gap-2 group"
+        title="LINE">
+        <div class="w-12 h-12 flex items-center justify-center bg-[#00B900]/90 rounded-full transition-transform duration-[0.18s] ease-[var(--ease-out-quad)] group-hover:scale-105 will-change-transform translate-z-0">
+          <div data-icon="line" class="text-white scale-125"></div>
+        </div>
+        <span class="text-xs text-content tracking-tight font-medium">LINE</span>
+      </a>
+    </div>
+
+    {{!-- URL Copy Field --}}
+    <div class="space-y-2 border-t pt-3 mt-4">
+      <h4 class="text-xs font-medium text-content">Page Link</h4>
+      <div class="flex items-center justify-between py-1 ps-3 pe-1.75 bg-page-alt rounded-lg">
+        <input
+          type="text"
+          value="{{url absolute="true"}}"
+          readonly
+          onfocus="this.select()"
+          class="flex-1 text-xs text-content-alt bg-transparent border-none outline-none ring-0 ring-offset-0 cursor-pointer p-0 m-0"
+        />
+        <div class="bg-gradient-to-r from-transparent to-page-alt to-[80%] h-4 w-8 -ms-8 z-10"></div>
+        <copy-button
+          value="{{url absolute="true"}}"
+          class="z-10"
+          label="{{t "Copy link"}}"
+          label-copied="{{t "Copied!"}}"
+          icon="copy"
+          icon-copied="ok"
+          inline-text="{{t "Copy link"}}"
+          inline-text-copied="{{t "Copied!"}}"
+          button-class="flex items-center gap-1.5 text-content-alt hover:text-accent hover:bg-accent/10 hover:border-accent/10 transition-all duration-200 text-xs font-medium whitespace-nowrap shrink-0 border px-2.5 py-1.5 min-w-25 rounded-md will-change-transform translate-z-0"
+          tooltip-content-class="hidden"
+        ></copy-button>
+      </div>
+    </div>
+  </div>
+</dialog>

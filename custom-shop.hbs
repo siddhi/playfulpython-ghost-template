@@ -1,0 +1,102 @@
+{{!--
+  Shop Page
+  ---------
+  Full-width page template optimized for product displays.
+  
+  Features:
+  - Full-width feature image header (Cover style)
+  - Product cards displayed in a 3-column grid
+  - Other content spans full width
+--}}
+
+{{!< default}}
+
+<style>
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .shop-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shop-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  {{!-- Target children of the contents wrapper --}}
+  .shop-grid .contents > * {
+    grid-column: 1 / -1;
+    margin-inline: auto;
+    width: 100%;
+    margin-top: -2rem;
+  }
+
+  {{!-- Make product cards span 1 column --}}
+  .shop-grid .contents > .kg-product-card {
+    grid-column: span 1;
+    max-width: none;
+    margin: 0;
+    height: 100%;
+  }
+  
+  {{!-- Fix product card container height to match grid row --}}
+  .shop-grid .kg-product-card .kg-product-card-container {
+    height: 100%;
+  }
+
+  .shop-grid .kg-product-card .kg-product-card-image {
+    border: 1px solid var(--color-stroke) !important;
+  }
+
+  {{!-- Ensure the wrapper uses display: contents so children participate in the grid --}}
+  .shop-grid .contents {
+    display: contents;
+  }
+</style>
+
+{{#post}}
+<article class="-mt-[calc(var(--site-header-height)+0.75rem)] {{post_class}}">
+  {{#match @page.show_title_and_feature_image}}
+    <div class="relative left-1/2 -translate-x-1/2 w-screen xl:w-[calc(100vw-var(--site-sidebar-width))] mb-12">
+      {{> "feature-image" 
+        class="h-80 object-cover after:content-[''] after:absolute after:inset-0 after:top-50 after:bg-gradient-to-b after:from-transparent after:to-black/20" 
+        caption_class="max-md:hidden absolute z-10 bottom-2 right-(--content-padding-x) text-xs italic font-medium text-white text-shadow-md max-w-md text-right opacity-85 px-1.5 py-1 backdrop-blur-sm rounded-md"
+      }}
+
+      <div class="absolute bottom-8 left-0 right-0">
+        <div class="container">
+          <h1 class="!text-5xl leading-[1.15] text-white text-shadow-md relative z-10 mb-4 max-w-(--post-content-max-width) pr-12">{{title}}</h1>
+          {{#if custom_excerpt}}
+            <p class="text-lg text-white text-shadow-md max-w-(--post-content-max-width) pr-6">{{custom_excerpt}}</p>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  {{/match}}
+
+  <div class="flex flex-col gap-4 w-full mb-16 {{#unless feature_image}}pt-[calc(var(--site-header-height)+2rem)]{{/unless}}">
+    {{!-- Fallback title if no feature image --}}
+    {{^match @page.show_title_and_feature_image}}
+      <h1 class="!text-5xl leading-[1.15]">{{title}}</h1>
+      {{#if custom_excerpt}}
+        <p class="opacity-80 text-lg font-light italic">{{custom_excerpt}}</p>
+      {{/if}}
+    {{/match}}
+
+    <main class="shop-grid prose !max-w-none mb-0">
+      <div class="contents" data-content>
+        {{content}}
+      </div>
+    </main>
+  </div>
+</article>
+{{/post}}
+

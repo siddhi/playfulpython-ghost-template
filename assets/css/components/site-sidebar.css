@@ -1,0 +1,33 @@
+/*
+  Site Sidebar
+  ----------
+  Styles for site-sidebar.hbs template.
+*/
+
+.site-sidebar {
+  
+}
+
+body {
+  transition: 0.25s ease-in-out;
+}
+
+body[data-nav-open="true"] {
+  /* transform: translateX(calc(var(--translate-factor) * 10rem)); */
+}
+
+body[data-nav-open="true"] [data-nav-container] {
+  /* transform: translateX(calc(var(--translate-factor) * -10rem));
+  clip-path: inset(0 0 0 0);
+  opacity: 1; */
+}
+
+body[data-nav-open="true"] [data-nav-toggle] {
+  /* opacity: 0; */
+}
+
+html:has(body[data-nav-open="true"]) {
+  overflow: hidden;
+}
+
+

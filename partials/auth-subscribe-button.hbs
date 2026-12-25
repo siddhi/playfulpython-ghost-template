@@ -1,0 +1,40 @@
+{{!--
+  Auth Subscribe Button Content
+  -----------------------------
+  Renders the icon and text for the subscribe/sign-up button based on Ghost portal settings.
+
+  Uses Ghost's @site context:
+  * @site.portal_button_style: Controls display mode (icon, text, or icon+text)
+  * @site.portal_button_icon: Icon to display (icon-1 through icon-5, or custom URL)
+  * @site.portal_button_signup_text: Custom button text
+
+  Output:
+  * Icon span/img if portal_button_style includes "icon"
+  * Button text if portal_button_style includes "text"
+--}}
+
+{{!-- Portal button icon (if enabled) --}}
+{{#match @site.portal_button_style "~" "icon"}}
+  {{#match @site.portal_button_icon "icon-1"}}
+    <span data-icon="portal_icon_1" class="text-xs"></span>
+  {{else match @site.portal_button_icon "icon-2"}}
+    <span data-icon="portal_icon_2" class="text-xs"></span>
+  {{else match @site.portal_button_icon "icon-3"}}
+    <span data-icon="portal_icon_3" class="text-xs font-medium me-0.25"></span>
+  {{else match @site.portal_button_icon "icon-4"}}
+    <span data-icon="portal_icon_4" class="text-xs font-medium me-0.5"></span>
+  {{else match @site.portal_button_icon "icon-5"}}
+    <span data-icon="portal_icon_5" class="text-sm font-normal me-0.25"></span>
+  {{else}}
+    <img src="{{@site.portal_button_icon}}" alt="Portal Icon" class="w-4 h-4 me-0.5">
+  {{/match}}
+{{/match}}
+
+{{!-- Portal button text (if enabled) --}}
+{{#match @site.portal_button_style "~" "text"}}
+  {{#if @site.portal_button_signup_text}}
+    {{@site.portal_button_signup_text}}
+  {{else}}
+    {{t "Subscribe"}}
+  {{/if}}
+{{/match}}

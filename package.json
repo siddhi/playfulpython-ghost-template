@@ -1,85 +1,235 @@
 {
-	"name": "maktub",
-	"version": "1.2.1",
-	"demo": "https://ghost.estudiopatagon.com/maktub",
-    "engines": {
-        "ghost": ">=5.0.0"
+  "name": "playfulpython",
+  "version": "1.0.0",
+  "description": "Playful Python Ghost Theme",
+  "keywords": [
+    "ghost-theme",
+    "ghost",
+    "theme",
+    "luno"
+  ],
+  "author": {
+    "name": "Siddharta",
+    "email": "siddharta@silverstripesoftware.in"
+  },
+  "engines": {
+    "ghost": ">=6.0.0"
+  },
+  "screenshots": {
+    "desktop": "assets/screenshots/desktop.jpeg",
+    "mobile": "assets/screenshots/mobile.jpeg"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@blossom-carousel/core": "^0.2.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "infinite-scroll": "^5.0.0",
+    "photoswipe": "^5.4.4",
+    "reframe.js": "^4.0.2"
+  },
+  "devDependencies": {
+    "@bravobit/icon-font-generator": "^1.1.3",
+    "@tailwindcss/typography": "^0.5.19",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.3.0"
+  },
+  "type": "module",
+  "config": {
+    "custom": {
+      "heading_font": {
+        "type": "select",
+        "options": [
+          "Bitter",
+          "Cardo",
+          "Chakra Petch",
+          "Della Respira",
+          "Fira Mono",
+          "Fira Sans",
+          "Fraunces",
+          "IBM Plex Serif",
+          "Inter",
+          "JetBrains Mono",
+          "Libre Baskerville",
+          "Lora",
+          "Manrope",
+          "Merriweather",
+          "Noto Sans",
+          "Noto Serif",
+          "Nunito",
+          "Old Standard TT",
+          "Poppins",
+          "Roboto",
+          "Rufina",
+          "Source Serif 4",
+          "Space Grotesk",
+          "Space Mono",
+          "Tenor Sans"
+        ],
+        "default": "Inter",
+        "description": "Sets heading font. Ghost's native font settings override this."
+      },
+      "body_font": {
+        "type": "select",
+        "options": [
+          "Bitter",
+          "Fira Mono",
+          "Fira Sans",
+          "IBM Plex Serif",
+          "Inter",
+          "JetBrains Mono",
+          "Lora",
+          "Manrope",
+          "Merriweather",
+          "Noto Sans",
+          "Noto Serif",
+          "Nunito",
+          "Poppins",
+          "Roboto",
+          "Source Serif 4",
+          "Space Mono"
+        ],
+        "default": "Fira Sans",
+        "description": "Sets body text font. Ghost's native font settings override this."
+      },
+      "color_scheme": {
+        "type": "select",
+        "options": [
+          "light",
+          "dark",
+          "system"
+        ],
+        "default": "light",
+        "description": "Choose light, dark, or system-based color scheme for your site."
+      },
+      "show_color_scheme_switcher": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show button in header to toggle between light and dark modes."
+      },
+      "logo_for_dark_color_scheme": {
+        "type": "image",
+        "description": "Logo which will be displayed in dark mode."
+      },
+      "copyright_text": {
+        "type": "text",
+        "default": "",
+        "description": "Custom footer copyright text. Default is 'Published with Ghost'."
+      },
+      "contact_form_url": {
+        "type": "text",
+        "default": "",
+        "description": "URL for your contact form service. Leave empty to disable."
+      },
+      "show_scroll_indicator": {
+        "type": "boolean",
+        "default": false,
+        "description": "Show circular reading progress bar at bottom right of screen."
+      },
+      "tags_filters_list_enabled": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage",
+        "description": "Show tag filters carousel at the top of homepage."
+      },
+      "authors_list_enabled": {
+        "type": "boolean",
+        "default": false,
+        "group": "homepage",
+        "description": "Show authors carousel section on homepage."
+      },
+      "hero_layout": {
+        "type": "select",
+        "options": [
+          "default",
+          "centered",
+          "cover",
+          "split-start",
+          "split-end"
+        ],
+        "default": "centered",
+        "description": "Choose the hero section layout variant.",
+        "group": "homepage"
+      },
+      "hero_image_style": {
+        "type": "select",
+        "options": [
+          "original",
+          "circle",
+          "square",
+          "same-as-post-card"
+        ],
+        "default": "original",
+        "description": "Choose the hero section image display variant.",
+        "group": "homepage",
+        "visibility": "hero_layout:-cover"
+      },
+      "post_card_image_aspect_ratio": {
+        "type": "select",
+        "options": [
+          "16/9",
+          "3/2",
+          "4/3",
+          "1/1",
+          "4/5",
+          "2/3",
+          "9/16"
+        ],
+        "default": "16/9",
+        "description": "Controls the aspect ratio of the post card image.",
+        "group": "homepage"
+      },
+      "card_radius": {
+        "type": "select",
+        "options": [
+          "0px",
+          "4px",
+          "8px",
+          "12px",
+          "16px",
+          "24px"
+        ],
+        "default": "12px",
+        "description": "Controls the border radius of the cards.",
+        "group": "homepage"
+      },
+      "featured_tags": {
+        "type": "text",
+        "default": "",
+        "description": "Comma-separated list of tags to feature on the homepage.",
+        "group": "homepage"
+      },
+      "use_custom_auth_pages": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use custom sign-in/sign-up pages instead of Ghost portal links."
+      }
     },
-	"author": {
-		"name": "Estudio Patagon",
-        "email": "admin@estudiopatagon.com",
-        "url": "https://estudiopatagon.com"
-	},
-	"gpm": {
-        "type": "theme",
-        "categories": [
-            "Minimal",
-            "Magazine"
-        ]
-    },
-	"config": {
-        "posts_per_page": 6,
-        "image_sizes": {
-            "thumbnail": {
-                "width": 120,
-                "height": 120
-            },
-            "medium": {
-                "width": 300,
-                "height": 300
-            },
-            "classic": {
-                "width": 950,
-                "height": 500
-            },
-            "fullcover": {
-                "width": 1500,
-                "height": 600
-            }
-        },
-        "card_assets": true,
-        "custom": {
-            "home_layout": {
-                "type": "select",
-                "options": [
-                    "Classic",
-                    "Masonry"
-                ],
-                "default": "Classic"
-            },
-            "archives_layout": {
-                "type": "select",
-                "options": [
-                    "Classic",
-                    "Masonry"
-                ],
-                "default": "Classic"
-            },
-            "custom_colors": {
-                "type": "boolean",
-                "default": true
-            },
-            "disqus_shortname": {
-                "type": "text",
-                "default": "ghostexample"
-            },
-            "search_api_key": {
-                "type": "text",
-                "default": ""
-            },
-            "search_engine_method": {
-                "type": "select",
-                "options": [
-                    "Custom",
-                    "Native"
-                ],
-                "default": "Custom"
-            }
-        }
-    },
-    "keywords": [
-        "ghost",
-        "theme",
-        "ghost-theme"
-    ]
+    "card_assets": true,
+    "posts_per_page": 12,
+    "image_sizes": {
+      "xs": {
+        "width": 160
+      },
+      "s": {
+        "width": 320
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 960
+      },
+      "xl": {
+        "width": 1200
+      },
+      "xxl": {
+        "width": 2000
+      }
+    }
+  }
 }

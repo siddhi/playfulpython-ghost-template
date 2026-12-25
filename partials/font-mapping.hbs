@@ -1,0 +1,37 @@
+{{!--
+  Font Mapping
+  ------------
+  Maps user-friendly font names to Bunny Fonts parameters.
+  Used by config.hbs to load fonts from Bunny Fonts CDN.
+
+  Parameters:
+  * font: The font name to map to Bunny Fonts format
+
+  Note:
+  This is a fallback for Ghost versions older than 5.104.0 that don't support native font selection.
+--}}
+{{#match font "Cardo"}}cardo:400,700,400i
+{{else match font "Manrope"}}manrope:300,400,500,600,700,800
+{{else match font "Merriweather"}}merriweather:300,400,700,900,300i,400i,700i,900i
+{{else match font "Nunito"}}nunito:200,300,400,500,600,700,800,900,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Old Standard TT"}}old-standard-tt:400,700,400i
+{{else match font "Roboto"}}roboto:100,300,400,500,700,900,100i,300i,400i,500i,700i,900i
+{{else match font "Rufina"}}rufina:400,700
+{{else match font "Tenor Sans"}}tenor-sans:400
+{{else match font "Space Grotesk"}}space-grotesk:300,400,500,600,700
+{{else match font "Chakra Petch"}}chakra-petch:300,400,500,600,700,300i,400i,500i,600i,700i
+{{else match font "Noto Sans"}}noto-sans:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Poppins"}}poppins:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Fira Sans"}}fira-sans:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Inter"}}inter:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Noto Serif"}}noto-serif:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Lora"}}lora:400,500,600,700,400i,500i,600i,700i
+{{else match font "IBM Plex Serif"}}ibm-plex-serif:100,200,300,400,500,600,700,100i,200i,300i,400i,500i,600i,700i
+{{else match font "Space Mono"}}space-mono:400,700,400i,700i
+{{else match font "Fira Mono"}}fira-mono:400,500,700
+{{else match font "JetBrains Mono"}}jetbrains-mono:100,200,300,400,500,600,700,800,100i,200i,300i,400i,500i,600i,700i,800i
+{{else match font "Source Serif 4"}}source-serif-4:200,300,400,500,600,700,800,900,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Della Respira"}}della-respira:400
+{{else match font "Bitter"}}bitter:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Fraunces"}}fraunces:100,200,300,400,500,600,700,800,900,100i,200i,300i,400i,500i,600i,700i,800i,900i
+{{else match font "Libre Baskerville"}}libre-baskerville:400,700,400i{{/match}}

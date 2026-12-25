@@ -1,7 +1,29 @@
-{{#if @site.logo}}
-    <div class="logo" ><a href="{{@site.url}}"><img src="{{@site.logo}}" alt="{{@site.title}}"></a></div>
-{{else}}
-    <div class="logo text-logo">
-        <a href="{{@site.url}}" class="title ularge black no-margin"><span>{{@site.title}}</span></a>
-    </div>
-{{/if}}
+{{!--
+  Site Logo
+  ---
+  Renders the site logo or title, linking to the homepage.
+  It supports a separate logo for dark color schemes.
+
+  Parameters: 
+  * class: Additional CSS classes for the meta section
+  * style: Additional inline styles for the meta section
+
+  Settings:
+  * @site.logo: The logo image to display
+  * @custom.logo_for_dark_color_scheme: The logo image to display for dark color schemes
+--}}
+
+<a href="{{@site.url}}" class="site-logo {{class}}" style="{{style}}" aria-label="{{@site.title}} - {{t "Home"}}">
+  {{#if @site.logo}}
+    <img src="{{img_url @site.logo}}" alt="{{@site.title}}" loading="eager" class="logo"/>
+    {{#if @custom.logo_for_dark_color_scheme}}
+      <img src="{{img_url @custom.logo_for_dark_color_scheme}}" alt="{{@site.title}}" loading="eager" class="logo-dark" />
+    {{/if}}
+  {{else}}
+    {{#if @site.icon}}
+      <img src="{{img_url @site.icon}}" alt="{{@site.title}}" loading="eager"/>
+    {{else}}
+      <span class="site-title">{{@site.title}}</span>
+    {{/if}}
+  {{/if}}
+</a>

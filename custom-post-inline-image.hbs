@@ -1,0 +1,43 @@
+{{!--
+  Inline Image Post
+  -----------------
+  Post template with smaller feature image displayed inline
+  next to the title.
+  
+  Features:
+  - Header section with side-by-side title and image
+  - Standard content layout with sidebar
+  - Good for posts where image is secondary
+--}}
+
+{{!< default}}
+
+{{#post}}
+<article class="lg:mt-2 {{post_class}}">
+  {{#match @page.show_title_and_feature_image}}
+    <div class="flex flex-col lg:flex-row justify-between gap-x-12 gap-y-6 items-center mb-6 p-8 max-md:-mx-8 bg-page-alt rounded-2xl">
+      <div class="flex flex-col gap-4 flex-1 shrink-0">
+        <h1 class="!text-5xl leading-[1.15]">{{title}}</h1>
+        {{#if custom_excerpt}}
+          <p class="opacity-80 text-lg font-light italic">{{custom_excerpt}}</p>
+        {{/if}}
+
+        {{#is "post"}}
+          {{> "post-meta" class="pt-4 border-t [&>div>a]:border hover:[&>div>a]:border-accent/10 transition-all duration-200"}}
+        {{/is}}
+      </div>
+
+      {{> "feature-image" 
+        class="gap-0 overflow-hidden w-full lg:max-h-240 lg:max-w-1/2 aspect-(--post-card-image-aspect-ratio)" 
+        img_class="rounded-card"
+        caption_class="absolute bottom-2 right-3.5 text-xs italic font-medium text-white text-shadow-md max-w-md text-right opacity-85 px-1.5 py-1 backdrop-blur-sm rounded-md"
+      }}
+    </div>
+  {{/match}}
+
+  <div class="flex gap-12 mb-16 lg:flex-row flex-col">
+    {{> "post-content" class="max-w-[var(--post-content-max-width)]"}}
+    {{> "post-sidebar" class="lg:-mt-4 max-w-(--post-content-max-width) m-auto"}}
+  </div>
+</article>
+{{/post}}

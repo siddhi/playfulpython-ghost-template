@@ -1,22 +1,41 @@
-{{!< default-post}}
+{{!--
+  Post template with featured image above content.
+--}}
 
-{{! If you want to edit post sections/modules go to default-post.hbs
-which contains all sections applied for Classic/Fullcover articles }}
+{{!< default}}
+
+{{#contentFor "mobile-header-color-scheme"}}dark{{/contentFor}}
 
 {{#post}}
+<article class="-mt-[calc(var(--site-header-height)+0.75rem)] {{post_class}}">
+  {{#match @page.show_title_and_feature_image}}
+    <div class="relative left-1/2 -translate-x-1/2 w-screen xl:w-[calc(100vw-var(--site-sidebar-width))] {{#unless feature_image}}min-h-120 bg-gray-900{{/unless}}">
+      {{> "feature-image" 
+        class="sm:h-[75vh] min-h-120 object-cover after:content-[''] after:absolute after:inset-0 after:top-50 after:bg-linear-to-b after:from-transparent after:to-black/20" 
+        img_class="flex-1"
+        caption_class="max-md:hidden absolute z-10 bottom-2 right-(--content-padding-x) text-xs italic font-medium text-white text-shadow-md max-w-md text-right opacity-85 px-1.5 py-1 backdrop-blur-sm rounded-md"
+      }}
 
-    {{#contentFor "main-class"}}standard{{/contentFor}}    
+      <div class="absolute bottom-8 left-0 right-0 ">
+        <div class="container">
+          <h1 class="text-3xl sm:!text-5xl leading-[1.15] text-white text-shadow-md relative z-10 mb-4 max-w-(--post-content-max-width) pr-12 text-center sm:text-left">{{title}}</h1>
+          {{#if custom_excerpt}}
+            <p class="opacity-80 sm:text-lg italic text-white text-shadow-md max-w-(--post-content-max-width) pr-6">{{custom_excerpt}}</p>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+  {{/match}}
 
-    {{#contentFor "bottom-image"}}
-        {{#if feature_image}}
-            <div class="featured-image epcl-decoration-border">
-                <img class="fullwidth" width="950" height="400" src="{{img_url feature_image size="classic"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
-            </div>
-        {{/if}}
-    {{/contentFor}}
+  <div class="flex gap-12 mb-16 flex-wrap justify-center xl:flex-row flex-col max-xl:items-center">
+    <div class="flex flex-col gap-4 max-w-full sm:max-w-(--post-content-max-width)">
+      {{#is "post"}}
+        {{> "post-meta" class="mt-4 pb-4 mb-1.5 border-b"}}
+      {{/is}}
 
-    {{#contentFor "sidebar"}}
-        {{> sidebar }}
-    {{/contentFor}}
-
+      {{> "post-content"}}
+    </div>
+    {{> "post-sidebar" class="lg:mt-2"}}
+  </div>
+</article>
 {{/post}}

@@ -1,0 +1,155 @@
+{{!--
+  Home page template
+--}}
+
+{{!< default}}
+
+{{!-- Hero Section --}}
+{{#get "pages" filter="tag:hash-hero" limit="1"}}
+  {{#foreach pages}}
+    <div class="hero hero--{{@custom.hero_layout}}">
+      {{#if feature_image}}
+        {{> "feature-image" class=(concat "hero-image hero-image--" @custom.hero_image_style) caption_class="hidden"}}
+      {{else}}
+        {{> "feature-image" class=(concat "hero-image hero-image--" @custom.hero_image_style) caption_class="hidden" feature_image=@site.cover_image}}
+      {{/if}}
+
+      <div class="hero-main">
+        <h1 class="hero-title">{{title}}</h1>
+
+        <div class="hero-content prose">
+          {{{content}}}
+        </div>
+      </div>
+    </div>
+  {{/foreach}}
+{{/get}}
+
+{{!-- Featured Posts --}}
+{{#get "posts" limit="3" order="featured desc,published_at desc" include="authors,tags" as |posts|}}
+  {{#if posts}}
+    <div class="featured-posts posts-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 sm:gap-y-5 mb-6 sm:mb-8 text-shadow-md">
+      {{#posts.[0]}}
+        {{> "post-card"
+          class="relative z-0 sm:col-span-2 sm:row-span-2 aspect-(--post-card-image-aspect-ratio) rounded-card overflow-hidden"
+          imageClass="absolute w-full h-full aspect-auto"
+          headerClass="hidden sm:flex !mx-0 !my-2"
+          contentClass="absolute inset-0 justify-end p-4 sm:p-6 bg-gradient-to-b from-transparent to-black/40 z-10 text-white pointer-events-none *:pointer-events-auto"
+          titleClass="!text-2xl sm:!text-5xl text-white"
+          excerptClass="!line-clamp-3"
+          footerClass="hidden sm:flex pt-4 mt-4 border-t border-stroke/20"
+        }}
+      {{/posts.[0]}}
+      {{#foreach posts from=2 to=3}}
+        {{> "post-card"
+          class="relative z-0 aspect-(--post-card-image-aspect-ratio) rounded-card overflow-hidden"
+          imageClass="absolute w-full h-full aspect-auto"
+          headerClass="hidden !mx-0 !my-2"
+          contentClass="absolute inset-0 justify-end p-4 bg-gradient-to-b from-transparent to-black/40 z-10 text-white pointer-events-none *:pointer-events-auto"
+          titleClass="!text-2xl sm:!text-xl text-white"
+          excerptClass="!line-clamp-3 sm:!line-clamp-2"
+          footerClass="hidden lg:flex pt-3 mt-3 border-t border-stroke/20"
+        }}
+      {{/foreach}}
+    </div>
+  {{/if}}
+{{/get}}
+
+{{> "tags-filters-list"}}
+
+{{!-- Latest posts group --}}
+{{> "loop" to=6 class="sm:mt-3"}}
+
+{{!-- Featured Tags --}}
+{{#if @custom.featured_tags}}
+  {{#get "tags" filter="slug:[{{@custom.featured_tags}}]" include="count.posts" as |tags|}}
+    {{#if tags}}
+      <div class="featured-tags flex flex-col gap-16 my-16">
+        {{#foreach tags}}
+          <div data-featured-tag="{{slug}}" class="flex flex-col">
+            <header class="flex justify-between items-center gap-4 mb-4" aria-label="{{name}} section">
+              <div>
+                <a href="{{url}}" class="group w-fit flex items-center hover:opacity-80">
+                  <h2 class="text-2xl font-semibold">{{name}}</h2>
+                  <div data-icon="arrow_right" class="w-2 h-2 opacity-0 -mt-2 ml-1 -translate-x-1 group-hover:opacity-30 group-hover:translate-x-0 transition-all duration-300"></div>
+                </a>
+                {{#if description}}
+                  <p class="text-sm opacity-75 line-clamp-1 max-w-2xl">{{description}}</p>
+                {{/if}}
+              </div>
+              {{#match count.posts ">" 3}}
+                <a href="{{url}}" class="rounded-full shrink-0 px-4 py-2 text-xs font-semibold min-w-14 text-center transition-all duration-200 whitespace-nowrap bg-page-alt text-content-alt hover:bg-accent/10">View all
+                  <div data-icon="arrow_right" class="w-2 h-2 opacity-0 -mt-2 ml-1 -translate-x-1 group-hover:opacity-30 group-hover:translate-x-0 transition-all duration-300"></div>
+                </a>
+              {{/match}}
+            </header>
+
+            {{#get "posts" filter="tag:{{slug}}" limit="3" order="published_at desc" include="authors,tags" as |posts|}}
+              {{> "loop" posts=posts}}
+            {{/get}}
+          </div>
+        {{/foreach}}
+      </div>
+    {{/if}}
+  {{/get}}
+{{/if}}
+
+<h2 class="text-2xl font-semibold explore-more-content">{{t "Explore More Content"}}</h2>
+{{!-- Additional posts with load more container --}}
+{{> "loop" from=7 class="mt-6" attrs="data-posts"}}
+
+{{pagination  class="my-12 text-sm" action_class="button"}}
+
+{{!-- Authors list --}}
+{{#match @custom.authors_list_enabled}}
+  {{#get "authors" limit="100" order="count.posts desc" as |authors|}}
+    {{#if authors}}
+      <div class="authors-list flex flex-col my-8 {{class}}">
+        <h2 class="text-2xl font-semibold">{{t "Authors"}}</h2>
+
+        <carousel-component class="flex relative items-center gap-3">
+          <div slot="prev" role="button" tabindex="0" class="absolute start-0 shrink-0 text-xs w-10 h-10 flex items-center justify-center rounded-full bg-page border border-page hover:border-stroke data-[disabled]:opacity-0 data-[disabled]:pointer-events-none transition-all duration-200" aria-label="Previous authors">
+            <span data-icon="arrow_left" class="w-4 h-4"></span>
+          </div>
+
+          <div slot="content" class="!flex items-center gap-6 py-3 overflow-x-auto no-scrollbar">
+            {{#foreach authors}}
+              <div class="group shrink-0 w-fit !flex items-center gap-2 max-w-xs">
+                <a href="{{url}}" class="shrink-0 hover:-translate-y-0.5 transition-all duration-200">
+                  {{#if profile_image}}
+                    <img src="{{profile_image}}" alt="{{name}}" class="w-24 h-24 rounded-full object-cover">
+                  {{else}}
+                    <div class="flex items-center justify-center w-24 h-24 rounded-full bg-page-alt">
+                      <div class="text-0 first-letter:text-4xl font-medium">{{name}}</div>
+                    </div>
+                  {{/if}}
+                </a>
+                <div class="flex flex-col gap-1.5">
+                  <a href="{{url}}" class="hover:underline"><h2 class="text-lg font-bold -mb-1.5">{{name}}</h2></a>
+                  <p class="text-xs text-muted line-clamp-2">{{bio}}</p>
+                  <div class="flex items-center gap-2">
+                    {{> "author-social-links" itemClass="text-xs" }}
+                  </div>
+                </div>
+              </div>
+            {{/foreach}}
+          </div>
+
+          <div slot="next" role="button" tabindex="0" class="absolute end-0 shrink-0 text-xs w-10 h-10 flex items-center justify-center rounded-full bg-page border border-page hover:border-stroke data-[disabled]:opacity-0 data-[disabled]:pointer-events-none transition-all duration-200" aria-label="Next authors">
+            <span data-icon="arrow_right" class="w-4 h-4"></span>
+          </div>
+        </carousel-component>
+      </div>
+    {{/if}}
+  {{/get}}
+{{/match}}
+
+{{!-- Recommendations list --}}
+{{#match @site.recommendations_enabled}}
+  <div class="recommendations-list flex flex-col gap-5 mt-16 mb-12">
+    <h2 class="text-2xl font-semibold{">{{t "Recommendations"}}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {{recommendations}}
+    </div>
+  </div>
+{{/match}}

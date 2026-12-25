@@ -1,0 +1,27 @@
+/*
+  Post Content Styles
+  ------------------
+  Styles for post-content.hbs template.
+*/
+.post-content {
+  max-width: var(--post-content-max-width);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  margin: auto;
+
+  .post-body {  
+    width: 100%;
+    line-height: var(--text-base--line-height) !important;
+
+    &:only-child {
+      margin-bottom: 3rem;
+    }
+
+    p a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+  }
+}

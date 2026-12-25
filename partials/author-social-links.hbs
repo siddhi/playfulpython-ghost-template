@@ -1,0 +1,170 @@
+{{!--
+  Author Social Links
+  ---
+  Renders author social media icons. Uses direct properties for website, facebook, twitter;
+  `social_url` helper for others. Supports `itemClass` for custom styling of each link.
+
+  Parameters:
+  * itemClass (optional): CSS class to apply to each social link `<a>` tag.
+--}}
+
+{{#if website}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a 
+      slot="trigger"
+      href="{{website}}" 
+      aria-label="Website" 
+      class="{{itemClass}}" 
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="globe" class="scale-95"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      {{readable_url website}}
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if facebook}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="https://facebook.com/{{facebook}}"
+      aria-label="Facebook"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="facebook"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      Facebook
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if twitter}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="https://x.com/{{twitter}}"
+      aria-label="Twitter"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="x"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      X.com
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if instagram}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="instagram"}}"
+      aria-label="Instagram"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="instagram" class="scale-125"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      Instagram
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if tiktok}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="tiktok"}}"
+      aria-label="TikTok"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="tiktok" class="scale-125"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      TikTok
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if youtube}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="youtube"}}"
+      aria-label="YouTube"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="youtube" class="scale-125"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      YouTube
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if linkedin}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="linkedin"}}"
+      aria-label="LinkedIn"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="linkedin" class="scale-115"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      LinkedIn
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if threads}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="threads"}}"
+      aria-label="Threads"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="threads" class="scale-90"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      Threads
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if bluesky}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="bluesky"}}"
+      aria-label="Bluesky"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="bluesky" class="scale-80"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      Bluesky
+    </div>
+  </tooltip-component>
+{{/if}}
+{{#if mastodon}}
+  <tooltip-component direction="top" align="center" arrow="true" trigger="hover">
+    <a
+      slot="trigger"
+      href="{{social_url type="mastodon"}}"
+      aria-label="Mastodon"
+      class="{{itemClass}}"
+      target="_blank" rel="noopener noreferrer"
+    >
+      <div data-icon="mastodon" class="scale-120"></div>
+    </a>
+    <div slot="content" class="bg-content-alt text-page rounded-lg px-3 py-2 shadow-sm text-sm whitespace-nowrap font-normal">
+      Mastodon
+    </div>
+  </tooltip-component>
+{{/if}}

@@ -1,0 +1,66 @@
+/*
+  Dialog Element Styles
+  ---------------------
+  Base styles for native <dialog> element.
+  Mobile: bottom drawer. Desktop: centered modal.
+*/
+
+dialog {
+  --dialog-transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+
+  position: fixed;
+  margin: auto;
+  inset: 0;
+  width: 100%;
+  background: var(--color-page);
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-card);
+  transition-behavior: allow-discrete;
+  will-change: transform, opacity, overlay, display;
+
+  @apply shadow-2xl z-50 transition-all ease-(--dialog-transition-timing-function);
+  @apply sm:w-[90vw] sm:max-h-[85vh] sm:duration-300;
+  @apply max-sm:top-auto max-sm:m-0 max-sm:rounded-bl-none max-sm:rounded-br-none max-sm:duration-450;
+}
+
+dialog::backdrop {
+  @apply bg-black/20 backdrop-blur-[2px] opacity-100 ease-out duration-200;
+}
+
+dialog:not([open]) {
+  @apply sm:scale-98 sm:opacity-0;
+  @apply max-sm:translate-y-full;
+}
+
+dialog:not([open])::backdrop {
+  @apply opacity-0;
+}
+
+@starting-style {
+  dialog[open] {
+    @apply sm:scale-98 sm:opacity-0;
+    @apply max-sm:translate-y-full;
+  }
+
+  dialog:not([open]) {
+    @apply sm:scale-100 sm:opacity-100;
+    @apply max-sm:translate-y-0;
+  }
+
+  dialog[open]::backdrop {
+    @apply opacity-0;
+  }
+
+  dialog:not([open])::backdrop {
+    @apply opacity-100;
+  }
+}
+
+
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}

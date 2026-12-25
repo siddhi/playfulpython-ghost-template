@@ -1,44 +1,38 @@
-<!DOCTYPE html>
-<html lang="{{@site.locale}}">
-<head>
-    {{! Page Meta }}
-    <title>{{meta_title}}</title>
+{{!< layout}}
 
-    {{> head}}
-    {{!-- Node JS (Windows Local mode) do not link these files automatically --}}
-    {{!--
-    <script defer src="/public/cards.min.js?v=eb2c0a021c"></script> 
-    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=eb2c0a021c"> 
-    --}}
-    {{ghost_head}}
+<div class="w-screen">
+  {{> "site-sidebar"}}
 
-</head>
-<body class="{{#if @site.cover_image}}cover{{/if}} {{body_class}}" {{#if @site.cover_image}}style="background: url({{@site.cover_image}}) no-repeat center center fixed;"{{/if}}>
+  <div class="site-content w-full xl:pl-(--site-sidebar-width)">
 
-    {{> svg-icons}}
+    {{!-- Desktop header --}}
+    <header class="container relative z-1 items-center justify-between !py-6 hidden xl:flex">
+      <div class="flex items-center relative w-76" data-ghost-search>
+        <span data-icon="search" class="absolute left-3 top-1/2 -translate-y-1/2 z-1 text-content-alt text-sm"></span>
+        <input type="text" placeholder='{{t "Search..."}}' class="w-full input pl-9 shadow-2xs">
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 z-1 text-content-muted text-xs opacity-90" data-search-hint>⌘K</span>
+      </div>
 
-    <!-- start: .mobile.main-nav -->
-    <nav class="mobile main-nav hide-on-desktop-lg">
-        {{navigation}}
-    </nav>
-    <!-- end: .mobile.main-nav -->
-    <div class="menu-overlay hide-on-desktop-lg"></div>
+      {{> "auth-links" class="bg-page/60 backdrop-blur-sm p-1 pl-5 rounded-full -m-1"}}
+    </header>
 
-	<!-- start: #wrapper -->
-	<div id="wrapper">
+    {{!-- Mobile header --}}
+    <header class="container relative z-1 flex items-center justify-between !py-6 xl:hidden" data-color-scheme="{{{block "mobile-header-color-scheme"}}}">
+      {{> "site-logo"}}
 
-		{{> header}}
+      <div role="button" tabindex="0" aria-label="Open navigation menu" class="group flex items-center justify-center w-9 h-9 text-content-alt" data-nav-toggle>
+        <span data-icon="menu_search" class="text-2xl group-hover:scale-105 transition-transform ease-out-quad duration-400 text-content-alt"></span>
+      </div>
+    </header>
 
-        {{{body}}}
+    <main id="site-main" role="main" class="container !mt-3">
+      {{{body}}}
+    </main>
 
-		{{> footer}}        
+    {{> "site-footer"}}
+  </div>
+</div>
 
-    </div>
-    <!-- end: #wrapper -->
-
-    {{ghost_foot}}
-
-    <script src="{{asset 'dist/scripts.min.js' }}" defer></script>
-
-</body>
-</html>
+{{#if @custom.show_scroll_indicator}}
+  <scroll-indicator icon="arrow_up"></scroll-indicator>
+{{/if}}

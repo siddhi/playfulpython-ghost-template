@@ -1,0 +1,41 @@
+/*
+  Menu Navigation
+  ---------------
+  Styles for the menu navigation component (<menu-nav>).
+  Handles responsive grid layouts and external link icons.
+*/
+
+menu-nav {
+  display: block;
+  width: 100%;
+}
+
+menu-nav nav {
+  width: 100%;
+}
+
+/* Column customization - ensure enough space between columns */
+menu-nav nav > div {
+  min-width: 0; /* Prevent overflow in flex containers */
+}
+
+menu-nav a {
+  display: inline-block; /* Ensure hover works correctly */
+}
+
+/* External link icon for menu-nav when show-external-icon="true" */
+menu-nav[show-external-icon="true"] a[target="_blank"]:after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-start: 0.3em;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14'%3E%3C/path%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background-color: currentColor;
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+

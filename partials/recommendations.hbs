@@ -1,0 +1,51 @@
+{{!--
+  Recommendations
+  ---------------
+  Ghost's default recommendations partial. Used in {{recommendations-list}} partial.
+  Can be used as {{recommendations}} or {{recommendations limit=limit}}
+
+  Parameters:
+  * limit: Number of recommendations to display
+--}}
+
+{{#if recommendations}}
+  {{#foreach recommendations}}
+    <a href="{{this.url}}" data-recommendation="{{id}}" target="_blank" rel="noopener" 
+      class="
+        group relative z-0 flex flex-col h-full p-6 border border-stroke rounded-card transition-all duration-300
+        before:absolute before:-inset-3 before:rounded-[calc(var(--radius-card)*2)] before:content-[''] before:bg-(--hover-bg-color) before:opacity-0 before:scale-95 before:transition-all before:-z-10 before:duration-240 before:ease-out-quad hover:before:opacity-100 hover:before:scale-100
+      "
+      style="--hover-bg-color:var(--color-page-alt);"
+    >
+      {{!-- Content --}}
+      <div class="flex flex-col gap-3">
+        <header class="flex items-center gap-3">
+          {{!-- Icon --}}
+          <div class="shrink-0 flex items-center justify-center w-8 h-8 p-1.5 bg-page-alt rounded-xl border border-transparent group-hover:border-accent/10 transition-colors">
+            {{#if favicon}}
+              <img
+                src="{{favicon}}"
+                alt="{{title}}"
+                loading="lazy"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.parentNode.innerHTML='<span data-icon=&quot;globe&quot; class=&quot;w-5 h-5 text-content-muted&quot;></span>';"
+              />
+            {{else}}
+              <span data-icon="globe" class="w-5 h-5 text-content-muted"></span>
+            {{/if}}
+          </div>
+          
+          <h3 class="text-base font-bold text-content-alt pt-1.5 leading-tight line-clamp-2">
+            {{title}}
+          </h3>
+        </header>
+
+        {{#if description}}
+          <p class="text-sm text-content-muted line-clamp-3 leading-relaxed">
+            {{description}}
+          </p>
+        {{/if}}
+      </div>
+    </a>
+  {{/foreach}}
+{{/if}}
