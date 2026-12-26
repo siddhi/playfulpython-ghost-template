@@ -189,7 +189,7 @@ Limit transitions to 150ms color or underline changes. Keep the page still durin
 | Story selection, digest and workshop order | `home.hbs`, `partials/loop.hbs`, `partials/post-card.hbs` |
 | Ghost signup flow and newsletter settings | `partials/site-footer.hbs`, `assets/css/base/form.css` |
 | Reading layout and code | `post.hbs`, `partials/post-content.hbs`, `assets/css/components/post-content.css` |
-| Archive links and progressive loading | `index.hbs`, `tag.hbs`, `partials/pagination.hbs` |
+| Archive and pagination links | `index.hbs`, `tag.hbs`, `partials/review-pagination.hbs` |
 
 Preserve Ghost's font overrides, member access rules, metadata and structured data. The current theme's 580px grid threshold and 18rem desktop sidebar belong to the existing layout. Scope the new grid to redesigned templates until the shared shell is migrated.
 

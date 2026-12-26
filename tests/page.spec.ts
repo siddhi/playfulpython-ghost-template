@@ -7,6 +7,7 @@ test('static pages share navigation and omit post controls', async ({ page }) =>
     expect(response?.status()).toBe(200);
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', page.url());
     await expect(page.locator('main')).toHaveCount(1);
+    await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('article')).toHaveCount(1);
     await expect(page.locator('.review-page [data-content]')).toHaveCount(1);
     await expect(page.locator('.review-meta,.review-credits,.review-next,#comments,.review-cover')).toHaveCount(0);
@@ -14,12 +15,22 @@ test('static pages share navigation and omit post controls', async ({ page }) =>
     await expect(page.locator('.review-nav .review-action')).toHaveAttribute('href', /^\/#(newsletter|archive)$/);
     await page.keyboard.press('Tab');
     await expect(page.locator('.review-skip')).toBeFocused();
+    await expect(page.locator('.review-skip')).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#site-main$/);
     const menu = page.locator('.review-toggle');
     if (page.viewportSize()!.width < 768) {
       await menu.click();
       await expect(page.locator('[data-ghost-search]')).toBeVisible();
+    }
+    await page.evaluate(() => document.fonts.ready);
+    const smallTargets = await page.locator('header a, header button, footer a, footer button')
+      .evaluateAll(elements => elements.filter(el => {
+        const { width, height } = el.getBoundingClientRect();
+        return width && height && Math.min(width, height) < 44;
+      }).map(el => el.outerHTML));
+    expect(smallTargets).toEqual([]);
+    if (page.viewportSize()!.width < 768) {
       await page.keyboard.press('Escape');
       await expect(menu).toBeFocused();
     }

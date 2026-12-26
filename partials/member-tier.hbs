@@ -1,0 +1,36 @@
+<article class="member-tier">
+  <h2>{{name}}</h2>
+  {{#if description}}
+    <p>{{description}}</p>
+  {{else}}
+    {{#if free}}<p>{{t "Read members-only articles with a free account."}}</p>{{/if}}
+  {{/if}}
+  {{#if benefits}}
+    <ul>{{#foreach benefits}}<li>{{this}}</li>{{/foreach}}</ul>
+  {{/if}}
+  {{#if free}}
+    <div class="member-free">
+      {{#if @member}}
+        {{#unless @member.paid}}<strong>{{t "Current plan"}}</strong>{{/unless}}
+      {{else}}
+        {{> "member-link" signup=true}}
+      {{/if}}
+    </div>
+  {{else}}
+    {{#if trial_days}}
+      {{#unless @member.paid}}<p>{{t "Eligible readers can try this plan for {days} days." days=trial_days}}</p>{{/unless}}
+    {{/if}}
+    {{#foreach @site.portal_plans}}
+      {{#match this "monthly"}}
+        {{#if ../monthly_price}}
+          {{> "member-price" ../this interval="monthly" cadence="month" amount=../monthly_price}}
+        {{/if}}
+      {{/match}}
+      {{#match this "yearly"}}
+        {{#if ../yearly_price}}
+          {{> "member-price" ../this interval="yearly" cadence="year" amount=../yearly_price}}
+        {{/if}}
+      {{/match}}
+    {{/foreach}}
+  {{/if}}
+</article>

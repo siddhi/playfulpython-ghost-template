@@ -1,0 +1,21 @@
+<div data-interval="{{interval}}">
+  <p class="member-price">{{price amount currency=currency}} / {{#match interval "monthly"}}{{t "month"}}{{else}}{{t "year"}}{{/match}}</p>
+  {{#if @member.paid}}
+    {{#foreach @member.subscriptions}}
+      {{#match tier.id ../id}}
+        {{#match plan.interval ../cadence}}
+          {{#match status "!=" "canceled"}}
+            <strong>{{t "Current plan"}}</strong>
+            {{#if cancel_at_period_end}}<span>{{t "Ends after this billing period"}}</span>{{/if}}
+          {{/match}}
+        {{/match}}
+      {{/match}}
+    {{/foreach}}
+    <a class="review-action" href="#/portal/account">{{t "Manage membership"}}</a>
+  {{else}}
+    <a class="review-action" href="#/portal/signup/{{id}}/{{interval}}">
+      {{t "Choose {name}" name=name}}
+      <span class="sr-only">{{#match interval "monthly"}}{{t "Monthly"}}{{else}}{{t "Yearly"}}{{/match}}</span>
+    </a>
+  {{/if}}
+</div>

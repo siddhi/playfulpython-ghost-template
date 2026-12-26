@@ -1,6 +1,5 @@
 // Ghost owns delivery and sets the loading, error and success classes.
-const signup = document.querySelector<HTMLFormElement>('#newsletter form[data-members-form]');
-if (signup) {
+for (const signup of document.querySelectorAll<HTMLFormElement>('#newsletter form[data-members-form], .member-form')) {
   const submit = signup.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const syncState = () => {
     const busy = signup.classList.contains('loading');
@@ -8,6 +7,17 @@ if (signup) {
     signup.setAttribute('aria-busy', String(busy));
   };
   new MutationObserver(syncState).observe(signup, { attributes: true, attributeFilter: ['class'] });
+  syncState();
+  if (signup.matches('.member-form')) {
+    // Portal listens on the form. Cancel native submission even if Portal failed to load.
+    signup.addEventListener('submit', event => {
+      event.preventDefault();
+      setTimeout(() => {
+        signup.querySelector<HTMLElement>('.member-unavailable')!.hidden =
+          signup.matches('.loading, .success, .error');
+      }, 0);
+    });
+  }
   signup.addEventListener('submit', event => {
     if (submit.disabled) {
       event.preventDefault();

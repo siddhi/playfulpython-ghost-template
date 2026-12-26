@@ -1,0 +1,17 @@
+{{#if signup}}
+  {{#if @custom.use_custom_auth_pages}}
+    {{#get "pages" filter="custom_template:custom-sign-up" limit="1" as |pages|}}
+      <a class="review-action" {{#if pages.[0].url}}data-signup-page href="{{pages.[0].url}}"{{else}}href="#/portal/signup"{{/if}}>{{t "Sign up"}}</a>
+    {{/get}}
+  {{else}}
+    <a class="review-action" href="#/portal/signup">{{t "Sign up"}}</a>
+  {{/if}}
+{{else}}
+  {{#if @custom.use_custom_auth_pages}}
+    {{#get "pages" filter="custom_template:custom-sign-in" limit="1" as |pages|}}
+      <a class="review-action" href="{{#if pages.[0].url}}{{pages.[0].url}}{{else}}#/portal/signin{{/if}}">{{t "Sign in"}}</a>
+    {{/get}}
+  {{else}}
+    <a class="review-action" href="#/portal/signin">{{t "Sign in"}}</a>
+  {{/if}}
+{{/if}}

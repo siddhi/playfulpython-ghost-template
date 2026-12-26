@@ -1,0 +1,14 @@
+{{#match pages ">" 1}}
+  <nav class="listing-pages" aria-label="{{t "Post navigation"}}">
+    {{#if prev}}
+      <a href="{{page_url prev}}{{#is "index"}}{{#match prev 1}}#archive{{/match}}{{/is}}">
+        <span aria-hidden="true">← </span>{{t "Newer posts"}}<span class="sr-only"> — {{t "Page {page} of {pages}" page=prev pages=pages}}</span>
+      </a>
+    {{/if}}
+    {{#if next}}
+      <a href="{{page_url next}}">
+        {{t "Older posts"}}<span class="sr-only"> — {{t "Page {page} of {pages}" page=next pages=pages}}</span><span aria-hidden="true"> →</span>
+      </a>
+    {{/if}}
+  </nav>
+{{/match}}

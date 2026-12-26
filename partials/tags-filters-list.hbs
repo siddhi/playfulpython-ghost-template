@@ -1,55 +1,11 @@
-{{!--
-  Tags Filters List
-  -----------------
-  Horizontal scrolling carousel displaying tags with post counts.
-
-  Parameters:
-  * class: Additional CSS classes for carousel-component element
-  * active_slug: Slug of the active tag
---}}
-
-{{#match @custom.tags_filters_list_enabled}}
-  {{#get "tags" limit="15" order="count.posts desc" as |tags|}}
-    {{#if tags}}
-      <carousel-component class="tags-list flex relative items-center gap-3 mb-6 sm:mb-8 {{class}}">
-        <div slot="prev" role="button" tabindex="0" class="absolute start-0 shrink-0 text-xs w-10 h-10 flex items-center justify-center rounded-full bg-page border border-page hover:border-stroke data-[disabled]:opacity-0 data-[disabled]:pointer-events-none transition-all duration-200" aria-label="Previous tags">
-          <span data-icon="arrow_left" class="w-4 h-4"></span>
-        </div>
-
-        <div slot="content" class="!flex items-center gap-2 overflow-x-auto no-scrollbar rounded-full">
-           <a 
-            href="/" 
-            class="
-              shrink-0 px-4 py-2 rounded-full text-xs font-semibold min-w-14 text-center transition-all duration-200 whitespace-nowrap
-              {{#unless ../active_slug}}
-                bg-content-alt text-page
-              {{else}}
-                bg-page-alt hover:bg-accent/10
-              {{/unless}}
-            "
-          >
-              <span class="text-xs font-semibold">{{t "All"}}</span>
-            </a>
-          {{#foreach tags}}
-            <a 
-              href="{{url}}" 
-              class="
-                shrink-0 px-4 py-2 rounded-full text-xs font-semibold  transition-all duration-200 whitespace-nowrap
-                {{#match slug ../../active_slug}}
-                  bg-content-alt text-page
-                {{else}}
-                  bg-page-alt hover:bg-accent/10
-                {{/match}}
-              ">
-              <span class="text-xs font-semibold">{{name}}</span>
-            </a>
-          {{/foreach}}
-        </div>
-
-        <div slot="next" role="button" tabindex="0" class="absolute end-0 shrink-0 text-xs w-10 h-10 flex items-center justify-center rounded-full bg-page border border-page hover:border-stroke data-[disabled]:opacity-0 data-[disabled]:pointer-events-none transition-all duration-200" aria-label="Next tags">
-          <span data-icon="arrow_right" class="w-4 h-4"></span>
-        </div>
-      </carousel-component>
-    {{/if}}
-  {{/get}}
-{{/match}}
+{{#if @custom.tags_filters_list_enabled}}
+  <nav class="listing-filters" aria-label="{{t "Topics"}}">
+    <a href="/#archive"{{#unless active_slug}} aria-current="true"{{/unless}}>{{t "All"}}</a>
+    {{#if topic}}<a href="{{topic.url}}" aria-current="true">{{topic.name}}</a>{{/if}}
+    {{#get "tags" filter="visibility:public" include="count.posts" order="count.posts desc" limit="100"}}
+      {{#foreach tags}}
+        {{#if count.posts}}{{#match slug "!=" ../../active_slug}}<a href="{{url}}">{{name}}</a>{{/match}}{{/if}}
+      {{/foreach}}
+    {{/get}}
+  </nav>
+{{/if}}

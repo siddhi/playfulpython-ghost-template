@@ -1,0 +1,62 @@
+<div class="sunday-review review-listing">
+  {{> "review-header" locked=true}}
+  <main class="review-width" id="site-main">
+    <div class="listing-intro">
+      <div>
+        <p class="review-label">{{t "Page {page} of {pages}" page=pagination.page pages=pagination.pages}}</p>
+        {{#if topic}}
+          <h1>{{topic.name}}</h1>
+          {{#if topic.description}}<p>{{topic.description}}</p>{{/if}}
+        {{else if writer}}
+          {{#with writer}}
+            <h1>{{name}}</h1>
+            {{#if bio}}<p>{{bio}}</p>{{/if}}
+            <div class="listing-social">{{> "author-social-links" itemClass="listing-profile"}}</div>
+          {{/with}}
+        {{else}}
+          <h1>{{t "Archive"}}</h1>
+        {{/if}}
+      </div>
+      {{#if topic.feature_image}}{{> "review-image" topic}}{{/if}}
+      {{#if writer.profile_image}}
+        <img class="listing-portrait" src="{{img_url writer.profile_image size="s"}}" width="160" height="160" alt="">
+      {{/if}}
+    </div>
+    {{#unless writer}}{{> "tags-filters-list" active_slug=topic.slug}}{{/unless}}
+    <div data-posts>
+      {{#foreach posts}}
+        <article data-post-id="{{id}}">
+          <div class="listing-meta">
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+            {{#unless access}}<strong>{{t "Members only"}}</strong>{{/unless}}
+            {{#foreach tags visibility="public" limit="1"}}
+              {{#unless ../../topic}}{{!-- Author and archive always show the primary topic. --}}
+                <a href="{{url}}">{{name}}</a>
+              {{else}}
+                {{#match slug "!=" ../../topic.slug}}<a href="{{url}}">{{name}}</a>{{/match}}
+              {{/unless}}
+            {{/foreach}}
+          </div>
+          <div>
+            <h2><a href="{{url}}">{{title}}</a></h2>
+            {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+            <div class="listing-authors">
+              {{#foreach authors}}
+                {{#if ../../writer}}
+                  {{#match slug "!=" ../../writer.slug}}<a href="{{url}}">{{name}}</a>{{/match}}
+                {{else}}
+                  <a href="{{url}}">{{name}}</a>
+                {{/if}}
+              {{/foreach}}
+            </div>
+          </div>
+          {{#if feature_image}}{{> "review-image"}}{{/if}}
+        </article>
+      {{else}}
+        <p>{{t "No posts yet."}} <a class="review-action" href="/">{{t "Latest"}}</a></p>
+      {{/foreach}}
+    </div>
+    {{> "review-pagination" pagination}}
+  </main>
+  {{> "review-footer"}}
+</div>

@@ -9,8 +9,8 @@
       <button class="review-toggle" type="button" aria-controls="review-menu" aria-expanded="false" hidden>{{t "Menu"}}</button>
       <div id="review-menu">
         <a href="/"{{#is "home"}} aria-current="page"{{/is}}>{{t "Latest"}}</a>
-        <a href="/tag/python/">{{t "Python"}}</a>
-        <a href="/tag/ai/">{{t "Artificial Intelligence"}}</a>
+        <a href="/tag/python/"{{#match topic.slug "python"}} aria-current="page"{{/match}}>{{t "Python"}}</a>
+        <a href="/tag/ai/"{{#match topic.slug "ai"}} aria-current="page"{{/match}}>{{t "Artificial Intelligence"}}</a>
         <a href="/about/"{{#is "page"}}{{#match slug "about"}} aria-current="page"{{/match}}{{/is}}>{{t "About"}}</a>
         <button type="button" data-ghost-search class="review-tool"><span data-icon="search" aria-hidden="true"></span><span>{{t "Search"}}</span></button>
         {{#if @site.members_enabled}}

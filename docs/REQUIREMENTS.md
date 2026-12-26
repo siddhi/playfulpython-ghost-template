@@ -84,7 +84,7 @@ Follow the [illustration system](DESIGN_SYSTEM.md#6-illustration-system). Suppor
 ## 7. Discovery, accessibility and compatibility
 
 - Render public headlines, summaries, bylines, navigation, course links and topic links in the initial HTML. Ensure readers can follow real anchors with JavaScript disabled. Avoid client-side deduplication as the primary selection mechanism.
-- Provide a complete chronological archive. If there is no dedicated archive, expose remaining first-page posts and an ordinary next-page link. Load More may enhance this route. Never skip the articles between the curated selection and page two.
+- Provide a complete chronological archive. If there is no dedicated archive, expose remaining first-page posts and an ordinary next-page link. Use ordinary Newer posts and Older posts links with or without JavaScript. Never skip the articles between the curated selection and page two.
 - Review the homepage title and description for Python and AI coverage. Preserve Ghost’s canonical URL, sharing metadata, structured data, `ghost_head` and `ghost_foot`. Avoid duplicate metadata. Search visibility is a goal, not a guaranteed ranking.
 - Use semantic landmarks, a skip link, keyboard-accessible menus, visible focus, descriptive anchors, labeled form controls and announced feedback. Support reduced motion, 200% zoom and 320px screens without horizontal page scrolling.
 - Scope homepage templates and styles so other routes retain their navigation, member access, forms, pagination and visual design.

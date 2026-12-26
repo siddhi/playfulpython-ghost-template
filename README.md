@@ -737,27 +737,6 @@ Create full-width pages that break out of standard content constraints, perfect 
 
 **Use Cases:** Landing pages, full-width product showcases, portfolio pages, visual presentations
 
-### Shop Template
-
-Specialized template for displaying products in a professional grid layout, ideal for e-commerce or product catalogs.
-
-**Features:**
-- Full-width feature image header with cover style
-- Ghost product cards automatically arranged in responsive 3-column grid
-- Responsive: 1 column on mobile, 2 columns on tablet, 3 columns on desktop
-- Other content (text, images) spans full width between products
-
-**Setup:**
-1. Create a new page in Ghost Admin (e.g., title "Products" or "Shop").
-2. Add Ghost product cards in the editor (use the + menu and select "Product").
-3. Optionally add introductory text or sections between products.
-4. Add a feature image for an eye-catching header.
-5. Open page settings (gear icon).
-6. Under `Template`, select `Shop`.
-7. Publish the page.
-
-**Use Cases:** Product catalogs, digital downloads showcase, services listing, online shop pages
-
 ### Sign In and Sign Up Pages
 
 Create custom sign-in and sign-up pages with your own content and styling, or use Ghost's built-in portal.

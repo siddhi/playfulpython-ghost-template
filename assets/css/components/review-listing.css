@@ -1,0 +1,47 @@
+.review-listing {
+  & .review-name { font-size: clamp(2rem, 9vw, 4rem); padding-block: .75rem; }
+  & main { padding-bottom: var(--space); }
+  & .listing-intro, & article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    padding-block: var(--space);
+    border-bottom: 1px solid var(--rule);
+  }
+  & .listing-intro { border-bottom: 3px double var(--ink); }
+  & h1 { margin-top: .5rem; font-size: clamp(2.25rem, 5vw, 3.625rem); }
+  & :is(h1,h2) + p { max-width: 65ch; margin-top: .625rem; }
+  & main img { width: 100%; height: clamp(8rem, 14vw, 12rem); object-fit: contain; }
+  & main .listing-portrait { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
+  & :is(.listing-social,.listing-pages,.listing-meta,.listing-authors,.listing-filters) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+    color: var(--ink-secondary);
+    font: 600 .875rem/1.5 var(--ui);
+  }
+  & :is(.listing-meta,.listing-authors,.listing-filters,.listing-pages) a, & .listing-profile {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    max-width: 100%;
+    text-decoration: underline;
+  }
+  & .listing-profile { justify-content: center; width: 2.75rem; font-size: 1.125rem; }
+  & .listing-meta strong, & .listing-meta a, & .listing-pages, & .listing-filters [aria-current] {
+    color: var(--vermilion);
+  }
+  & .listing-filters { padding-block: .5rem; border-bottom: 1px solid var(--rule); }
+  & .listing-filters [aria-current] { font-weight: 800; text-decoration-thickness: 3px; }
+  & .listing-pages { justify-content: center; gap: .5rem var(--space); padding-top: var(--space); }
+
+  @media (min-width: 768px) {
+    & .listing-intro { grid-template-columns: 1fr 22%; align-items: center; }
+    & article { grid-template-columns: 16% 1fr 22%; gap: var(--gap); }
+    & article:not(:has(img)) > div:nth-child(2) { grid-column: 2 / -1; max-width: 46rem; }
+    & .listing-meta { flex-direction: column; align-items: start; padding-top: .375rem; }
+    & .listing-meta strong { margin-top: .5rem; }
+    & main img { justify-self: end; }
+  }
+}

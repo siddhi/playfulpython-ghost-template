@@ -1,0 +1,166 @@
+/* Loaded only inside Ghost Portal. Keep Portal's layout and native interaction states. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Review Inter";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Map Portal's own palette so dividers, nested panels and status text follow the edition. */
+html:root {
+  --paper: #fcf8ef;
+  --soft: #faf1df;
+  --ink: #1b130f;
+  --muted: #605349;
+  --rule: #887666;
+  --accent: #b32410;
+  --hover: #881b0c;
+  --field: #fff;
+  --blackrgb: 27,19,15;
+  --whitergb: 252,248,239;
+  --grey1rgb: 27,19,15;
+  --grey13rgb: 250,241,223;
+  --body: "Review Inter", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --white: var(--paper);
+  --black: var(--ink);
+  --grey0: var(--ink);
+  --grey1: var(--ink);
+  --grey2: var(--ink);
+  --grey3: var(--ink);
+  --grey4: var(--muted);
+  --grey5: var(--muted);
+  --grey6: var(--muted);
+  --grey7: var(--muted);
+  --grey8: var(--rule);
+  --grey9: var(--rule);
+  --grey10: color-mix(in srgb, var(--rule) 65%, var(--paper));
+  --grey11: var(--grey10);
+  --grey12: color-mix(in srgb, var(--rule) 30%, var(--paper));
+  --grey13: var(--soft);
+  --grey14: var(--soft);
+  --brandcolor: var(--accent) !important;
+  --red: var(--accent);
+  --darkerRed: var(--hover);
+}
+html:root[data-color-scheme="dark"] {
+  --paper: #1b1512;
+  --soft: #251d19;
+  --ink: #fcf8ef;
+  --muted: #decfc0;
+  --rule: #aa9583;
+  --accent: #ff9079;
+  --hover: #ffb2a1;
+  --field: #332620;
+  --blackrgb: 252,248,239;
+  --whitergb: 27,21,18;
+  --grey1rgb: 252,248,239;
+  --grey13rgb: 37,29,25;
+}
+
+html body, body :is(button,button span,input,textarea,select,label,p,li,a) {
+  font-family: var(--body) !important;
+}
+body .gh-portal-popup-background { background: rgb(27 19 15 / 56%); }
+body .gh-portal-popup-wrapper {
+  padding-inline-end: 0 !important;
+  margin-inline-end: 0 !important;
+  overflow-x: hidden;
+}
+html[data-color-scheme="dark"] .gh-portal-popup-container { color-scheme: dark; }
+body .gh-portal-popup-container, body .gh-portal-notification {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  box-shadow: 0 12px 48px rgb(20 12 8 / 28%);
+}
+body .gh-portal-popup-container {
+  border-top: 4px solid var(--accent);
+}
+body .gh-portal-popup-container :is(h1,h2,h3,h4,.gh-portal-product-name,.gh-portal-product-price) {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+body .gh-portal-popup-container .gh-portal-main-title {
+  font: 850 clamp(2.6rem, 6vw, 3.6rem)/1.08 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+body .gh-portal-list-detail h3 { font-size: 1.9rem; }
+body .gh-portal-popup-container :is(.gh-portal-input,textarea,select) {
+  background: var(--field);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 1.6rem;
+  min-height: 44px;
+}
+body .gh-portal-input-label { color: var(--ink); font-weight: 650; }
+body .gh-portal-input::placeholder { color: var(--muted); }
+body .gh-portal-popup-container :is(.gh-portal-btn-link,.gh-portal-btn-branded,.gh-portal-list-action,.gh-portal-btn-back,.gh-portal-link,a:not(.gh-portal-btn-primary)) {
+  color: var(--accent) !important;
+  text-underline-offset: .18em;
+}
+body .gh-portal-popup-container :is(.gh-portal-btn-link,a):hover { text-decoration: underline; }
+body .gh-portal-btn.gh-portal-btn-primary, body .gh-portal-btn.gh-portal-btn-product {
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--accent) !important;
+  color: var(--paper) !important;
+  font-weight: 700;
+}
+body .gh-portal-btn.gh-portal-btn-primary:enabled:hover { background: var(--hover) !important; }
+body .gh-portal-closeicon-container .gh-portal-closeicon,
+body .gh-portal-avatar svg { color: var(--ink) !important; opacity: 1; }
+body .gh-portal-closeicon-container:hover .gh-portal-closeicon { color: var(--accent) !important; }
+body .gh-portal-products-pricetoggle { background: var(--grey12); }
+body .gh-portal-products-pricetoggle .gh-portal-btn { color: var(--ink); }
+body .gh-portal-products-pricetoggle .gh-portal-btn.active { color: var(--accent); }
+body .gh-portal-account-footermenu .gh-portal-btn { min-height: 44px; }
+body .gh-portal-triggerbtn-container { background: var(--accent) !important; color: var(--paper) !important; }
+body .gh-portal-popup-container:focus-visible { outline: none !important; }
+body .gh-portal-share-action svg { color: var(--ink); }
+body .gh-portal-share-action.gh-portal-btn-primary svg { color: var(--paper); }
+body .gh-portal-share-action.twitter svg path { fill: var(--ink); }
+body .gh-portal-share-action.gh-portal-btn-primary svg path { stroke: var(--paper); }
+body .gh-portal-share-more-menu, body .gh-portal-datepicker-popover {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+body .gh-portal-popup-container textarea.gh-portal-input { min-height: 96px; }
+html[data-color-scheme="dark"] .gh-portal-share-more-item[href*="threads."] svg { filter: invert(1); }
+body .gh-portal-notification-closeicon { color: var(--ink) !important; }
+body .gh-portal-for-switch input:checked + .input-toggle-component {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+body .gh-portal-for-switch input:not(:checked) + .input-toggle-component { background: var(--rule); }
+body .gh-portal-action-footer, body .gh-portal-btn-unsubscribe { background: var(--paper); }
+body .gh-portal-product-card { background: var(--soft); border-radius: 4px; }
+@media (max-width: 480px) {
+  body .gh-portal-popup-container .gh-portal-main-title {
+    font-size: 2.4rem;
+    overflow-wrap: anywhere;
+  }
+  body .gh-portal-gift-checkout-left { min-width: 0; padding-inline: 16px; }
+  body .gh-portal-gift-duration-switch button { min-width: 0; padding-inline: 4px; }
+  body .gh-portal-product-card { min-width: 0; }
+  body .gh-portal-list-detail { min-width: 0; overflow-wrap: anywhere; }
+}
+body .gh-portal-error-message, body .gh-portal-error { color: var(--accent); }
+body :focus-visible, body .gh-portal-for-switch input:focus-visible + .input-toggle-component {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body *, body *::before, body *::after { transition-duration: 0s !important; animation-duration: .01ms !important; }
+}

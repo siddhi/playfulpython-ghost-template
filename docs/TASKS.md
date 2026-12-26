@@ -1,3 +1,124 @@
+# Playful Python sign-in, sign-up and membership implementation
+
+Apply the [Sunday Review design system](DESIGN_SYSTEM.md) to [Sign in](../custom-sign-in.hbs), [Sign up](../custom-sign-up.hbs) and [Membership](../custom-membership.hbs). Keep Ghost responsible for authentication, access and checkout. Use Portal for account details, newsletter preferences, billing, plan changes and sign-out. Preserve the [newsletter and member access behavior](DESIGN.md#newsletter-and-member-access) on existing routes.
+
+## 1. Map member journeys in local Ghost
+
+- [x] Verify the active theme, installation path and local URL before making changes. Recheck the [recorded baseline](LOCAL_BASELINE.md) with open signup, a free plan and custom authentication pages turned off. Record published template assignments, URLs, navigation, newsletter settings and available tiers.
+- [ ] Capture the three current templates using temporary local pages where needed. Trace entry points from desktop and mobile navigation, the newsletter, restricted content, `review-header`, `auth-links` and the legacy footer. Record where each journey lands after confirmation, cancellation or sign-out.
+- [x] Prepare guest, free and paid reader cases. Include a member who does not receive the selected newsletter. Identify which cases need isolated mail, test billing or simulated data before running them.
+
+## 2. Share the Sunday Review layout
+
+- [x] Use `layout.hbs`, `review-header` and `review-footer` with a skip link, one main landmark and one H1. Preserve Ghost metadata, injection hooks, search, navigation, font overrides and color settings. Avoid a second signup form in the footer.
+- [x] Share the sign-in and sign-up form markup in a partial. Keep the form in a narrow reading column with the editor’s title and introduction. Preserve membership excerpt and body content around the plan comparison. Keep editor content outside forms to avoid nested controls.
+- [x] Replace the full-height split screen and membership background overlay with responsive artwork that leaves the primary action easy to find. Check feature image, site cover fallback on auth pages, captions, alt text and the layout without artwork.
+- [x] Scope styles under `assets/css/components/` and import them through `assets/css/index.css`. Use the existing paper, ink, vermilion, type and rule styles in both color schemes. Translate new interface copy through `locales/en.json`.
+
+## 3. Route readers according to Ghost settings
+
+- [x] Honor `@custom.use_custom_auth_pages` for sign-in and free registration links, including links between the three pages. Resolve published URLs by template. Fall back independently to `#/portal/signin` or `#/portal/signup` when disabled or missing. Replace the membership page’s JavaScript-only sign-in link.
+- [x] Keep Subscribe and Newsletter pointing to `/#newsletter` on these pages when signup is open. Use `/#archive` when closed. Keep the membership comparison reachable through Ghost navigation without assuming a slug.
+- [x] Check direct visits as well as navigation. For invite-only sites, keep existing-member sign-in and suppress public registration. When membership is disabled, remove unavailable actions and offer public reading. Prevent closed signup through free or paid calls to action.
+- [x] For signed-in readers, replace redundant forms and guest prompts with My Account and a route back to reading. Verify Portal preferences, billing where available, sign-out and return focus after Portal closes.
+
+## 4. Complete passwordless sign-in and registration
+
+- [x] Preserve Ghost’s `data-members-form` modes, email binding, signup name binding and confirmation behavior. Give inputs unique IDs, matching visible labels, appropriate autocomplete and clear required-field instructions. Keep sign-in email-only.
+- [x] Explain what registration includes. Check Ghost’s newsletter defaults and honor the [newsletter selection rules](REQUIREMENTS.md#4-newsletter-behavior) for any opt-in. Handle missing or inactive selections without silently subscribing readers to every list.
+- [x] Show distinct pending, check-your-email and recoverable error messages inline. Announce updates, prevent duplicate submissions while busy, preserve input after errors and allow correction and retry without reloading. Scope any shared logic in `assets/js/review-signup.ts` so the homepage keeps working.
+- [x] Cover invalid input, an existing account, a failed request and an expired or reused link. Provide a path to request another link. If scripts fail, explain how to proceed and prevent native form submission from putting personal details in the URL.
+
+## 5. Make membership plans accurate and actionable
+
+- [x] Render eligible Ghost tiers, descriptions, benefits, trial terms and currency-formatted prices from site data. Remove the arbitrary ten-tier limit and dependency on a second tier for free pricing. Check free-only, paid-only, mixed and empty results. Offer a useful fallback when plans cannot load.
+- [x] Show the interval selector only when useful. Use keyboard-accessible grouped radios with visible focus. Keep each displayed price, billing period and Portal action in sync. Handle monthly-only and yearly-only plans without blank cards or unavailable checkout links.
+- [ ] Route free registration to the configured signup destination and paid selections to the matching Ghost tier and interval. Give each action an accessible name identifying the plan. Verify trial eligibility, checkout cancellation and recovery from unavailable checkout.
+- [x] Replace the inline subscription loop that redeclares variables for multiple subscriptions. Match current tier and billing interval against actual Ghost data. Mark current plans clearly, prevent duplicate purchases and send existing subscribers to Portal for changes. Check free, active, cancelling and multiple subscriptions.
+
+## 6. Verify and document the member experience
+
+- [x] Add read-only Playwright coverage at 320, 390, 768, 1024 and 1440px. Check page landmarks, form labels, routing fallbacks, reader states, interval switching, price/action agreement, overflow and console errors. Run settings and account changes serially and restore the local baseline.
+- [x] Use a verified local mail catcher for sign-in, signup, confirmation, retry and sign-out. Confirm the resulting account, newsletter choice and access to restricted content. Check anonymous HTML for `PRIVATE_FIXTURE_` leaks before login and after logout. Use test billing only. Keep credentials, session files and magic links out of Git.
+- [ ] Review light and dark screenshots at all five widths with long copy, missing images and varied plan counts. Check keyboard and screen reader operation, 2px focus outlines with 3px offset, 44px controls, contrast, reduced motion, 200% zoom and public navigation without JavaScript.
+- [x] Run `npm run build`, `npm test` and packaged GScan. Recheck homepage and article newsletter flows, locked posts and pages, archive, tag, author, courses and legacy templates. Record automated results, manual checks, simulations and unverified cases separately.
+- [x] Document how editors publish and link the three templates, switch between custom pages and Portal, configure tiers and newsletter choices, and verify guest and member views. Include the fallback when a page is unpublished.
+
+### Membership verification record
+
+**Portal follow-up.** Removed the separate Account template and account redirects. The empty local Account page is now a draft. Both `/#/portal/account` and `/signin/#/portal/account` open Ghost Portal. The custom Sign In and Sign Up pages remain enabled. The [Portal test](../tests/portal.spec.ts) checks 28 screen states in light and dark across all five widths, including signed-out entry, sign-in failure and retry, signup newsletter selection, confirmations, free and paid account views, profile, email preferences and help, plans, cancellation confirmation, gifts, sharing, recommendations and support responses. The suite passed 120 tests with the Portal and custom authentication checks enabled. Reader sessions, email responses and paid availability were simulated for these UI checks. No live transaction, cancellation or external checkout was performed. See the [editor guide](MEMBER_EDITING.md#verify-portal-styling-after-ghost-updates) for repeatable checks.
+
+**Setup.** Ghost 6.85.1 at http://localhost:2368/ in D:\Projects\playfulpython served the active Playful Python theme. All 14 pages used the default template. Custom authentication was off, registration was open and Portal offered Free. The separate paid tier had a monthly price but was unavailable through Portal. The active newsletters were Playful Python and Python Monthly. The theme selected Playful Python. Primary navigation linked Home, About and Courses. Secondary navigation linked Terms of Service and Privacy Policy.
+
+**Isolation and restoration.** Used a temporary SQLite copy at the same local installation and URL. Assigned Sign In to /signin/, Sign Up to /subscribe/ and Membership to /account/ and enabled custom links. Captured the old and new pages. Replaced external delivery in the test process with a verified loopback SMTP catcher. Removed the temporary database and captured mail, restarted the original service and checked the original page assignments, homepage, Portal links and Admin response. Follow the [editor guide](MEMBER_EDITING.md) to enable the templates.
+
+**Automated.** Production build succeeded. All 120 Playwright checks passed across 320, 390, 768, 1024 and 1440px with the optional three-page configuration. Tests include script-free public navigation, form state and focus, earlier newsletter and access checks, courses and listings. Packaged Ghost 6 GScan reported only the existing featured-courses limit="all" warning. An intermittent Prism error comes from the site's injected footer calling the asynchronously loaded CDN library. The browser test annotates that specific error and fails for other page exceptions. Site code injection was left unchanged.
+
+**Browser and mail.** Reviewed 30 light and dark captures. Checked keyboard navigation, accessibility snapshots, required fields, focus, touch targets, reduced motion and enlarged text. The missing imported cover now collapses when scripts run. Tested invalid addresses, blocked Portal, simulated request failure and retry, actual signup and sign-in confirmations, existing reader registration and reused links. Ghost controlled link validity and rate limiting. Confirmation and sign-out returned to the homepage. Only Playful Python was selected at registration. Existing registration with an empty selection preserved the previous subscription. A separately opted-out test reader saw preferences without a latest issue. Portal opened preferences and returned focus to My Account after Escape. Checked the free current plan, sign-out, protected article and page markers, and a temporary legacy contact page.
+
+**Simulations and remaining checks.** [Member tests](../tests/member.spec.ts) render the theme partials with guest, free and paid contexts, open, invite-only and disabled access, missing custom pages, optional artwork, long plan text, empty and mixed tiers, single and dual rates, trials and multiple subscriptions including cancellation at period end. The local site has no test billing configuration. Complete the unchecked journeys with test checkout, trial eligibility, cancellation and recovery from checkout failure. No payment was attempted. Screen reader audio, actual browser zoom at 200% and a full set of varied-plan screenshots remain unverified. The enlarged-text checks used 200% root type size.
+
+# Playful Python tag, author and archive implementation
+
+Apply the [Sunday Review design system](DESIGN_SYSTEM.md) to `tag.hbs`, `author.hbs` and `index.hbs`. Keep Ghost’s existing routes, collection order, page size and member access. The homepage remains the first page of the root collection. Leave the separate tags and authors directories, topic hubs and other custom templates outside this milestone.
+
+## 1. Establish the listing baseline
+
+- [x] Compare the [local baseline](LOCAL_BASELINE.md) with current Ghost data. Capture `/tag/python/`, `/tag/ai/`, `/author/siddharta/`, `/#archive` and `/page/2/`. Record the first, middle and last page URLs, ordered post URLs and totals for each collection where available.
+- [x] Trace `partials/loop.hbs`, `post-card`, `tags-filters-list`, `pagination` and `assets/js/pagination.ts`. Identify other consumers before changing shared markup. Record how the current hidden next links, infinite scroll and Load More behave with scripts enabled and disabled.
+
+## 2. Build a shared Sunday Review listing
+
+- [x] Use `layout.hbs`, `review-header` and `review-footer` on all three templates. Preserve Ghost metadata, canonical URLs, code injection and color settings. Provide a skip link, one main landmark and one H1. Check search, mobile navigation, member controls and the homepage newsletter or archive destination.
+- [x] Build a reusable list partial over the native `posts` context. Render one entry per post in Ghost’s order with a linked H2, publication date, public topic and author links where useful. Omit redundant labels on filtered views. Provide a useful empty state and a route back to recent writing.
+- [x] Use editor-supplied excerpts and optional responsive artwork. Handle long titles, missing fields and multiple authors. Make restricted entries identifiable and link to the original post. Verify anonymous HTML contains no protected text or internal tag names.
+- [x] Scope listing styles to these routes. Use the editorial type scale, paper colors, rules and responsive gutters. Keep entries easy to scan at 320px and align them with the masthead on desktop. Add new interface strings to `locales/en.json`.
+
+## 3. Implement tag and author views
+
+- [x] In `tag.hbs`, render the current tag name, optional description and feature image from Ghost. Verify Python and AI navigation states and links from homepage topic sections. Check a third tag without dedicated navigation.
+- [x] Honor `@custom.tags_filters_list_enabled` on tag and index views. Mark the active tag, keep public tag links keyboard-accessible without scripts and check long labels, many tags and the disabled setting.
+- [x] In `author.hbs`, render the author name, optional portrait, bio, website and social links. Reuse `author-social-links` with accessible names and 44px targets. Check sparse profiles, long biographies and links from the masthead and post bylines.
+- [x] Verify that later pages retain the correct tag or author identity and show only matching posts, including posts with multiple tags or co-authors. Keep page numbers distinguishable in accessible navigation.
+
+## 4. Connect the chronological archive
+
+- [x] Give `index.hbs` an archive heading and current page indicator. Preserve the existing split between the homepage’s curated sections and `partials/review-archive.hbs`. Follow Older posts from `/#archive` to `/page/2/` and provide a return link to `/#archive` from page two.
+- [x] Compare the combined first-page links and subsequent index pages against the native collection. Count each post URL once across the archive, including featured and restricted entries. Check newest-first ordering on paginated views and verify equal timestamps by URL at page boundaries.
+
+## 5. Make pagination work with and without JavaScript
+
+- [x] Render visible, descriptive newer and older links in a labeled navigation landmark using Ghost’s pagination context and `page_url`. Keep links within the current collection. Omit unavailable directions on first, last and single pages. Remove the hidden pagination wrappers on tag and author views.
+- [x] Use only Newer posts and Older posts on archive, tag and author pages. Remove automatic loading, the Load More control and the infinite-scroll dependency.
+- [x] Verify ordinary links navigate within the collection, browser Back restores the previous page, and the footer is reachable without loading more posts.
+
+## 6. Verify the milestone
+
+- [x] Add read-only Playwright coverage for all three templates at 320, 390, 768, 1024 and 1440px. Check headings, navigation states, collection membership, access markers, working links and horizontal overflow. Run temporary content and settings variations separately in local Ghost and restore the baseline.
+- [x] With JavaScript disabled, follow visible links through every page of the local root, Python and author collections. Verify URL coverage, direct entry to later pages and navigation back to page one. Repeat representative paths with scripts enabled.
+- [x] Review screenshots at all five widths in light and dark modes. Check missing artwork, long metadata, 200% browser zoom, keyboard order, visible focus, control sizes, contrast, reduced motion and accessible page numbers on pagination links.
+- [x] Run `npm run build`, `npm test` and GScan on the packaged theme. Compare the homepage, individual posts, static pages, courses and custom directories with their baselines. Record automated results, manual checks and outstanding issues separately.
+
+### Listing verification record
+
+**Baseline.** Ghost 6.85.1 served the active Playful Python theme with 12 posts per page. Ordered URLs and original screenshots are local in `playwright-report/list-before/` (see `data.json`). Each middle and last URL below uses the same collection as its first page.
+
+| Collection | First | Middle | Last | Posts |
+| --- | --- | --- | --- | ---: |
+| Archive | `/#archive` | `/page/5/` | `/page/10/` | 110 |
+| Python | `/tag/python/` | `/tag/python/page/3/` | `/tag/python/page/6/` | 67 |
+| AI | `/tag/ai/` | — | Same | 4 |
+| Siddharta | `/author/siddharta/` | `/author/siddharta/page/5/` | `/author/siddharta/page/9/` | 105 |
+| Python Lab | `/tag/python-lab/` | — | Same | 2 |
+
+**Implementation.** The old hidden next links supported automatic scrolling on tag and author pages. Only the index exposed a script-free fallback and a scripted Load More control. All three now offer only ordinary links so the footer stays reachable. Calling `review-pagination` directly with the native pagination object prevents intermittent fallback to Ghost’s default markup during concurrent development requests. Custom directories still use `loop` and `post-card`. The sidebar also uses `post-card`.
+
+**Automated.** Production build and 100 Playwright tests passed. Packaged GScan found no errors and one existing warning for `limit="all"` in `featured-courses.hbs`. Compared every ordered listing against the captured URLs, checked anonymous access labels and private markers, and compared root coverage and dates with published database rows. The 12 homepage stories and 98 later entries cover all 110 URLs once, including the timestamp tie at the page 7 boundary. The full script-free walks run at 1024px. The other widths check round trips. Scripted tests check both directions, accessible page numbers, footer access and browser Back on all three collections.
+
+**Browser review.** Reviewed light and dark captures at all five widths in `playwright-report/list-after/`. At 200% Chromium zoom all three routes fit a 625px viewport. Checked focus, reduced motion, search, guest sign-in link, newsletter destination, bylines and topic links. Pagination and social controls measured at least 44px high. Minimum measured listing contrast was 6.23:1. Temporary local checks covered a co-author, long metadata, artwork, a sparse profile, an empty list and 38 keyboard-accessible filter links. Forced the enabled filter branch in the template and verified the default disabled setting. Restored the templates and local data. Home, post, About, Courses and workshop checks passed. Local Ghost has no published directory routes. Both directory templates rendered their original cards when temporarily assigned to a local page.
+
+**Limits.** Verified the accessibility tree without listening to a screen reader. No live member login was used. Some imported image URLs return missing files. Scripted listings remove failed images, while script-free browsers may show broken placeholders. The traversal totals in `tests/listing.spec.ts` refer to this local dataset.
+
 # Playful Python static page implementation
 
 This proposed milestone extends the [Sunday Review design](DESIGN_SYSTEM.md) to default and wide Ghost pages, including About, the editor-maintained Courses catalog and workshop details. The [requirements](REQUIREMENTS.md) cover earlier milestones. Keep existing URLs, specialized templates and member access intact. Defer catalog automation, course rewrites and deployment.
@@ -10,7 +131,7 @@ This proposed milestone extends the [Sunday Review design](DESIGN_SYSTEM.md) to 
 ## 2. Share the publication layout
 
 - [x] Use `layout.hbs`, `review-header` and `review-footer` on both page templates. Preserve Ghost head and foot output, canonical URLs, code injection, language, direction, color settings and `post_class`. Provide a skip link, one main landmark and one article wrapper.
-- [ ] Verify About and Courses navigation states, mobile menu, search, sign-in and account controls. Route Subscribe to a working destination when the page has no signup form. Check disabled signup and custom authentication settings.
+- [x] Verify About and Courses navigation states, mobile menu, search, sign-in and account controls. Route Subscribe to a working destination when the page has no signup form. Check disabled signup and custom authentication settings.
 - [x] Share page markup and reusable prose styles with the post view where practical. Scope page-specific rules to avoid changing posts and specialized templates. Omit post dates, bylines, tags, comments and next-lesson recommendations.
 
 ## 3. Render standard and wide content
@@ -19,7 +140,7 @@ This proposed milestone extends the [Sunday Review design](DESIGN_SYSTEM.md) to 
 - [x] When the title setting is off, suppress the entire generated header, including the wide template’s fallback title. Verify an editor-supplied H1 appears once and the first body card aligns correctly.
 - [x] Center standard prose at about 65 characters per line, capped at 46rem. Keep wide pages usable across the full 1200px content grid. Apply responsive gutters, Source Serif 4 body text and Inter controls.
 - [x] Render Ghost `{{content}}` once with the existing `data-content` hook. Check headings, lists, anchors, buttons, bookmarks, galleries, embeds and wide or full-width cards. Contain overflow within tables and code blocks.
-- [ ] Preserve Ghost previews and access prompts. Check anonymous, authorized and insufficient-access views for restricted pages. Confirm private body text stays out of unauthorized HTML.
+- [x] Preserve Ghost previews and access prompts. Check anonymous, authorized and insufficient-access views for restricted pages. Confirm private body text stays out of unauthorized HTML.
 
 ## 4. Connect the catalog and workshops
 
@@ -31,18 +152,22 @@ This proposed milestone extends the [Sunday Review design](DESIGN_SYSTEM.md) to 
 ## 5. Verify the page milestone
 
 - [x] Add read-only Playwright coverage in `tests/page.spec.ts` for both layouts, title visibility, optional fields, page landmarks, workshop navigation, access boundaries and horizontal overflow. Run content-changing scenarios separately in local Ghost and restore the baseline.
-- [ ] Review screenshots at 320, 390, 768, 1024 and 1440px. Check 200% zoom, heading order, keyboard navigation, visible focus, 44px controls, contrast and reduced motion. Follow public links with scripts disabled.
+- [x] Review screenshots at 320, 390, 768, 1024 and 1440px. Check 200% zoom, heading order, keyboard navigation, visible focus, 44px controls, contrast and reduced motion. Follow public links with scripts disabled.
 - [x] Run `npm run build`, `npm test` and GScan on the packaged theme. Compare home, posts, archive, author, tag, contact, membership and authentication views against their baselines. Record automated results, manual checks and unverified cases separately.
 
 ### Static page verification record
 
-**Baseline.** All 14 local pages used the public default template with the generated title enabled. About links to the welcome post, YouTube and Portal. Courses contains a hand-maintained list of five workshops. AI-Enhanced Coding has artwork, lists, a delivery summary and inquiry details. None of these three pages had Koenig card wrappers. The old templates inherited sidebar offsets and nested the post-content article. The new ones retain the content hook and scroll indicator. Contact, membership, sign-in, sign-up, shop, tags and authors retain their separate templates.
+**Baseline.** All 14 local pages used the public default template with the generated title enabled. About links to the welcome post, YouTube and Portal. Courses contains a hand-maintained list of five workshops. AI-Enhanced Coding has artwork, lists, a delivery summary and inquiry details. None of these three pages had Koenig card wrappers. The old templates inherited sidebar offsets and nested the post-content article. The new ones retain the content hook and scroll indicator. Contact, membership, sign-in, sign-up, tags and authors retain their separate templates.
 
 **Automated.** The production build and 65 Playwright tests passed. Ten additional checks passed with temporary wide and members-only pages. Set `GHOST_WIDE_PAGE` to a local wide page path with a body H1 and hidden generated title, and `GHOST_LOCKED_PAGE` to a restricted path containing a private marker to repeat those tests. Card layout checks use simulated markup. Packaged GScan reported only the existing homepage `limit="all"` warning.
 
 **Local review.** Captured About, Courses and AI-Enhanced Coding at all five widths. Reviewed the workshop across widths. Checked public navigation without scripts, the three promoted links, all five catalog destinations, zero promotions and a temporary article recommendation to Intro Agentic. Restored local variants and promotions. Home, posts, author, tag and archive responded successfully. Contact, membership and both custom authentication templates rendered their original layouts without form submissions.
 
-**Still open.** Verify signed-in account controls, disabled signup and custom authentication routing, authorized and insufficient-tier access, and actual browser zoom. Tests covered 200% text sizing. The local catalog body adds a second H1 (“Trainings”). Five older `/courses/…` links inside AI-Enhanced Coding returned 404 and its email anchor lacks a destination. Correct these in Ghost using the [page editing guide](PAGE_EDITING.md). No editorial changes were retained.
+**Navigation and access.** Local Chromium opened search, followed Subscribe to the homepage newsletter and verified custom sign-in routing and the Portal fallback. Rendered the header with Ghost Handlebars using guest, free and paid member fixtures across open, invite-only and disabled signup. Account and archive links matched all nine states. No live member login or email was used. Ghost draft previews covered all three reader states on members-only and paid pages. All six responses retained the public introduction. Only authorized responses included the private marker, and only unauthorized views showed the access prompt. Removed the draft and restored the temporary sign-in template.
+
+**Accessibility.** At 200% Chromium zoom the viewport changed from 1236 to 618 CSS pixels. About, Courses and AI-Enhanced Coding fit without horizontal scrolling. Checked heading order, keyboard focus and navigation, reduced motion and 44px targets. The lowest measured contrast for primary text, secondary text and accent links against paper was 6.23:1 in light mode and 8.18:1 in dark mode. Disabled the generated title on the local Courses page to retain its existing “Trainings” H1. The five-width suite now checks single headings, skip-link focus and header and footer target sizes.
+
+**Editorial follow-up.** Five older `/courses/…` links inside AI-Enhanced Coding returned 404 locally and its email anchor lacks a destination. See the [page editing guide](PAGE_EDITING.md).
 
 # Playful Python post page implementation
 

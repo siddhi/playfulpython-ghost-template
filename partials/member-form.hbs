@@ -1,0 +1,33 @@
+<form class="member-form" method="post" data-members-form="{{#if signin}}signin{{else}}signup{{/if}}" data-members-autoredirect="false">
+  <p>{{#if signin}}{{t "Enter your email to receive a sign-in link."}}{{else}}{{t "Create a free account to read members-only articles. Both fields are required."}}{{/if}}</p>
+  {{#unless signin}}
+    <label for="member-name">{{t "Name"}}</label>
+    <input id="member-name" data-members-name type="text" autocomplete="name" required pattern=".*\S.*">
+  {{/unless}}
+  <label for="member-email">{{t "Email address"}}</label>
+  <input id="member-email" data-members-email type="email" autocomplete="email" required>
+  {{#unless signin}}
+    {{!-- An unchecked checkbox tells Portal to send an explicit empty newsletter list. --}}
+    <input type="checkbox" hidden disabled data-members-newsletter>
+    {{#get "newsletters" filter="status:active" limit="100"}}
+      {{#foreach newsletters}}
+        {{#match name @custom.homepage_newsletter}}
+          <label class="member-opt"><input type="checkbox" data-members-newsletter value="{{name}}">{{t "Send me the {name} newsletter" name=name}}</label>
+        {{/match}}
+      {{/foreach}}
+    {{/get}}
+  {{/unless}}
+  <button type="submit">{{#if signin}}{{t "Email me a sign-in link"}}{{else}}{{t "Sign up"}}{{/if}}</button>
+  <div role="status">
+    <p data-content="loading">{{t "Sending email…"}}</p>
+    <div data-content="success">
+      <p>{{t "Check your inbox and follow the link to continue."}}</p>
+      <a class="review-action" href="{{url}}">{{t "Request a new link"}}</a>
+    </div>
+  </div>
+  <p role="alert" data-content="error">{{t "We couldn’t send the link. Check your address and try again."}}</p>
+  <p class="member-unavailable" role="alert" hidden>{{t "Email links require JavaScript. Enable it and reload the page to try again."}}</p>
+  <noscript>
+    {{t "Email links require JavaScript. Enable it and reload the page to try again."}}
+  </noscript>
+</form>

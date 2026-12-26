@@ -27,7 +27,6 @@
   "dependencies": {
     "@blossom-carousel/core": "^0.2.0",
     "@tailwindcss/vite": "^4.1.18",
-    "infinite-scroll": "^5.0.0",
     "photoswipe": "^5.4.4",
     "reframe.js": "^4.0.2"
   },
@@ -38,6 +37,7 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.19",
     "autoprefixer": "^10.4.23",
+    "handlebars": "^4.7.10",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
     "vite": "^7.3.0"

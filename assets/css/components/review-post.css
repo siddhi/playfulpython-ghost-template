@@ -71,6 +71,18 @@
 }
 
 .review-page {
+  & .review-nav :is(a, button) { min-width: 2.75rem; }
+  & :is(.review-byline, footer) a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  & .review-byline { align-items: center; padding-block: 0; }
+  & footer .social-icon { color: inherit; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    & footer .social-icon { transition: none; transform: none; }
+  }
   & .review-article > .review-action { margin-bottom: 1rem; }
   & :is(h1, .review-deck) + .review-prose {
     margin-top: var(--space);

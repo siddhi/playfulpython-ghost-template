@@ -7,6 +7,7 @@ import './review-code';
 */
 
 import './review-menu';
+import './review-portal';
 import './review-signup';
 import reframe from "reframe.js";
 
@@ -24,7 +25,6 @@ import { themeConfig } from "./config.ts";
 
 import { NavigationToggle } from './navigation-toggle.ts';
 import { FormHandler } from './form-handler.ts';
-import { Pagination } from './pagination.ts';
 import { Lightbox } from './lightbox.ts';
 import { SyntaxHighlighting } from './syntax-highlighting';
 import { ProgressiveWebAppManager } from "./pwa-manager.ts";
@@ -36,7 +36,12 @@ import { DialogManager } from './dialog-manager.ts';
 new ColorSchemeManager();
 new NavigationToggle();
 new KeyboardShortcuts();
-new Pagination();
+// Legacy imports can point at missing files.
+for (const image of document.querySelectorAll<HTMLImageElement>('.review-listing main img, .review-member .review-cover img')) {
+  const removeBrokenImage = () => (image.closest('.review-member .review-cover') ?? image).remove();
+  image.addEventListener('error', removeBrokenImage, { once: true });
+  if (image.complete && !image.naturalWidth) removeBrokenImage();
+}
 new SyntaxHighlighting();
 new PostsDeduplicator();
 new DialogManager();

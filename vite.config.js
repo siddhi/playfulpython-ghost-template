@@ -91,6 +91,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "assets/js/main.ts"),
         style: resolve(__dirname, "assets/css/index.css"),
+        portal: resolve(__dirname, "assets/css/portal.css"),
       },
       output: {
         entryFileNames: "[name].js",

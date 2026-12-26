@@ -5,6 +5,8 @@
 @import "./variables.css";
 @import "./components/sunday-review.css";
 @import "./components/review-post.css";
+@import "./components/review-listing.css";
+@import "./components/review-member.css";
 @import "./base/tailwind-utilities.css";
 
 
