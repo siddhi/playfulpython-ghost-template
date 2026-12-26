@@ -56,3 +56,13 @@ document.querySelectorAll<HTMLElement>(Lightbox.SELECTOR).forEach(lightbox => ne
 reframe('iframe[src*="youtube.com"]', {
   class: 'reframe-iframe',
 });
+
+// Only unlocked video posts with the Ghost title block enabled have a player.
+const player = document.querySelector<HTMLElement>('.review-post .review-player');
+if (player) {
+  const card = document.querySelector('.review-post .review-prose > :is(.kg-video-card, .kg-embed-card)');
+  if (card) {
+    player.append(card);
+    player.hidden = false;
+  }
+}

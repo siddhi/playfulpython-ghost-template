@@ -180,6 +180,10 @@ Use underlines for inline links and a visible underline on hover for linked head
 
 Limit transitions to 150ms color or underline changes. Keep the page still during reading. Respect reduced motion. Use native links and buttons, a skip link, landmark elements, one page H1 and logical heading order. Announce form feedback through a live region. Maintain readable content at 200% zoom and at 320px width.
 
+### Post template family
+
+Use one Sunday Review reading layout for the default post and all [five alternate templates](DESIGN.md#alternate-post-templates). Only the opening changes. Keep the compact masthead, paper background, type scale, rules, focus treatment and 46rem reading measure consistent. Wider openings may use the 64rem wide-card measure. Keep text and media in separate areas at every zoom level.
+
 ## 8. Applying the system to Ghost
 
 | Responsibility | Existing source |
@@ -188,7 +192,7 @@ Limit transitions to 150ms color or underline changes. Keep the page still durin
 | Masthead, navigation and page alignment | `default.hbs`, `partials/site-sidebar.hbs`, `assets/css/base/common.css` |
 | Story selection, digest and workshop order | `home.hbs`, `partials/loop.hbs`, `partials/post-card.hbs` |
 | Ghost signup flow and newsletter settings | `partials/site-footer.hbs`, `assets/css/base/form.css` |
-| Reading layout and code | `post.hbs`, `partials/post-content.hbs`, `assets/css/components/post-content.css` |
+| Reading layout and code | `post.hbs`, `partials/review-content.hbs`, `assets/css/components/review-post.css` |
 | Archive and pagination links | `index.hbs`, `tag.hbs`, `partials/review-pagination.hbs` |
 
 Preserve Ghost's font overrides, member access rules, metadata and structured data. The current theme's 580px grid threshold and 18rem desktop sidebar belong to the existing layout. Scope the new grid to redesigned templates until the shared shell is migrated.

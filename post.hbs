@@ -1,34 +1,3 @@
 {{!< layout}}
 
-<div class="sunday-review review-post">
-  {{#post}}
-    {{#if access}}{{> "review-header"}}{{else}}{{> "review-header" locked=true}}{{/if}}
-    <main id="site-main">
-      <article class="review-width review-article {{post_class}}">
-        {{> "review-title"}}
-        {{> "review-post-meta"}}
-        {{#if access}}
-          {{#has tag="#table-of-content"}}
-            <table-of-contents h3-class="pl-5"><strong>{{t "On this page"}}</strong></table-of-contents>
-          {{/has}}
-        {{/if}}
-        {{> "review-content"}}
-        {{#if access}}
-          <div class="review-credits">
-            {{tags separator=" · "}}
-            {{#foreach authors}}
-              <p><strong><a href="{{url}}">{{name}}</a></strong>{{#if bio}} — {{bio}}{{/if}}</p>
-              <div class="flex flex-wrap">{{> "author-social-links" itemClass="inline-flex items-center justify-center size-11"}}</div>
-            {{/foreach}}
-          </div>
-          {{> "review-next"}}
-          {{#if comments}}<section id="comments">{{comments}}</section>{{/if}}
-        {{/if}}
-      </article>
-      {{#if access}}{{> "review-newsletter"}}{{/if}}
-    </main>
-  {{/post}}
-  {{> "review-footer"}}
-</div>
-{{#post}}{{> "post-share"}}{{/post}}
-{{#if @custom.show_scroll_indicator}}<scroll-indicator icon="arrow_up"></scroll-indicator>{{/if}}
+{{> "review-post" variant="default"}}

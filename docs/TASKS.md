@@ -1,3 +1,69 @@
+# Playful Python 404 page
+
+Migrate [error-404.hbs](../error-404.hbs) to the [Sunday Review design system](DESIGN_SYSTEM.md). Help readers recognize a missing page and find their way back. Keep Ghost routing, redirects, other error responses and member access unchanged.
+
+## 1. Check how Ghost renders missing URLs
+
+- [x] Capture the current response for a missing top-level URL and a nested URL on local Ghost. Record the HTTP status, document title, error fields and available site and member data.
+- [x] Check that the helpers and partials used by [the listing layout](../partials/review-listing.hbs) work in the error context. Identify any dependencies on post data or additional queries that could prevent the error page from rendering.
+
+## 2. Build the Sunday Review 404 page
+
+- [x] Replace the legacy `default.hbs` sidebar with `layout.hbs`, the compact `review-header`, one `main#site-main` and `review-footer`. Preserve the skip link, Ghost metadata and member navigation.
+- [x] Show the 404 status as a small label, **Page not found** as the only H1 and a short explanation. Use Ghost translation helpers for reader-facing copy. Keep theme diagnostics, stack traces and raw `errorDetails` out of public HTML.
+- [x] Keep **Back to home** linked to `{{@site.url}}` and add **Browse the archive** linked to [the homepage archive](DESIGN.md#moving-between-pages) at `/#archive`. Use ordinary links that work from nested URLs without scripts or post queries.
+- [x] Scope styles to the 404 view. Replace the oversized number and fixed half-viewport height with the shared paper background, type scale, reading width and content-driven spacing. Let actions wrap and keep decorative arrows hidden from assistive technology.
+
+## 3. Verify and document the migration
+
+- [x] Add read-only Playwright tests for both missing URLs. Assert HTTP 404 at the requested URL, a meaningful title, one H1, the shared landmarks and no public diagnostics. Follow both recovery links with JavaScript disabled and verify the archive target exists.
+- [x] Run `npm run build` and `npm test`. Check that a published page still returns 200 and an empty collection still shows its own empty state. Verify signed-out and signed-in navigation where sessions are available.
+- [x] Review screenshots at 320, 390, 768, 1024 and 1440px. Check 200% zoom, keyboard order, skip-link destination, visible focus, 44px action targets and overflow against the [accessibility guidance](DESIGN_SYSTEM.md#7-interaction-and-accessibility).
+- [x] Record the final 404 behavior in [DESIGN.md](DESIGN.md) and acceptance criteria in [REQUIREMENTS.md](REQUIREMENTS.md). Report automated results, manual checks and unverified cases separately.
+
+**Baseline.** Local Ghost 6.85.1 returned HTTP 404 for both `/missing-review-test/` and `/missing-review-test/nested/`. The original title was Playful Python. Ghost supplied statusCode 404 and message “Page not found”. No error details appeared. The shared header and footer rendered the site title, home URL and signed-out navigation. Only the custom sign-in branch needs a page lookup. Recovery uses no collection data.
+
+**Automated checks.** The production build succeeded and all 120 Playwright cases passed, including ten [404 checks](../tests/error-404.spec.ts). About returned 200. A separate Handlebars render with empty posts and stubbed surrounding partials retained “No posts yet.” and Latest.
+
+**Visual review.** Reviewed all five Chromium widths and a 200% zoom equivalent (720 × 450 CSS pixels at 2× scale). Links stack at 320px and fit side by side at 390px. Checked the mobile menu and signed-out Sign In option.
+
+**Unverified.** No authenticated member session was available. The empty collection check used the template in isolation, not a live empty Ghost route.
+
+# Playful Python alternate post templates
+
+This milestone extends the earlier default-post work to all five custom templates. Follow the [design](DESIGN.md#alternate-post-templates) and [acceptance requirements](REQUIREMENTS.md#alternate-post-templates). Keep the existing template filenames and Ghost assignments.
+
+## 1. Share the default post layout
+
+- [x] Capture a baseline for each template and the default post. Record Ghost title settings, access states, card markup and script selectors.
+- [x] Extract the common structure from `post.hbs` into a shared partial with an opening variant. Use `layout.hbs` and the Sunday Review header, main landmark and footer in all six views. Remove legacy sidebar dependencies from these views.
+- [x] Share title visibility, topic, excerpt, byline, revision date, share dialog, contents, body, credits, next step, comments and newsletter logic. Preserve access checks, Ghost metadata and scroll controls.
+- [x] Scope opening styles to review posts. Reuse the existing image, typography and spacing rules. Keep the default opening unchanged.
+
+## 2. Implement the five openings
+
+- [x] Centered — center the title group below a column-width cover and keep body text left aligned.
+- [x] Classic — use a wide cover with a caption above the narrower title and reading column.
+- [x] Inline image — pair text and figure at 1024px and above. Stack text first on smaller screens and collapse the empty column when artwork is absent.
+- [x] No image — omit the article cover and caption without changing listing images or social metadata.
+- [x] Video — replace duplicate content rendering and hiding scripts with a move of the first eligible card from the accessible body. Preserve captions, playback, later embeds and the script-free reading order. Skip promotion for locked posts and hidden title blocks.
+
+## 3. Verify and document
+
+- [x] Add local fixture cases for each template and Playwright assertions for opening order, shared navigation, metadata, title visibility, missing artwork and long titles. Include zero, one and multiple video or embed cards.
+- [x] Compare anonymous, authorized and locked responses with the default post. Inspect raw HTML for private markers and protected media URLs. Check preview, membership prompt, comments and newsletter visibility.
+- [x] Review screenshots at 320, 390, 768, 1024 and 1440px and check 200% zoom. Verify captions, wrapping, video controls, code and table overflow, keyboard focus and public reading without JavaScript.
+- [x] Run `npm run build`, `npm test` and GScan on the packaged theme. Check the default post, homepage, archives, pages, courses and member routes for regressions. Record results and unverified states.
+- [x] Update the [editor guide](POST_EDITING.md) with template selection, artwork behavior, title settings and video fallbacks.
+
+### Verification record
+
+- Captured desktop baselines for the six public layouts with the title enabled under `playwright-report/alternate-before/`. The old Video layout duplicated the body and hid the first card with a script. The shared layout now renders one `[data-content]` article body. Only an unlocked Video opening has a `.review-player` destination for the first top-level `.kg-video-card` or `.kg-embed-card`.
+- Ghost 6.85.1 supplies the native title visibility flag for pages only. The [editor guide](POST_EDITING.md) documents the optional `#hide-title` post tag. Hidden openings leave cards in their original positions.
+- All 210 [preview checks](../tests/fixtures/README.md#alternate-post-previews) passed across six templates and five widths, including script-free reading. Anonymous member-only previews excluded private markers and media URLs. Ghost’s free-member preview returned the protected body. These checks cover comment and newsletter visibility, without signing in, posting comments or sending mail.
+- Reviewed captures in `playwright-report/alternate-after/`. At 200% Chromium zoom all six layouts retained menu focus on dismissal and fit the viewport. Enlarged navigation and footer targets after the first zoom review. Verified native video playback with a local stream. Third-party player services were not tested.
+- Production build and 110 regression tests passed. GScan found no errors in the packaged theme and reported the existing `limit="all"` warning in `partials/featured-courses.hbs`.
+
 # Playful Python sign-in, sign-up and membership implementation
 
 Apply the [Sunday Review design system](DESIGN_SYSTEM.md) to [Sign in](../custom-sign-in.hbs), [Sign up](../custom-sign-up.hbs) and [Membership](../custom-membership.hbs). Keep Ghost responsible for authentication, access and checkout. Use Portal for account details, newsletter preferences, billing, plan changes and sign-out. Preserve the [newsletter and member access behavior](DESIGN.md#newsletter-and-member-access) on existing routes.

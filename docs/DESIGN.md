@@ -70,7 +70,7 @@ On phones, the [menu control](../assets/js/review-menu.ts) leaves training and t
 
 ## Default post page
 
-The [default post template](../post.hbs) shares the homepage navigation and footer. A smaller masthead, capped at 4rem, leaves more room for the article. The article stays in one centered column up to 46rem wide, with 16px outer gutters on phones. The [post stylesheet](../assets/css/components/review-post.css) defines the reading layout. Custom post templates keep their own layouts.
+The [default post template](../post.hbs) shares the homepage navigation and footer. A smaller masthead, capped at 4rem, leaves more room for the article. The article stays in one centered column up to 46rem wide, with 16px outer gutters on phones. The [post stylesheet](../assets/css/components/review-post.css) defines the reading layout. The [alternate post designs](#alternate-post-templates) extend this layout with five different openings.
 
 ### Article opening
 
@@ -83,7 +83,7 @@ The [default post template](../post.hbs) shares the homepage navigation and foot
 | [Byline and actions](../partials/review-post-meta.hbs) | Linked authors sit above the publication date, reading time and optional revision date. **Share** opens a dialog. **Jump to comments** appears when the reader can access the comments section. The controls wrap on narrow screens. A thin rule closes the row. |
 | On this page | For readers with access, the internal tag `#table-of-content` enables an inline list of H2 and H3 links. Subsections are indented and the active link turns bold vermilion. The list stays hidden without matching headings or JavaScript. |
 
-When editors turn off Ghost’s title and feature image setting, the entire title block, including the topic and excerpt, disappears. Editors supply a single H1 in the body. The [post editing guide](POST_EDITING.md) covers this setting and the `#revised` tag.
+When editors add the internal tag `#hide-title` or turn off Ghost’s title and feature image setting where available, the entire title block, including the topic and excerpt, disappears. Editors supply a single H1 in the body. The [post editing guide](POST_EDITING.md) covers this setting and the `#revised` tag.
 
 ### Reading and technical examples
 
@@ -96,6 +96,20 @@ Code uses 15–16px system monospace. Code blocks preserve indentation, and long
 Readers with access see public tags, linked author names, available bios and social links. Thin rules separate the credits, one suggested destination and optional comments. The [next-step selection](../partials/review-next.hbs) favors a uniquely matched public workshop, then a uniquely matched lesson, then another article on the same primary topic. If none qualifies, the section disappears. The [newsletter band](#newsletter-and-member-access) returns to the wider site column above the footer.
 
 Readers without access see Ghost’s permitted preview and membership prompt. The contents list, credits, recommendation, comments and newsletter band are omitted. When signup is open, the header’s newsletter action links to the homepage signup section.
+
+## Alternate post templates
+
+All five choices in Ghost use the default post’s compact masthead, navigation, reading column, byline, actions and footer. They use the inline contents list and end-of-article links described above. They share typography, code controls, member access rules and newsletter placement.
+
+| Ghost template | Article opening |
+| --- | --- |
+| [Centered](../custom-post-centered.hbs) | Keep the cover inside the 46rem column. Center the headline, topic and summary beneath it. Return to left alignment for the byline and body. |
+| [Classic](../custom-post-classic.hbs) | Let the cover span the wide card area up to 64rem. Place its caption below it, then return to the 46rem column for the left-aligned headline and text. |
+| [Inline image](../custom-post-inline-image.hbs) | Within a 64rem opening, place the headline, topic and summary on the left and the figure on the right. At widths below 1024px, stack text then figure. Place the byline below both. Without artwork, use the reading column alone. |
+| [No image](../custom-post-no-image.hbs) | Start with the headline even when Ghost has a feature image. Omit the cover and caption here while keeping artwork available for listings and social previews. |
+| [Video](../custom-post-video.hbs) | For readers with access, move the first video or embed card, including its caption, above the headline. Leave later cards in place. Without JavaScript or with the title block disabled, keep all cards in the body. Without an eligible card, start with the headline. |
+
+Keep artwork uncropped and captions directly beneath their media. Preserve 16px phone gutters. When the title block is disabled, respect the [default title setting](#article-opening) across all five templates. Never move media out of a locked preview.
 
 ## Static pages
 
@@ -152,3 +166,9 @@ The [pagination links](../partials/review-pagination.hbs) sit centered below the
 A lone link is centered. A single-page collection omits the navigation entirely.
 
 Tag and author links keep the current collection’s URL prefix. For example, **Newer posts** on `/tag/python/page/2/` returns to `/tag/python/`. The root archive shares its first page with the homepage [cover, digest, topic selections and archive](#how-ghost-chooses-articles). **Older posts** at `/#archive` opens `/page/2/`, where **Newer posts** returns directly to `/#archive`.
+
+## 404 page
+
+[The 404 template](../error-404.hbs) uses the compact Sunday Review masthead and footer. A small 404 label sits above **Page not found**. The explanation and two underlined links share a centered 46rem reading column. The links wrap at narrow widths. The skip link moves focus to the message, followed by **Back to home** and **Browse the archive** in keyboard order.
+
+The document title starts with **Page not found**. Ghost supplies the status code and site URL. Neither recovery link needs JavaScript or a post query. The shared header can look up the sign-in page when custom authentication pages are enabled.

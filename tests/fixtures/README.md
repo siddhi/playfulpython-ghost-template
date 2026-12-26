@@ -21,3 +21,13 @@ Python titles and public excerpts come from the local Ghost installation. The fo
 ## Seeding conventions
 
 Resolve tag names against the definitions in site.json. Upload relative image paths from this directory once per file and substitute the resulting URLs. Null image and excerpt fields deliberately exercise fallback behavior. Keep the UTC publication dates when creating posts. Convert HTML bodies to the editor format supported by the installed Ghost version, preserving the members-only divider. Verify the divider after import. The page size is a theme setting.
+
+## Alternate post previews
+
+Run the following from the theme root with local Ghost running and the published `rag-evaluation` fixture available. Use Node with `node:sqlite` support. Run separately from other suites that access the local database.
+
+```powershell
+node tests/fixtures/alternate.cjs normal hidden missing single locked authorized
+```
+
+The runner checks the installation path, URL, database and theme. It creates six temporary drafts per scenario, runs read-only Playwright checks across five widths and removes the drafts in a finally block. The hidden case also creates the internal `#hide-title` tag temporarily if absent. The locked and authorized cases use Ghost’s anonymous and free-member preview modes. No login, email delivery or checkout is involved. Pass a single scenario name to narrow the run. Normal includes script-free checks and saves captures under `playwright-report/alternate-after/`.

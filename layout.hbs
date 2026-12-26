@@ -6,7 +6,7 @@
 <!DOCTYPE html>
 <html lang="{{@site.locale}}" data-color-scheme="{{@custom.color_scheme}}" dir="{{#match "ar,he,iw,fa,ur,ckb,ps,sd,dv" "~" @site.locale}}rtl{{else}}ltr{{/match}}">
   <head>
-    <title>{{meta_title}}</title>
+    <title>{{#match statusCode 404}}{{t "Page not found"}} | {{/match}}{{meta_title}}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="view-transition" content="same-origin"> 

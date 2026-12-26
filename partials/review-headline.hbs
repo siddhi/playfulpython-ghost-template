@@ -1,0 +1,3 @@
+<h1>{{title}}</h1>
+{{#is "post"}}{{#if primary_tag}}<a class="review-label" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}{{/is}}
+{{#if custom_excerpt}}<p class="review-deck">{{custom_excerpt}}</p>{{/if}}

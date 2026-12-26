@@ -108,8 +108,24 @@ Before launch, verify the actual newsletter, topic URLs, archive route, catalog 
 
 ## Post page requirements
 
+### Alternate post templates
+
+Migrate Centered, Classic, Inline image, No image and Video to the [specified openings](DESIGN.md#alternate-post-templates). Preserve filenames, existing Ghost assignments, URLs and metadata. All five must match the default post’s navigation, article controls, access handling and footer.
+
+- Switching templates changes only the opening. Respect Ghost’s title visibility setting and leave no gaps for absent media.
+- Keep headlines clear of artwork, captions and players at all five test widths and 200% zoom. Keep public content and links usable without JavaScript.
+- Render the article body once. Show each video or embed once and preserve its controls. Locked responses must contain only Ghost’s permitted preview and access prompt within the content area, with no protected media URLs or private body text.
+
+
 ### Headline and feature image
 
 On the default post page, place the feature image at the top of the article, followed by its optional caption and then the headline on a solid page background. No part of the headline may overlap the image at any viewport width or zoom level. Let long headlines wrap naturally below the image. If there is no feature image, start with the headline and leave no empty image space.
 
 - [ ] Verify that a multiline headline stays fully below light, dark and visually busy feature images at all five test widths and at 200% zoom.
+
+## 404 page acceptance criteria
+
+- [x] Missing top-level and nested public URLs retain their requested address and return HTTP 404. The title identifies the error. The public response contains no theme diagnostics or stack traces.
+- [x] The [404 page](DESIGN.md#404-page) has the shared header and footer, a working skip link, one main landmark, a 404 label and one **Page not found** H1.
+- [x] With scripts disabled, keyboard users can follow **Back to home** to the homepage and **Browse the archive** to the homepage archive from either URL.
+- [x] Recovery links have visible focus and targets at least 44px high. Content wraps without horizontal overflow at the five supported widths.

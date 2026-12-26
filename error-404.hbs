@@ -1,34 +1,15 @@
-{{!--
-  404 error page with custom message and suggested content.
---}}
+{{!< layout}}
 
-{{!< default}}
-
-<section class="py-16 mx-auto">
-  <div class="flex flex-col items-center justify-center text-center h-[50vh]">
-    <h1 class="!text-9xl font-bold">{{statusCode}}</h1>
-    <p class="text-2xl">{{message}}</p>
-    <a href="{{@site.url}}" class="button mt-4 gap-2">
-      <span data-icon="arrow_left" class="text-xs mt-0.5"></span>
-      {{t "Back to home"}}
-    </a>
-  </div>
-
-  {{#if errorDetails}}
-    <div class="error-view__stack">
-      <h3>Theme errors</h3>
-      <ul>
-        {{#foreach errorDetails}}
-          <li>
-            <em>{{{rule}}}</em>
-
-            {{#foreach failures}}
-              <p><strong>Ref:</strong> {{ref}}</p>
-              <p><strong>Message:</strong> {{message}}</p>
-            {{/foreach}}
-          </li>
-        {{/foreach}}
-      </ul>
+<div class="sunday-review review-404">
+  {{> "review-header" locked=true}}
+  <main class="review-width" id="site-main" tabindex="-1">
+    <p class="review-label">{{statusCode}}</p>
+    <h1>{{t "Page not found"}}</h1>
+    <p>{{t "The link may be out of date or the address may be incorrect."}}</p>
+    <div class="recovery-links">
+      <a class="review-action" href="{{@site.url}}">{{t "Back to home"}}</a>
+      <a class="review-action" href="/#archive">{{t "Browse the archive"}}</a>
     </div>
-  {{/if}}
-</section>
+  </main>
+  {{> "review-footer"}}
+</div>
