@@ -16,7 +16,6 @@ test('listing landmarks, metadata, navigation and access', async ({ page, reques
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', page.url());
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText(title, { ignoreCase: true });
-    await expect(page.locator('.review-nav .review-action')).toHaveAttribute('href', /^\/#(newsletter|archive)$/);
     const current = page.locator('.review-nav [aria-current]');
     if (['Python', 'AI'].includes(title)) await expect(current).toHaveAttribute('href', path);
     else await expect(current).toHaveCount(0);

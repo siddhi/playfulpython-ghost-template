@@ -68,6 +68,8 @@ test('navigation switches between full links and a keyboard-accessible mobile me
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const toggle = page.locator('.review-toggle');
   const menu = page.locator('#review-menu');
+  await expect(page.locator('.review-nav a[href$="#newsletter"]')).toHaveCount(0);
+  await expect(page.locator('#newsletter')).toBeVisible();
   if (viewport && viewport.width >= 768) {
     await expect(toggle).toBeHidden();
     await expect(menu.locator('a').first()).toBeVisible();
@@ -76,7 +78,6 @@ test('navigation switches between full links and a keyboard-accessible mobile me
   await expect(toggle).toBeVisible();
   await expect(menu).toBeHidden();
   await expect(page.locator('.review-nav a[href="/courses/"]')).toBeVisible();
-  await expect(page.locator('.review-nav .review-action')).toBeVisible();
   await toggle.focus();
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');

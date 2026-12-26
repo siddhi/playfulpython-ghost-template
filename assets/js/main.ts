@@ -66,3 +66,10 @@ if (player) {
     player.hidden = false;
   }
 }
+
+// Ghost supplies public workshops. Keep the first as the no-script fallback.
+const workshops = document.querySelectorAll<HTMLAnchorElement>('.review-rail .review-workshop');
+if (workshops.length > 1) {
+  const selected = Math.floor(Math.random() * workshops.length);
+  workshops.forEach((link, index) => { link.hidden = index !== selected; });
+}

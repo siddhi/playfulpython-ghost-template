@@ -41,6 +41,13 @@ export class ColorSchemeManager {
 
     // Initialize toggle functionality
     this.initToggleListeners();
+    this.syncSwitch();
+  }
+
+  private syncSwitch(): void {
+    document.querySelectorAll('[data-color-scheme-toggle][role="switch"]').forEach(control => {
+      control.setAttribute('aria-checked', String(this.isDarkMode()));
+    });
   }
 
   /**
@@ -50,6 +57,7 @@ export class ColorSchemeManager {
    */
   private setColorScheme(scheme: ColorSchemeType): void {
     document.documentElement.dataset.colorScheme = scheme;
+    this.syncSwitch();
     sessionStorage.setItem(this.STORAGE_KEY, scheme);
     
     if (scheme === ColorSchemeType.System) {
@@ -76,6 +84,7 @@ export class ColorSchemeManager {
    */
   private updateTheme(isDark: boolean): void {
     document.documentElement.dataset.colorScheme = isDark ? ColorSchemeType.Dark : ColorSchemeType.Light;
+    this.syncSwitch();
   }
 
   /**
@@ -132,4 +141,4 @@ export class ColorSchemeManager {
     // Default fallback
     return false;
   }
-} 
+}

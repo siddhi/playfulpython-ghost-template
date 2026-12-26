@@ -8,13 +8,16 @@
       {{#get "posts" order="featured desc,published_at desc" limit="1" include="tags"}}
         {{#foreach posts}}
           <article>
-            <p class="review-label">{{t "Field notes"}} {{#if primary_tag}} / {{primary_tag.name}}{{/if}}{{#unless access}} · {{t "Members only"}}{{/unless}}</p>
+            {{#if primary_tag}}
+              <p class="review-label">{{primary_tag.name}}</p>
+            {{/if}}
             <h1><a href="{{url}}">{{title}}</a></h1>
             {{#if custom_excerpt}}
               <p>{{custom_excerpt}}</p>
             {{else}}
               {{#match visibility "public"}}<p>{{excerpt words="40"}}</p>{{/match}}
             {{/if}}
+            {{#unless access}}<p class="review-label">{{t "Members only"}}</p>{{/unless}}
             <a class="review-action" href="{{url}}">{{t "Read the story"}}<span class="sr-only"> — {{title}}</span> <span aria-hidden="true">→</span></a>
             {{#if feature_image}}
               {{> "review-image" lead=true}}

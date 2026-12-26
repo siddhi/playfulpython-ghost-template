@@ -1,16 +1,35 @@
 <div class="sunday-review review-post" data-post-layout="{{variant}}">
   {{#post}}
-    {{#if access}}{{> "review-header"}}{{else}}{{> "review-header" locked=true}}{{/if}}
+    {{> "review-header"}}
     <main id="site-main">
       <article class="review-width review-article {{post_class}}">
         {{#has tag="#hide-title"}}{{else}}{{> "review-title" variant=../variant}}{{/has}}
         {{> "review-post-meta"}}
         {{#if access}}
-          {{#has tag="#table-of-content"}}
+          {{#match ../variant "default"}}
+            <div class="review-reading">
+              <aside class="review-rail">
+                <table-of-contents h3-class="pl-5"><strong>{{t "On this page"}}</strong></table-of-contents>
+                {{#get "pages" filter="tag:hash-course+visibility:public" limit="all"}}
+                  {{#foreach pages}}
+                    <a class="review-workshop" href="{{url}}" {{#unless @first}}hidden{{/unless}}>
+                      <span class="review-label">{{t "Workshop"}}</span>
+                      <strong>{{title}} <span aria-hidden="true">→</span></strong>
+                    </a>
+                  {{/foreach}}
+                {{/get}}
+              </aside>
+              {{> "review-content"}}
+            </div>
+          {{else}}
+            {{#has tag="#table-of-content"}}
             <table-of-contents h3-class="pl-5"><strong>{{t "On this page"}}</strong></table-of-contents>
-          {{/has}}
+            {{/has}}
+            {{> "review-content"}}
+          {{/match}}
+        {{else}}
+          {{> "review-content"}}
         {{/if}}
-        {{> "review-content"}}
         {{#if access}}
           <div class="review-credits">
             {{tags separator=" · "}}
@@ -19,7 +38,11 @@
               <div class="flex flex-wrap">{{> "author-social-links" itemClass="inline-flex items-center justify-center size-11"}}</div>
             {{/foreach}}
           </div>
-          {{> "review-next"}}
+          {{#match ../variant "default"}}
+            {{> "review-reading-link"}}
+          {{else}}
+            {{> "review-next"}}
+          {{/match}}
           {{#if comments}}<section id="comments">{{comments}}</section>{{/if}}
         {{/if}}
       </article>

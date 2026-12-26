@@ -1,3 +1,16 @@
+:is(.review-post[data-post-layout="default"], .review-page:not(.review-page-wide)) {
+  & main { container-type: inline-size; }
+  & .review-article {
+    --outer-width: min(75rem, 100cqw - 2 * var(--gutter));
+    margin-inline-start: calc((100% - var(--outer-width)) / 2);
+  }
+  & .review-prose :is(.kg-width-wide, .kg-width-full) {
+    inset-inline-start: auto;
+    transform: none;
+    max-width: var(--outer-width);
+  }
+}
+
 :is(.review-post, .review-page) {
   & .review-article {
     display: block;
@@ -117,5 +130,48 @@
     --opening-width: min(64rem, 100vw - 2 * var(--gutter));
     width: var(--opening-width);
     margin-inline: calc((100% - var(--opening-width)) / 2);
+  }
+}
+
+.review-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  & .review-rail { display: contents; }
+  & .review-workshop:not([hidden]) {
+    display: grid;
+    gap: .5rem;
+    order: 1;
+    margin-top: 2rem;
+    padding: 1.25rem;
+    background: var(--sage);
+    color: var(--forest);
+    font: 1.25rem/1.3 var(--editorial);
+  }
+  & .review-workshop:hover strong { text-decoration: underline; }
+
+  /* Leave the entire margin available for wide Ghost cards. */
+  @container (min-width: 70rem) {
+    &:not(:has(.kg-width-wide, .kg-width-full)) {
+      width: var(--outer-width);
+      grid-template-columns: 46rem minmax(0, 1fr);
+      column-gap: 5%;
+      align-items: start;
+
+      & .review-rail {
+        display: block;
+        grid-area: 1 / 2;
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100dvh - 4rem);
+        overflow-y: auto;
+        padding-inline: .25rem;
+      }
+      & .review-prose { grid-area: 1 / 1; }
+      & .review-workshop { margin-top: 0; }
+      & table-of-contents strong { color: var(--ink); }
+      & table-of-contents a { text-decoration: none; }
+      & table-of-contents a:hover { text-decoration: underline; }
+    }
   }
 }

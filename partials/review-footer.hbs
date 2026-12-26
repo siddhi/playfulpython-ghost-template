@@ -1,13 +1,11 @@
   <footer class="review-width" data-footer>
-    {{#if @custom.show_color_scheme_switcher}}
-      <button type="button" data-color-scheme-toggle>{{t "Toggle color scheme"}}</button>
-    {{/if}}
-    <p><a class="review-action" href="/author/siddharta/">{{t "By Siddharta Govindaraj"}}</a></p>
     {{navigation type="secondary"}}
+    <div class="review-copyright">
+      {{#if @custom.copyright_text}}
+        {{{@custom.copyright_text}}}
+      {{else}}
+        &copy; {{date format="YYYY"}} {{@site.title}} · {{t "Published with"}} <a href="https://ghost.org">Ghost</a>
+      {{/if}}
+    </div>
     <social-icons aria-label="{{t "Social links"}}"></social-icons>
-    {{#if @custom.copyright_text}}
-      {{{@custom.copyright_text}}}
-    {{else}}
-      &copy; {{date format="YYYY"}} {{@site.title}} · {{t "Published with"}} <a href="https://ghost.org">Ghost</a>
-    {{/if}}
   </footer>

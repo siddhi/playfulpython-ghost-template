@@ -8,12 +8,15 @@
       </div>
     </div>
     <nav class="review-nav" aria-label="{{t "Main navigation"}}">
-      <button class="review-toggle" type="button" aria-controls="review-menu" aria-expanded="false" hidden>{{t "Menu"}}</button>
+      <a href="/"{{#is "home"}} aria-current="page"{{/is}}>{{t "Home"}}</a>
+      <a class="review-training-link" href="/courses/"{{#is "page"}}{{#match slug "courses"}} aria-current="page"{{/match}}{{/is}}>{{t "AI Training"}}</a>
+      <button class="review-toggle" type="button" aria-controls="review-menu review-tools" aria-expanded="false" hidden>{{t "Menu"}}</button>
       <div id="review-menu">
-        <a href="/"{{#is "home"}} aria-current="page"{{/is}}>{{t "Latest"}}</a>
         <a href="/tag/python/"{{#match topic.slug "python"}} aria-current="page"{{/match}}>{{t "Python"}}</a>
         <a href="/tag/ai/"{{#match topic.slug "ai"}} aria-current="page"{{/match}}>{{t "AI"}}</a>
         <a href="/about/"{{#is "page"}}{{#match slug "about"}} aria-current="page"{{/match}}{{/is}}>{{t "About"}}</a>
+      </div>
+      <div id="review-tools">
         <button type="button" data-ghost-search class="review-tool"><span data-icon="search" aria-hidden="true"></span><span>{{t "Search"}}</span></button>
         {{#if @site.members_enabled}}
           {{#if @member}}
@@ -28,12 +31,14 @@
             {{/if}}
           {{/if}}
         {{/if}}
+        {{#if @custom.show_color_scheme_switcher}}
+          <button type="button" class="review-scheme" data-color-scheme-toggle role="switch" aria-checked="false" aria-label="{{t "Dark mode"}}" title="{{t "Toggle colour scheme"}}">
+            <span aria-hidden="true">
+              <span data-icon="sun"></span>
+              <span data-icon="moon"></span>
+            </span>
+          </button>
+        {{/if}}
       </div>
-      <a href="/courses/"{{#is "page"}}{{#match slug "courses"}} aria-current="page"{{/match}}{{/is}}>{{t "AI Training"}}</a>
-      {{#match @site.members_signup_access "all"}}
-        <a class="review-action" href="{{#if locked}}/{{/if}}#newsletter">{{#if @member}}{{t "Newsletter"}}{{else}}{{t "Subscribe"}}{{/if}} <span aria-hidden="true">↓</span></a>
-      {{else}}
-        <a class="review-action" href="/#archive">{{t "Archive"}} <span aria-hidden="true">↓</span></a>
-      {{/match}}
     </nav>
   </header>

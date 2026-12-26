@@ -156,7 +156,6 @@ if (process.env.GHOST_MEMBER_PAGES) {
       expect(await response!.text()).not.toContain('PRIVATE_FIXTURE_');
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('main h1')).toHaveCount(1);
-      await expect(page.locator('.review-nav .review-action')).toHaveAttribute('href', '/#newsletter');
       if (i < 2) {
         const form = page.locator('.member-form');
         await expect(form).toHaveAttribute('data-members-form', i ? 'signup' : 'signin');

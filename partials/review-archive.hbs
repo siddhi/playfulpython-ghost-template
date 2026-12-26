@@ -1,6 +1,6 @@
 {{> "review-topics"}}
 <section id="archive" class="review-width">
-  <h2 class="sr-only">{{t "From the archive"}}</h2>
+  <h2>{{t "From the archive"}}</h2>
   <ul>
     {{#foreach edition.posts}}
       {{#match (concat ../omit ../python.id ../ai.id separator=",") "~" id}}

@@ -12,7 +12,6 @@ test('static pages share navigation and omit post controls', async ({ page }) =>
     await expect(page.locator('.review-page [data-content]')).toHaveCount(1);
     await expect(page.locator('.review-meta,.review-credits,.review-next,#comments,.review-cover')).toHaveCount(0);
     await expect(page.locator('.review-nav [aria-current]')).toHaveAttribute('href', path);
-    await expect(page.locator('.review-nav .review-action')).toHaveAttribute('href', /^\/#(newsletter|archive)$/);
     await page.keyboard.press('Tab');
     await expect(page.locator('.review-skip')).toBeFocused();
     await expect(page.locator('.review-skip')).toHaveCSS('outline-style', 'solid');

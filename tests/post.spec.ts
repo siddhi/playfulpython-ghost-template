@@ -65,14 +65,18 @@ test('anonymous response preserves the paywall without a competing signup', asyn
 test('contents and technical cards fit the reading column in dark mode', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/reviewing-ai-code/', { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-color-scheme-toggle]').click();
+  const menu = page.locator('.review-toggle');
+  if (await menu.isVisible()) await menu.click();
+  const scheme = page.getByRole('switch', { name: 'Dark mode' });
+  await scheme.press('Space');
+  await expect(scheme).toBeChecked();
   await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
   // Simulate optional editor cards without changing shared Ghost data.
   await page.locator('.review-prose').evaluate(body => {
     body.insertAdjacentHTML('beforeend', '<h3>Results</h3><table><tr><td>Values</td></tr></table><figure class="kg-image-card kg-width-wide"></figure><figure class="kg-image-card kg-width-full"></figure>');
     body.querySelector('td')!.style.minWidth = '1200px';
     body.querySelectorAll('figure').forEach(figure => figure.append(document.querySelector('.review-cover img')!.cloneNode()));
-    body.before(document.createElement('table-of-contents'));
+    document.querySelector('table-of-contents')!.replaceWith(document.createElement('table-of-contents'));
   });
   const links = page.locator('table-of-contents a');
   await expect(links).toHaveCount(2);
@@ -80,4 +84,22 @@ test('contents and technical cards fit the reading column in dark mode', async (
   await expect(links.last()).toHaveAttribute('data-active', 'true');
   expect(await page.locator('.review-prose table').evaluate(t => t.scrollWidth > t.clientWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('one workshop follows the contents on desktop and the prose on small screens', async ({ page }) => {
+  await page.goto('/reviewing-ai-code/', { waitUntil: 'domcontentloaded' });
+  const workshop = page.locator('.review-workshop:visible');
+  await expect(workshop).toHaveCount(1);
+  const contents = await page.locator('table-of-contents').boundingBox();
+  const prose = await page.locator('.review-prose').boundingBox();
+  const card = await workshop.boundingBox();
+  if (page.viewportSize()!.width >= 1120) {
+    expect(contents!.x).toBeGreaterThan(prose!.x + prose!.width);
+    expect(card!.y).toBeGreaterThanOrEqual(contents!.y + contents!.height);
+    await expect(page.locator('.review-rail')).toHaveCSS('position', 'sticky');
+  } else {
+    expect(card!.y).toBeGreaterThanOrEqual(prose!.y + prose!.height);
+  }
+  await page.locator('.review-prose').evaluate(body => body.insertAdjacentHTML('beforeend', '<figure class="kg-width-wide"></figure>'));
+  await expect(page.locator('.review-rail')).toHaveCSS('display', 'contents');
 });
