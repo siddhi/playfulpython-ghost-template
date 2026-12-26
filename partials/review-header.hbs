@@ -1,16 +1,18 @@
   <a class="review-skip" href="#site-main">{{t "Skip to content"}}</a>
   <header class="review-width">
-    <div class="review-byline">
-      <span>{{t "Independent technology writing"}}</span>
-      <a href="/author/siddharta/">{{t "By Siddharta Govindaraj"}}</a>
+    <div class="review-brand">
+      <img src="{{asset "python.svg"}}" width="128" height="128" alt="">
+      <div>
+        <a class="review-name" href="{{@site.url}}">{{@site.title}}<span aria-hidden="true">.</span></a>
+        <p>{{t "Exploring AI with Python"}}</p>
+      </div>
     </div>
-    <a class="review-name" href="{{@site.url}}">{{@site.title}}<span>.</span></a>
     <nav class="review-nav" aria-label="{{t "Main navigation"}}">
       <button class="review-toggle" type="button" aria-controls="review-menu" aria-expanded="false" hidden>{{t "Menu"}}</button>
       <div id="review-menu">
         <a href="/"{{#is "home"}} aria-current="page"{{/is}}>{{t "Latest"}}</a>
         <a href="/tag/python/"{{#match topic.slug "python"}} aria-current="page"{{/match}}>{{t "Python"}}</a>
-        <a href="/tag/ai/"{{#match topic.slug "ai"}} aria-current="page"{{/match}}>{{t "Artificial Intelligence"}}</a>
+        <a href="/tag/ai/"{{#match topic.slug "ai"}} aria-current="page"{{/match}}>{{t "AI"}}</a>
         <a href="/about/"{{#is "page"}}{{#match slug "about"}} aria-current="page"{{/match}}{{/is}}>{{t "About"}}</a>
         <button type="button" data-ghost-search class="review-tool"><span data-icon="search" aria-hidden="true"></span><span>{{t "Search"}}</span></button>
         {{#if @site.members_enabled}}

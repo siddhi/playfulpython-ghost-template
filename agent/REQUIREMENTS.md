@@ -29,9 +29,9 @@ Use the [Sunday Review design system](DESIGN_SYSTEM.md) as the single source of 
 Follow the [homepage composition](DESIGN_SYSTEM.md#5-homepage-composition) and its reading order across devices. Replace the existing homepage sidebar, hero, repeated grids and tag carousel. Keep secondary navigation, social links and copyright in the footer without repeating the signup form.
 
 - Include Latest, Python, Artificial Intelligence, AI Training, About and Subscribe. Keep search and sign-in or account controls accessible. Respect the existing Ghost Portal or custom authentication configuration.
-- Link the masthead to home and the byline to Siddharta’s author profile. Subscribe moves to the newsletter band. AI Training always leads to the catalog, even if the homepage has no promoted courses.
+- Follow the [masthead and subtitle specification](DESIGN_SYSTEM.md#header). Link the masthead home and retain a link to the author profile outside the masthead. Subscribe moves to the newsletter band. AI Training always leads to the catalog, even if the homepage has no promoted courses.
 - Use the most recently published featured post for the lead. If none is featured, use the latest published post. Show its topic, title, custom excerpt or plain-text fallback, descriptive link and optional feature image.
-- Use the lead title as the single H1. Give the digest an H2 and its stories H3 titles, numbered labels and readable topic names. Select the three newest remaining posts by excluding the lead before rendering.
+- Use the lead title as the single H1. Give the digest an H2 and its stories H3 titles, lowercase topic labels. Select the three newest remaining posts by excluding the lead before rendering.
 - With fewer stories, show only available items and collapse empty regions. With no posts, give the publication a meaningful H1 and keep signup, training and navigation usable.
 - Prefer topic links to articles outside the lead and digest. Fall back to a verified topic destination when there is no distinct article. Never expose private tags as public labels or restricted article bodies as summaries.
 

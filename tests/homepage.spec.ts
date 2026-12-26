@@ -10,6 +10,11 @@ test('homepage serves the theme and fits the viewport', async ({ page }) => {
   )).toBe(true);
 
   await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.review-brand p')).toHaveText('Exploring AI with Python');
+  await expect(page.locator('.review-brand img')).toHaveJSProperty('naturalWidth', 128);
+  await expect(page.locator('.review-name')).toHaveCSS('font-family', /Libre Baskerville/);
+  await expect(page.locator('.review-brand p')).toHaveCSS('font-family', /Source Sans 3/);
+  await expect(page.locator('.review-byline')).toHaveCount(0);
   const { scrollWidth, clientWidth } = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,

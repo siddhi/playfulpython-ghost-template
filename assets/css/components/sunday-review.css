@@ -1,97 +1,95 @@
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "Libre Baskerville";
+  src: url("@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 200 900;
+  font-family: Inconsolata;
+  src: url("@fontsource-variable/inconsolata/files/inconsolata-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Review Inter";
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Source Sans 3";
+  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 .sunday-review {
   --paper: #fcf8ef;
-  --paper-soft: #faf1df;
-  --paper-deep: #f6ebd4;
+  --sage: #eaf0db;
+  --button-text: #fff;
   --ink: #1b130f;
   --ink-secondary: #605349;
   --rule: #887666;
-  --vermilion: #b32410;
-  --vermilion-hover: #881b0c;
+  --forest: #326b36;
+  --forest-hover: #204c28;
   --field: #fff;
-  --editorial: var(--gh-font-heading, "Source Serif 4"), Georgia, serif;
-  --ui: "Review Inter", system-ui, sans-serif;
+  --editorial: var(--font-heading);
+  --ui: var(--font-body);
   --gutter: 1rem;
   --gap: 1.5rem;
   --space: clamp(1.25rem, 2.4vw, 2rem);
   background: var(--paper);
   color: var(--ink);
-  font: 400 clamp(1.125rem, 2vw, 1.25rem)/1.5 var(--editorial);
+  font: 400 clamp(1.125rem, 2vw, 1.25rem)/1.45 var(--ui);
   letter-spacing: normal;
   overflow-wrap: anywhere;
 
   & :is(h1,h2,h3,p) { margin: 0; color: inherit; font: inherit; letter-spacing: normal; }
-  & h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 900; line-height: 1.03; letter-spacing: -.025em; text-wrap: balance; }
-  & h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; }
-  & h3 { font-size: clamp(1.5rem, 2.93vw, 1.875rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+  & :is(h1,h2,h3,h4,h5,h6) { font-family: var(--editorial); font-weight: 700; }
+  & h1 { font-size: clamp(2.25rem,5.5vw,3.75rem); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+  & h2 { font-size: clamp(1.875rem,4vw,2.625rem); line-height: 1.2; letter-spacing: -.025em; }
+  & h3 { font-size: clamp(1.375rem,2.4vw,1.625rem); line-height: 1.27; letter-spacing: -.015em; }
   & a { color: inherit; text-underline-offset: .16em; }
   & a:hover, & button:hover { text-decoration: underline; }
-  & :focus-visible { outline: 2px solid var(--vermilion); outline-offset: 3px; }
+  & :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
   & :is(button,input) { min-width: 0; font: 500 1rem/1.375 var(--ui); }
   & button { cursor: pointer; }
   & .review-width { width: min(75rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
   & .review-skip { position: absolute; top: .5rem; left: .5rem; background: var(--paper); padding: .75rem; z-index: 5; }
   & .review-skip:not(:focus) { transform: translateY(-150%); }
   & .review-label {
-    font: 750 clamp(.75rem, 1.3vw, .875rem)/1.45 var(--ui);
-    color: var(--vermilion);
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    font: 700 clamp(.8125rem, 1.3vw, .875rem)/1.45 var(--ui);
+    color: var(--forest);
+    letter-spacing: .04em;
+    text-transform: lowercase;
   }
-  & .review-action { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--vermilion); font-weight: 700; }
+  & .review-action { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--forest); font: 600 1rem/1.375 var(--ui); text-decoration: underline; }
   & .review-action [aria-hidden] { margin-inline-start: .25em; }
-  & .review-action:hover { color: var(--vermilion-hover); }
-  & .review-byline {
+  & .review-action:hover { color: var(--forest-hover); }
+  & .review-brand {
     display: flex;
-    justify-content: space-between;
-    padding-block: .625rem .375rem;
-    border-bottom: 1px solid var(--ink);
-    font: 750 clamp(.75rem, 1.35vw, .875rem)/1.35 var(--ui);
-    text-transform: uppercase;
-    letter-spacing: .16em;
-  }
-  & .review-name {
-    display: block;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(.375rem,1.5vw,1.5rem);
     text-align: center;
-    font-size: clamp(2rem, 11vw, 7.5rem);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -.035em;
-    padding-block: .75rem 1.25rem;
-    border-bottom: 4px double var(--ink);
-    text-decoration: none;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--ink);
   }
-  & .review-name span { color: var(--vermilion); }
+  & .review-brand img { width: clamp(2.75rem,14vw,8rem); height: auto; flex: none; }
+  & .review-brand p { margin-top: .5rem; color: var(--ink-secondary); font: 500 clamp(1rem,2vw,1.25rem)/1.3 var(--ui); letter-spacing: .01em; }
+  & .review-name { display: block; min-height: 44px; font: 700 clamp(1.625rem,8vw,5rem)/1.15 var(--editorial); letter-spacing: -.035em; }
+  &:not(.review-home) .review-brand {
+    padding-block: 1rem;
+    & img { max-width: 5rem; }
+    & .review-name { font-size: clamp(1.625rem,8vw,3rem); }
+    & p { font-size: 1rem; }
+  }
+  & .review-name span { color: var(--forest); }
   & .review-nav, & footer .nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1rem;
     align-items: center;
     justify-content: space-between;
-    font-weight: 700;
-    font-size: clamp(1rem, 1.85vw, 1.125rem);
+    font: 600 1rem/1.375 var(--ui);
+    color: var(--forest);
     padding-block: .25rem;
     border-bottom: 1px solid var(--ink);
   }
-  & .review-nav :is(button,a) { display: inline-flex; align-items: center; min-height: 2.75rem; font: inherit; }
+  & .review-nav :is(button,a) { min-width: 44px; display: inline-flex; align-items: center; min-height: 2.75rem; font: inherit; }
   & .review-nav button { background: transparent; color: inherit; padding: 0; border: 0; box-shadow: none; }
   & .review-nav [aria-current] { text-decoration: underline; }
   & :where(.review-stories,.review-topics,.review-courses,#newsletter) {
@@ -101,70 +99,63 @@
     grid-template-columns: minmax(0,1fr);
   }
   & article { display: flex; flex-direction: column; gap: .75rem; align-items: start; }
-  & .review-stories > article > .review-label::before {
-    content: "";
-    display: inline-block;
-    width: .88em;
-    height: .88em;
-    margin-inline-end: .55em;
-    background: currentColor;
-    border-radius: 50%;
-    vertical-align: -.04em;
-  }
-  & .review-stories > article > .review-action { margin-block: -.65rem; }
-  & .review-stories > article > p:not(.review-label) { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.41; }
   & .review-stories img { width: 100%; height: auto; aspect-ratio: 3/1; object-fit: contain; }
-  & .review-digest .review-label { color: var(--ink); }
-  & .review-digest h2 { letter-spacing: .19em; }
-  & .review-digest .review-label span { color: var(--vermilion); margin-inline-end: .75rem; }
+  & .review-digest h2, & #newsletter h2 { font-size: clamp(1.5rem,2.5vw,1.875rem); line-height: 1.24; letter-spacing: -.02em; }
   & .review-digest article { padding-top: 1.125rem; gap: .375rem; }
   & .review-digest article + article { border-top: 1px solid var(--rule); margin-top: 1.5rem; }
   & #newsletter {
-    background: var(--paper-deep);
-    border-block: 1px solid var(--ink);
-    padding: 1rem;
-    margin-bottom: 1rem;
+    background: var(--sage);
+    width: 100%;
+    padding: 1.5rem max(var(--gutter), (100% - 75rem) / 2);
     align-items: center;
+    gap: 1rem;
   }
-  & #newsletter form { display: grid; gap: .5rem; grid-template-columns: minmax(0,1fr) min(9rem, 46%); }
+  & #newsletter img { display: none; }
+  & #newsletter p { margin-top: .5rem; font-size: 1.125rem; }
+  & #newsletter input { font-weight: 400; }
+  @media (width >= 768px) {
+    & #newsletter { grid-template-columns: 7rem minmax(0,1fr); }
+    & #newsletter img { display: block; height: auto; grid-row: 1 / span 2; }
+  }
+  & #newsletter form { display: grid; gap: .5rem; grid-template-columns: minmax(0,1fr) 9rem; }
   & #newsletter input { background: var(--field); color: #1b130f; border: 1px solid var(--rule); padding: .75rem; }
-  & #newsletter button { padding: .75rem 1rem; background: #b32410; color: var(--field); font-weight: 700; }
-  & #newsletter button:hover { background: #881b0c; }
+  & #newsletter button { padding: .75rem 1rem; background: var(--forest); color: var(--button-text); font-weight: 700; }
+  & #newsletter button:hover { background: var(--forest-hover); }
   & #newsletter form.success :is(input, label, button) { display: none; }
   & #newsletter form.loading button { cursor: progress; }
   & #newsletter form button { min-width: min(9rem, 100%); overflow-wrap: anywhere; }
-  & #newsletter form [role="alert"] { color: var(--vermilion); }
+  & #newsletter form [role="alert"] { color: var(--forest); }
   & #newsletter form.error button { pointer-events: auto; opacity: 1; }
   & #newsletter form.error [data-content="default"] { display: block; }
   & #newsletter :is(input,button) { min-height: 3rem; border-radius: 0; }
   & #newsletter form p { grid-column: 1/-1; font: 500 1rem/1.4 var(--ui); }
-  & .review-training { background: var(--paper-soft); padding-top: .625rem; border-bottom: 1px solid var(--ink); }
+  & .review-training { padding-block: var(--space); border-bottom: 1px solid var(--rule); }
   & .review-training-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  & .review-training h2 { font-size: clamp(2.25rem,5.5vw,3.5rem); line-height: 1.05; letter-spacing: -.035em; margin-block: .25rem; }
+  & .review-training h2 { margin-block: .5rem; }
   & .review-training-links a { text-decoration: underline; }
   & .review-courses { padding-block: 1rem; }
-  & .review-courses img { width: 100%; height: clamp(10rem, 18vw, 15rem); object-fit: contain; }
+  & .review-courses img { width: 100%; aspect-ratio: 3/2; height: auto; object-fit: contain; }
   & .review-courses .review-action { margin-top: auto; }
-  & .review-courses p { color: var(--ink-secondary); }
+  & .review-courses p { font-size: clamp(1rem,1.6vw,1.125rem); color: var(--ink-secondary); }
   & .review-topics { padding-block: 1rem; }
-  & .review-topics section > a { display: block; margin-top: .25rem; font-size: 1.25rem; font-weight: 700; text-decoration: underline; }
+  & .review-topics section > a { display: block; min-height: 44px; margin-top: .25rem; font-size: 1.25rem; font-weight: 700; text-decoration: underline; }
   & #archive:not(:has(li, a)) h2 { display: none; }
   & #archive, & footer { border-top: 1px solid var(--ink); padding-block: var(--space); }
   & #archive { padding-block: .75rem 1.5rem; }
-  & #archive h2 { font-size: 1.25rem; color: var(--vermilion); }
+  & #archive h2 { font-size: 1.25rem; color: var(--forest); }
   & #archive ul { margin-block: 1rem; }
+  & #archive li a { display: flex; align-items: center; min-height: 44px; }
   & #archive li { border-bottom: 1px solid var(--rule); padding-block: .75rem; }
   & footer { font: 500 .875rem/1.5 var(--ui); }
-  & footer button { min-height: 2.75rem; color: var(--vermilion); text-decoration: underline; }
+  & footer button { min-height: 2.75rem; color: var(--forest); text-decoration: underline; }
   & footer social-icons { display: flex; gap: 1rem; padding-block: 1rem; }
 
   @media (width < 480px) {
-    & #newsletter { padding: 1rem; }
+
     & #newsletter form { grid-template-columns: minmax(0,1fr); }
   }
   @media (width < 768px) {
-    & .review-byline span { display: none; }
-    & .review-digest, & .review-courses article + article, & .review-topics section + section {
+      & .review-digest, & .review-courses article + article, & .review-topics section + section {
       border-top: 1px solid var(--rule);
       padding-top: var(--gap);
     }
@@ -179,7 +170,7 @@
   @media (width >= 768px) {
     --gutter: 1.5rem;
     & .review-stories:has(.review-digest) { grid-template-columns: 7fr 5fr; }
-    & .review-topics { grid-template-columns: 1fr 1fr; }
+    & .review-topics { grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); }
     & .review-courses { gap: 1rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
     & .review-courses:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
     & .review-courses > :only-child {
@@ -211,9 +202,10 @@
   @media (width >= 1024px) {
     --gutter: clamp(2rem, 3.5vw, 3rem);
     --gap: 2rem;
+    --space: 3rem;
     & .review-stories:has(.review-digest) { grid-template-columns: 8fr 4fr; }
-    & .review-name { font-size: clamp(6rem, 9.5vw, 7.5rem); }
-    & #newsletter { grid-template-columns: 55fr 45fr; }
+    & #newsletter { grid-template-columns: clamp(6rem,10vw,9rem) 1fr 45%; }
+    & #newsletter img { grid-row: auto; }
     & .review-courses { gap: var(--gap); }
     & .review-courses > :not(:nth-child(3n + 1))::before { inset-inline-start: -1rem; }
   }
@@ -222,15 +214,15 @@
 /* Keep transparent Ghost diagrams on light paper in both editions. */
 [data-color-scheme="dark"] .sunday-review {
   --paper: #1b1512;
-  --paper-soft: #251d19;
-  --paper-deep: #332620;
+  --sage: #263023;
+  --button-text: #1b1512;
   --ink: #fcf8ef;
   --ink-secondary: #decfc0;
   --rule: #aa9583;
-  --vermilion: #ff9079;
-  --vermilion-hover: #ffb2a1;
+  --forest: #a9da92;
+  --forest-hover: #d0efb6;
 
-  & article img { background: #fcf8ef; }
+  & :is(article img,.review-brand img,#newsletter img) { background: #fcf8ef; }
   & #newsletter input:focus-visible { outline-color: var(--ink); }
 }
 

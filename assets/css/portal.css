@@ -1,33 +1,33 @@
 /* Loaded only inside Ghost Portal. Keep Portal's layout and native interaction states. */
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "Libre Baskerville";
+  src: url("@fontsource-variable/libre-baskerville/files/libre-baskerville-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Review Inter";
-  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Source Sans 3";
+  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
   font-display: swap;
 }
 
 /* Map Portal's own palette so dividers, nested panels and status text follow the edition. */
 html:root {
   --paper: #fcf8ef;
-  --soft: #faf1df;
+  --soft: #eaf0db;
   --ink: #1b130f;
   --muted: #605349;
   --rule: #887666;
-  --accent: #b32410;
-  --hover: #881b0c;
+  --accent: #326b36;
+  --hover: #204c28;
   --field: #fff;
   --blackrgb: 27,19,15;
   --whitergb: 252,248,239;
   --grey1rgb: 27,19,15;
   --grey13rgb: 250,241,223;
-  --body: "Review Inter", system-ui, sans-serif;
-  --serif: "Source Serif 4", Georgia, serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+  --serif: "Libre Baskerville", Georgia, serif;
   --white: var(--paper);
   --black: var(--ink);
   --grey0: var(--ink);
@@ -51,12 +51,12 @@ html:root {
 }
 html:root[data-color-scheme="dark"] {
   --paper: #1b1512;
-  --soft: #251d19;
+  --soft: #263023;
   --ink: #fcf8ef;
   --muted: #decfc0;
   --rule: #aa9583;
-  --accent: #ff9079;
-  --hover: #ffb2a1;
+  --accent: #a9da92;
+  --hover: #d0efb6;
   --field: #332620;
   --blackrgb: 252,248,239;
   --whitergb: 27,21,18;
@@ -128,7 +128,7 @@ body .gh-portal-account-footermenu .gh-portal-btn { min-height: 44px; }
 body .gh-portal-triggerbtn-container { background: var(--accent) !important; color: var(--paper) !important; }
 body .gh-portal-popup-container:focus-visible { outline: none !important; }
 body .gh-portal-share-action svg { color: var(--ink); }
-body .gh-portal-share-action.gh-portal-btn-primary svg { color: var(--paper); }
+body .gh-portal-share-action.gh-portal-btn-primary svg { color: var(--button-text); }
 body .gh-portal-share-action.twitter svg path { fill: var(--ink); }
 body .gh-portal-share-action.gh-portal-btn-primary svg path { stroke: var(--paper); }
 body .gh-portal-share-more-menu, body .gh-portal-datepicker-popover {

@@ -1,10 +1,11 @@
 <div class="review-width review-topics">
   <section>
-    <h2 class="review-label"><a href="/tag/python/">{{t "Explore Python"}}</a></h2>
+    <h2><a class="review-action" href="/tag/python/">{{t "Explore Python"}} <span aria-hidden="true">→</span></a></h2>
     {{#with python}}<a href="{{url}}">{{title}}</a>{{/with}}
   </section>
   <section>
-    <h2 class="review-label"><a href="/tag/ai/">{{t "Explore AI"}}</a></h2>
+    <h2><a class="review-action" href="/tag/ai/">{{t "Explore AI"}} <span aria-hidden="true">→</span></a></h2>
     {{#with ai}}<a href="{{url}}">{{title}}</a>{{/with}}
   </section>
+  {{#if edition}}<h2><a class="review-action" href="#archive">{{t "From the archive"}} <span aria-hidden="true">→</span></a></h2>{{/if}}
 </div>

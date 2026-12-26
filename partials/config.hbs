@@ -3,20 +3,23 @@
   ------
   Global configuration variables and theme settings.
 --}}
-
-{{^is "home"}}
-<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.heading_font}}&display=swap">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.body_font}}&display=swap">
-{{/is}}
+{{!-- Earlier installations saved Inter and Fira Sans as the theme defaults. --}}
+{{#match @custom.heading_font "Inter"}}
+{{else match @custom.heading_font "!=" "Libre Baskerville"}}
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.heading_font}}&display=swap">
+{{/match}}
+{{#match @custom.body_font "Fira Sans"}}
+{{else match @custom.body_font "!=" "Source Sans 3"}}
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family={{> "font-mapping" font=@custom.body_font}}&display=swap">
+{{/match}}
 
 {{!-- Set theme CSS variables --}}
 <style>
   :root {
     --color-accent: {{@site.accent_color}};
     --cover-image: url({{@site.cover_image}});
-    --font-heading: var(--gh-font-heading, "{{@custom.heading_font}}");
-    --font-body: var(--gh-font-body, "{{@custom.body_font}}");
+    --font-heading: var(--gh-font-heading, {{#match @custom.heading_font "!=" "Inter"}}"{{@custom.heading_font}}", {{/match}}"Libre Baskerville", Georgia, serif);
+    --font-body: var(--gh-font-body, {{#match @custom.body_font "!=" "Fira Sans"}}"{{@custom.body_font}}", {{/match}}"Source Sans 3", system-ui, sans-serif);
     --post-card-image-aspect-ratio: {{@custom.post_card_image_aspect_ratio}};
     --radius-card: {{@custom.card_radius}};
   }

@@ -1,6 +1,6 @@
 {{!< layout}}
 
-<div class="sunday-review">
+<div class="sunday-review review-home">
   {{> "review-header"}}
 
   <main id="site-main">
@@ -8,7 +8,7 @@
       {{#get "posts" order="featured desc,published_at desc" limit="1" include="tags"}}
         {{#foreach posts}}
           <article>
-            <p class="review-label">{{t "The cover story"}} {{#if primary_tag}} / {{primary_tag.name}}{{/if}}{{#unless access}} · {{t "Members only"}}{{/unless}}</p>
+            <p class="review-label">{{t "Field notes"}} {{#if primary_tag}} / {{primary_tag.name}}{{/if}}{{#unless access}} · {{t "Members only"}}{{/unless}}</p>
             <h1><a href="{{url}}">{{title}}</a></h1>
             {{#if custom_excerpt}}
               <p>{{custom_excerpt}}</p>
@@ -23,10 +23,10 @@
           {{#get "posts" filter="id:-{{id}}" order="published_at desc" limit="3" include="tags"}}
             {{#if posts}}
               <section class="review-digest">
-                <h2 class="review-label">{{t "Also in this edition"}}</h2>
+                <h2>{{t "More to explore"}}</h2>
                 {{#foreach posts}}
                   <article>
-                    <p class="review-label"><span>0{{@number}}</span> {{primary_tag.name}}{{#unless access}} · {{t "Members only"}}{{/unless}}</p>
+                    <p class="review-label">{{primary_tag.name}}{{#unless access}} · {{t "Members only"}}{{/unless}}</p>
                     <h3><a href="{{url}}">{{title}}</a></h3>
                   </article>
                 {{/foreach}}

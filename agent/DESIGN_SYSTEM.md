@@ -1,79 +1,72 @@
 # Playful Python · The Sunday Review
 
-Design specification for the proposed Ghost theme, based on the homepage mockup with the **Learn AI with Siddharta** workshop section. The image establishes the art direction and page hierarchy. The exact colors, font families, dimensions and smaller-screen behavior below are implementation choices derived from that image.
-
-For the existing theme, see [the current design guide](../agent/DESIGN.md). For the editorial and business goals, see [the redesign strategy](../agent/REDESIGN.md).
+The mascot mockup is the visual reference for the next revision of the shared Sunday Review layouts. The typography, lowercase labels and subtitle specified here take precedence over lettering in the image. See [page designs](DESIGN.md), [requirements](REQUIREMENTS.md) and [editor guidance](HOMEPAGE_EDITING.md) for behavior and content sources.
 
 ## 1. Editorial identity
 
-Playful Python should feel like a Sunday technology review written by a working developer. Give the writing the most space, make subscribing easy and present workshops as a way to practice what the reader has learned.
+Pair the structure of a newspaper with the curiosity of an illustrated science journal. Give the lead story the most space. Use the spotted python to welcome readers, deliver the newsletter and demonstrate what each workshop teaches.
 
-- **Make the headline the focal point.** Keep type on paper-colored surfaces. Put the illustration below the story summary so the headline remains readable with any artwork.
-- **Organize the page with rules and whitespace.** A thin line groups related stories. A double rule belongs to the masthead. Reserve tinted backgrounds for the newsletter and workshops.
-- **Use red with intent.** Repeat it in the masthead period, section labels, links and illustrations. The subscription button is the only solid red action on the homepage.
-- **Let illustrations carry the playfulness.** Keep interface geometry simple. Use square corners, open columns and flat surfaces. Avoid drop shadows, floating panels, gradient overlays and tag pills.
+- Keep text on warm paper, with open columns, generous margins and sparse hairlines. Keep ink and hatching inside illustrations.
+- Reserve the strongest green fill for the primary action. Give navigation, topic labels and editorial links a quieter green treatment.
+- Keep the writing conversational and the workshop outcomes specific. Avoid decorative badges, shadows and text over artwork.
 
 ## 2. Color
 
-Use the role names throughout templates. Map them to the theme's custom properties in one place so a scheme or brand change does not require editing individual components.
+Use semantic roles across templates. These are implementation targets for the light edition.
 
 | Token | Value | Application |
 | --- | --- | --- |
-| `--paper` | `#FCF8EF` | Main page background and open article columns |
-| `--paper-soft` | `#FAF1DF` | Full-width workshop background |
-| `--paper-deep` | `#F6EBD4` | Newsletter band and inline editorial notes |
-| `--ink` | `#1B130F` | Masthead, headlines, body copy and principal rules |
-| `--ink-secondary` | `#605349` | Dates, captions, descriptions and supporting metadata |
-| `--rule` | `#887666` | Column separators, secondary rules and input borders |
-| `--vermilion` | `#B32410` | Links, labels, registration dot, primary action and focus |
-| `--vermilion-hover` | `#881B0C` | Hovered or pressed actions |
-| `--field` | `#FFFFFF` | Email field and text on the solid red button |
+| --paper | #FCF8EF | Page, lead story, workshops and archive |
+| --sage | #EAF0DB | Newsletter band and quiet callouts |
+| --ink | #1B130F | Wordmark, headlines, prose and primary rules |
+| --ink-secondary | #605349 | Subtitle, dates, captions and metadata |
+| --rule | #887666 | Thin separators and input borders |
+| --forest | #326B36 | Masthead period, navigation, labels, links, focus and button background |
+| --forest-hover | #204C28 | Hovered and pressed actions |
+| --field | #FFFFFF | Email field and primary button text |
+| --leaf | #79A83B | Python body and leaves |
+| --gold | #E7B94C | Spots, sun and illustration highlights |
+| --vermilion | #B32410 | Tiny illustration details such as the tongue or envelope seal |
 
-Calculated contrast ratios for opaque colors, rounded to one decimal place.
-
-| Foreground | On paper | On deep paper |
-| --- | ---: | ---: |
-| Ink | 17.3:1 | 15.5:1 |
-| Secondary ink | 7.0:1 | 6.3:1 |
-| Vermilion | 6.2:1 | 5.6:1 |
-
-White on vermilion gives 6.6:1. Keep rule gray out of small text. Apply any paper grain to illustration assets only. Solid backgrounds keep text contrast predictable.
-
-The reference shows a light edition. If retaining Ghost's dark switcher, start with warm near-black paper, cream ink and a lighter red accent. Validate every pairing and supply dark-compatible illustrations before enabling that edition. Avoid globally inverting images.
+Keep leaf and gold decorative. Underline inline links. In the dark edition, use warm near-black surfaces, cream text and a lighter green for links and focus. Give dark ink drawings a local paper backing. Check both schemes with Ghost overrides, including button text and keyboard focus.
 
 ## 3. Typography
 
-Use **Source Serif 4** for the publication voice and **Inter** for labels and controls. Source Serif 4 has the heavy cuts and true italics needed for the lead story. Use a system monospace stack for code. Load only the weights and styles used, prefer WOFF2 and use `font-display: swap`.
+**Libre Baskerville** gives the masthead and headings their identity. **Source Sans 3** carries body copy and all interface text. **Inconsolata** distinguishes code, commands and terminal output. Prefer WOFF2, load only the styles in use and use font-display swap. Respect Ghost heading and body overrides without changing the code stack.
 
 | Role | Family and weight | Desktop size / line height | Phone size / line height | Tracking |
 | --- | --- | ---: | ---: | ---: |
-| Masthead | Serif 900 | 120 / 120 | 42 / 46 | −0.055em |
-| Lead headline | Serif 900 | 72 / 72 | 40 / 42 | −0.04em |
-| Workshop heading | Serif 800 | 56 / 58 | 36 / 39 | −0.035em |
-| Newsletter heading | Serif 800 | 36 / 40 | 28 / 32 | −0.025em |
-| Secondary story or course | Serif 800 | 30 / 32 | 24 / 27 | −0.02em |
-| Story summary | Serif 400 | 22 / 31 | 19 / 27 | Normal |
-| Article body | Serif 400 | 20 / 32 | 18 / 29 | Normal |
-| Navigation and text actions | Serif 700 | 18 / 24 | 16 / 22 | Normal |
-| Section label | Inter 750 | 14 / 20 | 12 / 18 | 0.12em |
-| Form and button | Inter 500 / 700 | 16 / 22 | 16 / 22 | Normal |
-| Caption or date | Inter 500 | 14 / 21 | 13 / 19 | Normal |
-| Code | Monospace 400 | 16 / 25 | 15 / 24 | Normal |
+| Masthead | Libre Baskerville 700 | 80 / 92 | 32 / 39 | −0.035em |
+| Subtitle | Source Sans 3 500 | 20 / 26 | 16 / 22 | 0.01em |
+| Lead headline | Libre Baskerville 700 | 60 / 66 | 36 / 42 | −0.03em |
+| Section heading | Libre Baskerville 700 | 42 / 50 | 30 / 37 | −0.025em |
+| Newsletter heading | Libre Baskerville 700 | 30 / 37 | 24 / 30 | −0.02em |
+| Secondary story or course | Libre Baskerville 700 | 26 / 33 | 22 / 28 | −0.015em |
+| Article body | Source Sans 3 400 | 20 / 32 | 18 / 29 | Normal |
+| Story summary | Source Sans 3 400 | 20 / 29 | 18 / 26 | Normal |
+| Course description | Source Sans 3 400 | 18 / 26 | 16 / 24 | Normal |
+| Navigation and text actions | Source Sans 3 600 | 16 / 22 | 16 / 22 | 0.01em |
+| Section label | Source Sans 3 700 | 14 / 20 | 13 / 18 | 0.04em |
+| Tag | Source Sans 3 600 | 14 / 20 | 13 / 18 | 0.02em |
+| Field and button | Source Sans 3 400 / 700 | 16 / 22 | 16 / 22 | Normal |
+| Caption or date | Source Sans 3 400 | 14 / 21 | 13 / 19 | Normal |
+| Code block | Inconsolata 400 | 16 / 26 | 15 / 24 | Normal |
 
-Sizes are CSS pixels at a 16px root. Implement text in rem and use unitless line heights. The display sizes are upper targets. Scale continuously between breakpoints and allow additional lines when readers enlarge text.
+Use **lowercase** for small section labels, topic tags and category markers, including “field notes / local ai”, “ai / podcast” and “hands-on workshops”. Apply casing only to those display elements. Preserve Ghost tag names and URLs, proper names, headline capitalization, navigation, the subtitle and case-sensitive code. Keep buttons in sentence case.
 
-```css
+Sizes are CSS pixels at a 16px root. Use rem and unitless line heights. Scale display text fluidly and allow wrapping at zoom. Use Inconsolata 500 at 0.9em for inline code, inherit line height and disable programming ligatures. Preserve spaces and scroll long examples within the code block.
+
+~~~css
 :root {
-  --font-editorial: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-ui: Inter, system-ui, sans-serif;
-  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
-  --type-masthead: clamp(2rem, 11vw, 7.5rem);
-  --type-lead: clamp(2.5rem, 6.5vw, 4.5rem);
-  --type-section: clamp(2.25rem, 5vw, 3.5rem);
+  --font-heading: "Libre Baskerville", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-ui: var(--font-body);
+  --font-code: Inconsolata, ui-monospace, Consolas, monospace;
+  --type-masthead: clamp(1.625rem, 8vw, 5rem);
+  --type-lead: clamp(2.25rem, 5.5vw, 3.75rem);
+  --type-section: clamp(1.875rem, 4vw, 2.625rem);
 }
-```
-
-Set the masthead as live text, **Playful Python** followed by a vermilion period. Keep the proper space between words. Center the mark and fit it to one line at ordinary zoom. Use title or sentence case for headlines. Reserve uppercase for short labels and apply it with CSS. In “What is *Jev?* And why do we need it?” the italic phrase supplies emphasis without introducing a second color.
+~~~
 
 ## 4. Spacing, grid and rules
 
@@ -90,56 +83,55 @@ Use a 4px base. Measure gaps between element boxes and remove default heading an
 | 48px | Major section transitions on wide screens |
 | 64px | Separation between long-form article sections where needed |
 
-Center the page on a **1200px maximum content width**. Use 12 equal columns with a 32px gap on wide screens. Keep the masthead, rules, signup and workshop text on the same outer edges. Workshop paper can extend to the viewport edges. The reading column remains centered and narrower at about 65 characters per line, capped at 46rem.
+Center the page on a **1200px maximum content width**. Use 12 equal columns with a 32px gap on wide screens. Keep the masthead, rules, signup and workshop text on the same outer edges. Newsletter paper can extend to the viewport edges. The reading column remains centered and narrower at about 65 characters per line, capped at 46rem.
 
 | Viewport | Outer gutter | Story layout | Workshops | Navigation and signup |
 | --- | ---: | --- | --- | --- |
-| 1024px and up | 32–48px | Lead 8 columns, digest 4 | Three equal columns | Full nav, inline form beside copy |
-| 768–1023px | 24px | Lead 7 columns, digest 5 | Three columns with 16px gaps | Wrap nav if needed, form below copy |
+| 1024px and up | 32–48px | Lead 8 columns, digest 4 | Up to three columns | Full nav, inline form beside copy |
+| 768–1023px | 24px | Lead 7 columns, digest 5 | Up to three columns with 16px gaps | Wrap nav if needed, form below copy |
 | Below 768px | 16px | Lead then digest | Stacked rows | Menu, AI Training and Subscribe visible, form below copy |
 
-Use 1px solid ink rules at section boundaries. The masthead sits above a 4px double rule. Place 1px secondary rules in the center of column gaps with equal space on both sides. Replace vertical dividers with horizontal ones as columns stack. Never draw two adjacent rules at a shared boundary.
+Use single 1px rules above and below navigation, between digest entries and at the archive boundary. Put vertical rules halfway across column gaps. Remove them when columns stack. The sage newsletter band separates itself through color.
 
 ## 5. Homepage composition
 
-```text
-Independent technology writing                  By Siddharta Govindaraj
-──────────────────────────────────────────────────────────────────────
-                         Playful Python.
-══════════════════════════════════════════════════════════════════════
-Latest     Python     Artificial Intelligence    AI Training    About    Subscribe ↓
-──────────────────────────────────────────────────────────────────────
-● THE COVER STORY / AI                    │ ALSO IN THIS EDITION
-Lead headline                             │ 01  Local AI
-Summary and story link                    │ 02  Python
-Wide editorial illustration               │ 03  Tools
-──────────────────────────────────────────────────────────────────────
-A letter from Siddharta                   Email address    Subscribe →
-──────────────────────────────────────────────────────────────────────
-PROFESSIONAL DEVELOPMENT                              View all courses ↗
+~~~text
+                     Playful Python.
+         [mascot]    Exploring AI with Python
+──────────────────────────────────────────────────────────────────
+Latest       Python       AI       AI Training       About       Subscribe ↓
+──────────────────────────────────────────────────────────────────
+field notes / local ai                  │ More to explore
+Running AI Models Locally               │ ai / podcast
+Summary and story link                  │ What is Jev? And why do we need it?
+Wide editorial illustration             │ python
+                                        │ Supporting headline
+                                        │ tools
+                                        │ Supporting headline
+[python + envelope] A letter from Siddharta    Email address   Subscribe →
+hands-on workshops                                       View all courses ↗
 Learn AI with Siddharta
-Workshop format and audience
-    Computer             │       Book and lens      │    Connected cubes
-    AI-enhanced coding   │       Retrieval          │    Agents
-──────────────────────────────────────────────────────────────────────
-Explore Python                            │ Explore AI
-──────────────────────────────────────────────────────────────────────
-From the archive →
-```
+Practical AI training for engineering teams.
+   Python at laptop    │    Python reading    │    Python and nodes
+   Course title        │    Course title      │    Course title
+Explore Python →             Explore AI →              From the archive →
+~~~
 
 ### Header
 
-Set the publication descriptor and byline at opposite ends of the top line. On small screens keep the author and drop the descriptor first. Link the masthead to home and the byline to the author profile. Place **AI Training** in the primary navigation and give **Subscribe ↓** the red accent. Use ordinary links with real destinations. Keep search and account access in the navigation or compact menu.
+Start directly with the centered mascot and wordmark. Remove the old top strip entirely. Place the P-shaped python to the left of the complete linked title **Playful Python** with a decorative forest-green period. Center **Exploring AI with Python** directly underneath the title with an 8px gap. Keep both lines as live text. The subtitle is a paragraph, outside the heading outline. Keep linked author attribution in the footer or story metadata.
+
+Align the mascot with the combined height of the two lines. At narrow widths shrink the mascot first and allow wrapping before clipping either line. Compact headers retain the subtitle with a smaller mark. Use one home link and empty alt text for the adjacent decorative mascot.
+
+Keep AI Training and the newsletter or archive action readily available. Preserve the search, account, mobile menu and skip-link behavior. Follow Ghost navigation destinations.
 
 ### Lead story and digest
 
-Use one featured post, falling back to the most recent post. Follow with three distinct stories, excluding the lead. Give the lead one topic label, an H1, a one- or two-sentence introduction, a descriptive action and a wide illustration. Keep the digest heading at H2 and story titles at H3. Use red two-digit numbers with a plain-language topic. Never crop titles to force a fixed grid height.
-
-If artwork is absent, close the space and allow the text to set the height. If there are fewer than three supporting posts, show only those available. Avoid repeating the same story in the topic links immediately below.
+Use a lowercase topic label, H1, short introduction, underlined green story link and optional illustration. Separate the lead from **More to explore** with a hairline. Use an H2 for the digest and H3 for each linked headline. Give each story a lowercase topic label and space to wrap. Omit empty artwork and unused rows. Follow the [selection rules](DESIGN.md#how-ghost-chooses-articles).
 
 ### Newsletter
 
-Frame the deeper cream band with a top and bottom rule. Use **A letter from Siddharta** and a one-line promise such as “Python lessons and AI experiments in your inbox.” Give the form roughly 45% of the row. Use a white email field with a visible border, an accessible label, and a solid red **Subscribe →** button. Both controls are at least 48px high. Below 480px stack them at full width.
+Use a full-width sage band with the python carrying a sealed envelope at left, **A letter from Siddharta** and the newsletter benefit in the middle, and the form at right. Give the form roughly 45% of the row, a labeled white field and forest-green **Subscribe →** button. Both controls are at least 48px high. Stack below 480px. On phones shrink or omit the illustration before reducing the input width.
 
 | State | Treatment |
 | --- | --- |
@@ -153,30 +145,26 @@ Check actual newsletter status where available. Account membership alone does no
 
 ### Training
 
-Place the workshop section immediately after signup. Align **Professional development** and **View all courses ↗** across the first row. Follow with **Learn AI with Siddharta** and one sentence on audience and lab time. Keep the catalog visible even when there is no scheduled cohort.
+Use open ivory paper. Place **hands-on workshops** opposite **View all courses ↗**, followed by **Learn AI with Siddharta** and a short statement of who the workshops serve. Align illustrations, wrapping course names, optional summaries and green **Explore workshop →** links across each row.
 
-| Family | Illustration | Example outcome | Destination |
-| --- | --- | --- | --- |
-| AI-Enhanced Coding | Retro computer with a terminal prompt | Bring AI into your coding workflow. | AI-Enhanced Coding course |
-| Retrieval Augmented Generation | Open book and magnifier | Build apps that use your data. | Introductory and advanced RAG options |
-| Building Agentic Applications | Connected isometric cubes | Create agents that use tools. | Introductory and advanced agent options |
-
-Share an illustration baseline and align calls to action at the bottom of each desktop column. Let long titles wrap naturally. On phones place artwork alongside the text when space permits and above it on very narrow screens. Use **Explore workshop** for one course and **Explore workshops** for a family. Point the catalog link to `/courses/`. Verify individual destinations before launch.
+Use [Ghost’s promoted courses](REQUIREMENTS.md#5-course-promotion-through-ghost). The mockup shows three examples. Hide the section when empty, use a horizontal feature for one, two equal columns for two and up to three columns per row for larger selections. Stack on phones. The catalog remains accessible from navigation.
 
 ### Topic discovery and archive
 
-Pair **Explore Python** and **Explore AI** in equal columns with red labels and underlined story titles. Link each label to its curated topic page. End with a clear archive link. Keep older pages reachable with normal anchors, including when JavaScript is disabled.
+Use a quiet row of green links for **Explore Python**, **Explore AI** and **From the archive**. Preserve the existing topic selections, archive entries and pagination. Stack links on small screens.
 
 ## 6. Illustration system
 
-- **Cover art** uses a roughly 3:1 landscape canvas. Combine two or three simple forms with a subject-specific mark. The podcast example uses a sound wave across a red disc and a hatched circle.
-- **Workshop art** uses matching 3:2 canvases. Draw recognizable objects with dark engraved outlines, fine crosshatching and one red detail. Match the visual weight across all three objects. Leave the paper visible around them.
-- **Article figures** can be screenshots, plots or diagrams. Preserve technical accuracy and aspect ratio. Include selectable code or tabular values where readers need to copy information.
-- Prefer SVG for geometric artwork and responsive raster sources for detailed engravings. Reserve image dimensions before loading. Use empty alt text for purely decorative images and describe meaningful information in figures.
+Preserve the original mascot’s upright P silhouette, long left tail, inward curl, green scales, yellow spots, friendly eye and tiny forked tongue. Use transparent edges and fine ink hatching. Simplify the mark at small sizes so the curl remains recognizable. Keep the mark separate from the live wordmark.
+
+- **Cover** — Use a subject-specific drawing, photo or diagram. The desktop computer, green terminal and golden sun illustrate local AI. The mascot is optional. Keep important details inside the existing 3:1 frame.
+- **Newsletter** — Reuse the small envelope-carrying python as decoration beside the signup copy.
+- **Workshops** — Use 3:2 artwork with comparable scale and baselines. Show the python using a laptop, reading with a magnifier or weaving through connected nodes. Store optional course art in Ghost. Avoid binding a pose to a card position.
+- **Technical figures** — Preserve proportions and legible labels. Keep code and tabular values selectable. Reserve dimensions, use responsive sources and describe meaningful images. Decorative art takes empty alt text.
 
 ## 7. Interaction and accessibility
 
-Use underlines for inline links and a visible underline on hover for linked headlines. Pair red text actions with a descriptive verb. Keep arrows decorative and hide them from assistive technology. Use a 2px focus outline with a 3px offset, visible against the surrounding paper. Ensure at least 44px touch targets for standalone controls.
+Underline inline actions and reveal an underline on linked headline hover. Keep arrows decorative. Use a 2px focus outline with 3px offset and at least 44px touch targets.
 
 Limit transitions to 150ms color or underline changes. Keep the page still during reading. Respect reduced motion. Use native links and buttons, a skip link, landmark elements, one page H1 and logical heading order. Announce form feedback through a live region. Maintain readable content at 200% zoom and at 320px width.
 
@@ -189,15 +177,16 @@ Use one Sunday Review reading layout for the default post and all [five alternat
 | Responsibility | Existing source |
 | --- | --- |
 | Colors, fonts, spacing and typography | `assets/css/variables.css`, `assets/css/base/typography.css`, `partials/config.hbs` |
-| Masthead, navigation and page alignment | `default.hbs`, `partials/site-sidebar.hbs`, `assets/css/base/common.css` |
-| Story selection, digest and workshop order | `home.hbs`, `partials/loop.hbs`, `partials/post-card.hbs` |
-| Ghost signup flow and newsletter settings | `partials/site-footer.hbs`, `assets/css/base/form.css` |
-| Reading layout and code | `post.hbs`, `partials/review-content.hbs`, `assets/css/components/review-post.css` |
-| Archive and pagination links | `index.hbs`, `tag.hbs`, `partials/review-pagination.hbs` |
+| Masthead, navigation and footer | [Header](../partials/review-header.hbs), [footer](../partials/review-footer.hbs), [shared styles](../assets/css/components/sunday-review.css) |
+| Stories and discovery | [Homepage](../home.hbs), [cover](../partials/review-cover.hbs), [discovery](../partials/review-discovery.hbs) |
+| Signup and workshops | [Newsletter](../partials/review-newsletter.hbs), [courses](../partials/featured-courses.hbs) |
+| Reading and listings | [Content](../partials/review-content.hbs), [listing](../partials/review-listing.hbs), [pagination](../partials/review-pagination.hbs) |
 
-Preserve Ghost's font overrides, member access rules, metadata and structured data. The current theme's 580px grid threshold and 18rem desktop sidebar belong to the existing layout. Scope the new grid to redesigned templates until the shared shell is migrated.
+Preserve member access, metadata, navigation and Ghost-managed content across all shared templates.
 
 ### Review checklist
+
+- Verify the mascot, exact subtitle and absence of a top strip on full and compact headers. Inspect computed fonts for headings, prose, lowercase labels and code.
 
 - Compare the homepage at 320, 390, 768, 1024 and 1440px. Check long headlines, the RAG course name and navigation wrapping.
 - Confirm that the top story, newsletter and training section appear in that order by keyboard and on screen.

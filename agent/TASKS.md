@@ -1,3 +1,11 @@
+# Mascot design revision
+
+The completed items below record earlier releases. Use the [updated design system](DESIGN_SYSTEM.md) for the next visual pass.
+
+- [ ] Update full and compact mastheads with the mascot and subtitle. Remove the top strip.
+- [ ] Apply the new typography, lowercase labels, green accents and newsletter and course illustrations.
+- [ ] Verify shared templates, font loading, light and dark contrast, mobile layouts and zoom against the design checklist.
+
 # Playful Python 404 page
 
 Migrate [error-404.hbs](../error-404.hbs) to the [Sunday Review design system](DESIGN_SYSTEM.md). Help readers recognize a missing page and find their way back. Keep Ghost routing, redirects, other error responses and member access unchanged.

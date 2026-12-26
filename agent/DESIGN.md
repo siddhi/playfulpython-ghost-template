@@ -10,15 +10,15 @@ The [homepage template](../home.hbs) uses [layout.hbs](../layout.hbs) directly. 
 
 | Section | What the reader sees |
 | --- | --- |
-| Masthead | A skip link, publication descriptor and linked author byline above the site title. The title links home and ends with a red period above a double rule. |
+| Masthead | Begin with the linked mascot and Playful Python wordmark. Set **Exploring AI with Python** directly below the title. Keep the skip link. |
 | Navigation | Latest, Python, Artificial Intelligence, AI Training, About and the newsletter or archive action. Search and member controls remain available. |
-| Cover and digest | A red dot introduces the cover label. The headline, summary and story link precede the optional illustration. A rule separates the lead from **Also in this edition**, with red numbers and linked headlines. |
-| Newsletter | **A letter from Siddharta** sits in a cream band between horizontal rules. The content changes with signup availability and reader status. |
-| Training | **Learn AI with Siddharta** introduces the promoted workshops on a full-width tinted background. **View all courses** links to the catalog. |
+| Cover and digest | A lowercase topic introduces the lead. Follow the summary and link with optional artwork. **More to explore** pairs lowercase topics with linked headlines. |
+| Newsletter | **A letter from Siddharta** sits in a sage band beside the envelope mascot. The content changes with signup availability and reader status. |
+| Training | **Learn AI with Siddharta** introduces the promoted workshops on ivory paper. **View all courses** links to the catalog. |
 | Discovery | **Explore Python** and **Explore AI** link to their tag archives. Each can also show one underlined article title. |
 | Archive and footer | **From the archive** lists remaining first-page stories. Secondary navigation, social links, copyright and the optional color switcher close the page without another signup form. |
 
-The [homepage stylesheet](../assets/css/components/sunday-review.css) uses Source Serif 4 for editorial text and Inter for labels and controls. Warm paper, dark ink and thin rules organize the page. Vermilion highlights links, numbers, focus outlines and the signup button. In dark mode, transparent illustrations retain a light backing so their ink remains legible.
+Apply the [visual system](DESIGN_SYSTEM.md) across the shared layouts. The [homepage stylesheet](../assets/css/components/sunday-review.css) is the starting point for the mascot revision.
 
 ## How Ghost chooses articles
 
@@ -79,17 +79,17 @@ The [default post template](../post.hbs) shares the homepage navigation and foot
 | Reading order | Treatment |
 | --- | --- |
 | Feature image and caption | The image fits inside the column without cropping. Its frame scales from 10rem to 21rem high. An optional caption sits centered beneath it in secondary ink. Without an image, the article starts with the headline and leaves no reserved space. |
-| Headline, topic and summary | A heavy serif H1 scales from 2.25rem to 3.625rem. The optional primary topic links to its archive in vermilion uppercase text. The optional custom excerpt follows in 19–22px serif type. |
+| Headline, topic and summary | A heavy serif H1 scales from 2.25rem to 3.625rem. The optional primary topic links to its archive in forest-green lowercase text. The optional custom excerpt follows in 19–22px serif type. |
 | [Byline and actions](../partials/review-post-meta.hbs) | Linked authors sit above the publication date, reading time and optional revision date. **Share** opens a dialog. **Jump to comments** appears when the reader can access the comments section. The controls wrap on narrow screens. A thin rule closes the row. |
-| On this page | For readers with access, the internal tag `#table-of-content` enables an inline list of H2 and H3 links. Subsections are indented and the active link turns bold vermilion. The list stays hidden without matching headings or JavaScript. |
+| On this page | For readers with access, the internal tag `#table-of-content` enables an inline list of H2 and H3 links. Subsections are indented and the active link turns bold forest-green. The list stays hidden without matching headings or JavaScript. |
 
 When editors add the internal tag `#hide-title` or turn off Ghost’s title and feature image setting where available, the entire title block, including the topic and excerpt, disappears. Editors supply a single H1 in the body. The [post editing guide](POST_EDITING.md) covers this setting and the `#revised` tag.
 
 ### Reading and technical examples
 
-The [article body](../partials/review-content.hbs) uses Source Serif 4 at 18–20px with 1.6 line spacing, subject to Ghost’s font overrides. Paragraphs have 1.25rem of separation. Section headings get 2.5rem of space above them. Underlined vermilion links and a vertical rule beside italic quotations distinguish them from the surrounding prose.
+The [article body](../partials/review-content.hbs) uses Source Sans 3 at 18–20px with 1.6 line spacing, subject to Ghost’s font overrides. Paragraphs have 1.25rem of separation. Section headings get 2.5rem of space above them. Underlined forest-green links and a vertical rule beside italic quotations distinguish them from the surrounding prose.
 
-Code uses 15–16px system monospace. Code blocks preserve indentation, and long lines and tables scroll within their own bounds. With JavaScript, a keyboard-accessible [Copy code button](../assets/js/review-code.ts) above each block reports success or offers manual selection if copying fails. Wide cards can extend to 64rem. Full-width cards extend to the viewport gutters.
+Code uses 15–16px Inconsolata. Code blocks preserve indentation, and long lines and tables scroll within their own bounds. With JavaScript, a keyboard-accessible [Copy code button](../assets/js/review-code.ts) above each block reports success or offers manual selection if copying fails. Wide cards can extend to 64rem. Full-width cards extend to the viewport gutters.
 
 ### End of the article and member access
 
@@ -130,7 +130,7 @@ Pages share the [article typography and technical examples](#reading-and-technic
 
 ## Tag, author and archive pages
 
-The [shared listing](../partials/review-listing.hbs) keeps the compact masthead, introduction, story rows and footer on the same 1,200px grid. Each page repeats the collection name as its only H1, with **Page X of Y** in vermilion above it. A double rule separates the introduction from the filters or first story.
+The [shared listing](../partials/review-listing.hbs) keeps the compact masthead, introduction, story rows and footer on the same 1,200px grid. Each page repeats the collection name as its only H1, with **Page X of Y** in forest-green above it. A double rule separates the introduction from the filters or first story.
 
 | View | Introduction | Links and filters |
 | --- | --- | --- |
@@ -155,7 +155,7 @@ Illustrations fit inside frames 8–12rem high without cropping. Descriptions an
 
 **Newer posts** and **Older posts** are the only pagination controls. Each opens a separate page in Ghost’s collection order. There is no Load More button or infinite scrolling. Readers can reach the footer after the last story on the current page, bookmark their place and use browser Back with or without JavaScript.
 
-The [pagination links](../partials/review-pagination.hbs) sit centered below the last row in a **Post navigation** landmark. Underlined vermilion links have a minimum height of 44px and wrap on narrow screens. Each accessible name includes the destination page number and total. The arrows are decorative.
+The [pagination links](../partials/review-pagination.hbs) sit centered below the last row in a **Post navigation** landmark. Underlined forest-green links have a minimum height of 44px and wrap on narrow screens. Each accessible name includes the destination page number and total. The arrows are decorative.
 
 | Current page | Toward newer stories | Toward older stories |
 | --- | --- | --- |
