@@ -90,6 +90,9 @@ test('one workshop follows the contents on desktop and the prose on small screen
   await page.goto('/reviewing-ai-code/', { waitUntil: 'domcontentloaded' });
   const workshop = page.locator('.review-workshop:visible');
   await expect(workshop).toHaveCount(1);
+  await expect(workshop).toHaveAccessibleName(/Explore workshop$/);
+  await expect(page.locator('.review-workshop[href$="/intro-agentic/"] .review-workshop-excerpt'))
+    .toHaveText('Build an agent that selects and calls tools.');
   const contents = await page.locator('table-of-contents').boundingBox();
   const prose = await page.locator('.review-prose').boundingBox();
   const card = await workshop.boundingBox();

@@ -148,7 +148,16 @@
     color: var(--forest);
     font: 1.25rem/1.3 var(--editorial);
   }
-  & .review-workshop:hover strong { text-decoration: underline; }
+  & .review-workshop-excerpt { font: 1rem/1.5 var(--ui); }
+  & .review-workshop-cta {
+    justify-self: start;
+    margin-top: .5rem;
+    padding: .75rem 1rem;
+    background: var(--forest);
+    color: var(--button-text);
+    font: 600 .9375rem/1.4 var(--ui);
+  }
+  & .review-workshop:is(:hover, :focus-visible) .review-workshop-cta { text-decoration: underline; }
 
   /* Leave the entire margin available for wide Ghost cards. */
   @container (min-width: 70rem) {

@@ -37,7 +37,7 @@ new ColorSchemeManager();
 new NavigationToggle();
 new KeyboardShortcuts();
 // Legacy imports can point at missing files.
-for (const image of document.querySelectorAll<HTMLImageElement>('.review-listing main img, .review-member .review-cover img')) {
+for (const image of document.querySelectorAll<HTMLImageElement>('.review-archive-grid img, .review-listing main img, .review-member .review-cover img')) {
   const removeBrokenImage = () => (image.closest('.review-member .review-cover') ?? image).remove();
   image.addEventListener('error', removeBrokenImage, { once: true });
   if (image.complete && !image.naturalWidth) removeBrokenImage();

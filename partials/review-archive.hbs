@@ -1,15 +1,20 @@
-{{> "review-topics"}}
 <section id="archive" class="review-width">
-  <h2>{{t "From the archive"}}</h2>
-  <ul>
-    {{#foreach edition.posts}}
-      {{#match (concat ../omit ../python.id ../ai.id separator=",") "~" id}}
-      {{else}}
-        <li><a href="{{url}}">{{title}}</a></li>
-      {{/match}}
-    {{/foreach}}
-  </ul>
-  {{#if edition.pagination.next}}
-    <a class="review-action" href="{{page_url edition.pagination.next}}">{{t "Older posts"}} <span aria-hidden="true">→</span></a>
+  {{#if posts}}
+    <h2>{{t "From the archives"}}</h2>
+    <ul class="review-archive-grid">
+      {{#foreach posts}}
+        <li>
+          <a href="{{url}}">
+            {{#if feature_image}}{{> "review-image"}}{{/if}}
+            {{title}}
+          </a>
+        </li>
+      {{/foreach}}
+    </ul>
+    {{#if pagination.next}}
+      <a class="review-action" href="{{page_url pagination.next}}">{{t "Older posts"}} <span aria-hidden="true">→</span></a>
+    {{/if}}
+  {{else}}
+    <a href="#site-main">{{t "Back to the edition"}} <span aria-hidden="true">↑</span></a>
   {{/if}}
 </section>

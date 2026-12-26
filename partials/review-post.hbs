@@ -14,7 +14,11 @@
                   {{#foreach pages}}
                     <a class="review-workshop" href="{{url}}" {{#unless @first}}hidden{{/unless}}>
                       <span class="review-label">{{t "Workshop"}}</span>
-                      <strong>{{title}} <span aria-hidden="true">→</span></strong>
+                      <strong>{{title}}</strong>
+                      {{#if custom_excerpt}}
+                        <span class="review-workshop-excerpt">{{custom_excerpt}}</span>
+                      {{/if}}
+                      <span class="review-workshop-cta">{{t "Explore workshop"}} <span aria-hidden="true">→</span></span>
                     </a>
                   {{/foreach}}
                 {{/get}}

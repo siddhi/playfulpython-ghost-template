@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const entries = '[data-posts] > article h2 a';
-const home = '.review-stories h1 a, .review-digest h3 a, .review-topics section > a, #archive li a';
+const home = '#archive li a';
 const ready = { waitUntil: 'domcontentloaded' } as const;
 
 test('listing landmarks, metadata, navigation and access', async ({ page, request }) => {

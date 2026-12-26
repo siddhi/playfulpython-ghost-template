@@ -19,6 +19,7 @@
 .sunday-review {
   --paper: #fcf8ef;
   --sage: #eaf0db;
+  --workshop-bg: #e5eddf;
   --button-text: #fff;
   --ink: #1b130f;
   --ink-secondary: #605349;
@@ -132,23 +133,56 @@
   & #newsletter form.error [data-content="default"] { display: block; }
   & #newsletter :is(input,button) { min-height: 3rem; border-radius: 0; }
   & #newsletter form p { grid-column: 1/-1; font: 500 1rem/1.4 var(--ui); }
-  & .review-training > .review-width { padding-block: var(--space); border-bottom: 1px solid var(--rule); }
+  & .review-training > .review-width {
+    margin-top: var(--gap);
+    padding: 2.5rem min(var(--gutter), 1.5rem);
+    background: var(--workshop-bg);
+  }
   & .review-training-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   & .review-training h2 { margin-block: .5rem; }
   & .review-training-links a { text-decoration: underline; }
-  & .review-courses { padding-block: 1rem; }
+  & .review-courses { padding-block: 1.75rem 0; row-gap: 1.875rem; }
   & .review-courses img { width: 100%; aspect-ratio: 3/2; height: auto; object-fit: contain; }
-  & .review-courses .review-action { margin-top: auto; }
+  & .review-courses .review-action {
+    margin-top: auto;
+    width: fit-content;
+    padding: .5625rem 1rem;
+    border: 1.5px solid currentColor;
+    text-decoration: none;
+  }
+  & .review-courses .review-action:hover { background: var(--forest-hover); color: var(--button-text); }
   & .review-courses p { font-size: clamp(1rem,1.6vw,1.125rem); color: var(--ink-secondary); }
   & .review-topics { padding-block: 1rem; }
+  &.review-home .review-topics { padding-block: 2.25rem; }
   & .review-topics section > a { display: block; min-height: 44px; margin-top: .25rem; font-size: 1.25rem; font-weight: 700; text-decoration: underline; }
-  & #archive:not(:has(li, a)) h2 { display: none; }
   & #archive, & footer { border-top: 1px solid var(--ink); padding-block: var(--space); }
   & #archive { padding-block: .75rem 1.5rem; }
   & #archive h2 { font-size: 1.25rem; color: var(--forest); }
-  & #archive ul { margin-block: 1rem; }
-  & #archive li a { display: flex; align-items: center; min-height: 44px; }
-  & #archive li { border-bottom: 1px solid var(--rule); padding-block: .75rem; }
+  & .review-archive-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    margin-block: 1.5rem;
+  }
+  & .review-archive-grid a {
+    display: block;
+    min-height: 44px;
+    font: 700 clamp(1.125rem, 1.7vw, 1.375rem)/1.35 var(--editorial);
+  }
+  & .review-archive-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: contain;
+    margin-bottom: .75rem;
+  }
+  @media (width >= 600px) {
+    & .review-archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (width >= 1024px) {
+    & .review-archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   & footer {
     display: flex;
     align-items: center;
@@ -182,7 +216,7 @@
     --gutter: 1.5rem;
     & .review-stories:has(.review-digest) { grid-template-columns: 7fr 5fr; }
     & .review-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    & .review-courses { gap: 1rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    & .review-courses { column-gap: 1rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
     & .review-courses:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
     & .review-courses > :only-child {
       grid-column: 1/-1;
@@ -193,14 +227,6 @@
     }
     & .review-courses > :only-child img { grid-row: 1 / span 3; height: 16rem; align-self: center; }
     & .review-courses > :only-child:not(:has(img)) .review-action { grid-column: 2; }
-    & .review-courses > :not(:only-child) { position: relative; }
-    & .review-courses > :not(:nth-child(3n + 1))::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: -.5rem;
-      border-inline-start: 1px solid var(--rule);
-    }
     & .review-digest, & .review-topics section + section { position: relative; }
     & .review-digest::before, & .review-topics section + section::before {
       content: "";
@@ -217,8 +243,7 @@
     & .review-stories:has(.review-digest) { grid-template-columns: 8fr 4fr; }
     & #newsletter { grid-template-columns: clamp(6rem,10vw,9rem) 1fr 45%; }
     & #newsletter img { grid-row: auto; }
-    & .review-courses { gap: var(--gap); }
-    & .review-courses > :not(:nth-child(3n + 1))::before { inset-inline-start: -1rem; }
+    & .review-courses { column-gap: var(--gap); }
   }
 }
 
@@ -226,6 +251,7 @@
 [data-color-scheme="dark"] .sunday-review {
   --paper: #1b1512;
   --sage: #263023;
+  --workshop-bg: var(--sage);
   --button-text: #1b1512;
   --ink: #fcf8ef;
   --ink-secondary: #decfc0;
@@ -233,7 +259,7 @@
   --forest: #a9da92;
   --forest-hover: #d0efb6;
 
-  & article img { background: #fcf8ef; }
+  & article img, & .review-archive-grid img { background: #fcf8ef; }
   & #newsletter input:focus-visible { outline-color: var(--ink); }
 }
 

@@ -30,6 +30,15 @@ test('Sunday Review columns follow the viewport without scripts', async ({ brows
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('.review-stories')).toHaveCSS('display', 'grid');
+    const archive = page.locator('#archive li a');
+    const count = await archive.count();
+    if (await page.locator('#archive a[href*="/page/"]').count()) expect(count).toBe(12);
+    expect(count).toBeLessThanOrEqual(12);
+    if (count) {
+      const columns = viewport.width >= 1024 ? 3 : viewport.width >= 600 ? 2 : 1;
+      const lefts = await archive.evaluateAll(links => links.map(link => link.getBoundingClientRect().left));
+      expect(new Set(lefts).size).toBe(Math.min(columns, count));
+    }
     for (const selector of ['.review-stories > *', '.review-courses > article', '.review-topics > section']) {
       const boxes = await page.locator(selector).evaluateAll(items =>
         items.map(item => item.getBoundingClientRect().toJSON())
@@ -89,12 +98,20 @@ test('navigation switches between full links and a keyboard-accessible mobile me
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('server-rendered cover, digest and archive contain distinct stories', async ({ request }) => {
+test('homepage shows up to five stories per topic without repeating stories', async ({ request }) => {
   const response = await request.get('/');
   expect(response.status()).toBe(200);
   const html = await response.text();
   expect(html).not.toContain('PRIVATE_FIXTURE_');
   const main = html.split('<main id="site-main">')[1].split('</main>')[0];
-  const stories = Array.from(main.matchAll(/<(?:h1|h3|li)><a href="([^"]+)"/g), match => match[1]);
+  const stories = Array.from(main.matchAll(/<(?:h1|h3)><a href="([^"]+)"/g), match => match[1]);
+  const topics = main.split('class="review-width review-topics">')[1].split('</div>')[0];
+  const sections = topics.split('<section>').slice(1);
+  expect(sections).toHaveLength(2);
+  for (const section of sections) {
+    const links = Array.from(section.split('</h2>')[1].matchAll(/<a href="([^"]+)"/g), match => match[1]);
+    expect(links.length).toBeLessThanOrEqual(5);
+    stories.push(...links);
+  }
   expect(new Set(stories).size).toBe(stories.length);
 });
