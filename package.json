@@ -124,11 +124,6 @@
         "default": "",
         "description": "Custom footer copyright text. Default is 'Published with Ghost'."
       },
-      "contact_form_url": {
-        "type": "text",
-        "default": "",
-        "description": "URL for your contact form service. Leave empty to disable."
-      },
       "show_scroll_indicator": {
         "type": "boolean",
         "default": false,
