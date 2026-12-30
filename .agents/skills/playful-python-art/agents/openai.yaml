@@ -1,0 +1,4 @@
+interface:
+  display_name: "Playful Python Art"
+  short_description: "Draw green and gold SVGs with the spotted python mascot"
+  default_prompt: "Use $playful-python-art to illustrate a Python generators course with a 600 × 400 SVG."

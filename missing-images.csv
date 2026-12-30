@@ -1,0 +1,34 @@
+﻿Type,Title,URL,Filename
+post,Understanding function composition,https://www.playfulpython.com/understanding-functional-composition/,understanding-functional-composition.svg
+post,Higher Order Functions,https://www.playfulpython.com/higher-order-functions/,higher-order-functions.svg
+post,Python and Abstractions,https://www.playfulpython.com/python-and-abstractions/,python-and-abstractions.svg
+post,Functions as parameters,https://www.playfulpython.com/creating-functional-abstractions/,creating-functional-abstractions.svg
+post,Python Decorators,https://www.playfulpython.com/python-decorators/,python-decorators.svg
+post,The beauty of negative indexing,https://www.playfulpython.com/the-beauty-of-negative-indexing/,the-beauty-of-negative-indexing.svg
+post,Type Hinting: Other Useful Features,https://www.playfulpython.com/type-hinting/,type-hinting.svg
+post,Type Hinting: Union and Sum types,https://www.playfulpython.com/type-hinting-union-and-sum-types/,type-hinting-union-and-sum-types.svg
+post,Type Hinting: Covariance & Contravariance,https://www.playfulpython.com/type-hinting-covariance-contra-variance/,type-hinting-covariance-contra-variance.svg
+post,"Immutable Data, Sorted Lists and Heaps",https://www.playfulpython.com/immutable-data-sorted-lists-and-priority-queues/,immutable-data-sorted-lists-and-priority-queues.svg
+post,Beyond dicts: Other mapping types in Python,https://www.playfulpython.com/beyond-dicts-other-mapping-types-in-python/,beyond-dicts-other-mapping-types-in-python.svg
+post,Implementing word transformations,https://www.playfulpython.com/implementing-word-transformations/,implementing-word-transformations.svg
+post,The collections module,https://www.playfulpython.com/the-collections-module/,the-collections-module.svg
+post,"The overlooked ""get"" method of dictionaries",https://www.playfulpython.com/the-overlooked-get-method-of-dictionaries/,the-overlooked-get-method-of-dictionaries.svg
+post,LBYL vs EAFP,https://www.playfulpython.com/lbyl-vs-eafp/,lbyl-vs-eafp.svg
+post,The Word Count problem,https://www.playfulpython.com/the-word-count-problem/,the-word-count-problem.svg
+post,Hands On: Higher Order Functions,https://www.playfulpython.com/hands-on-higher-order-functions/,hands-on-higher-order-functions.svg
+post,Impure functions,https://www.playfulpython.com/impure-functions/,impure-functions.svg
+post,Introducing Hand-on Exercises,https://www.playfulpython.com/announcing-hand-on-exercises/,announcing-hand-on-exercises.svg
+post,Hands On: The Word Count Problem,https://www.playfulpython.com/hands-on-the-word-count-problem/,hands-on-the-word-count-problem.svg
+post,First class functions,https://www.playfulpython.com/first-class-functions/,first-class-functions.svg
+page,AI-Enhanced Coding,https://www.playfulpython.com/ai-enhanced-coding/,
+page,Introduction to Retrieval Augmented Generation,https://www.playfulpython.com/intro-rag/,
+page,Retrieval Augmented Generation Deep Dive,https://www.playfulpython.com/rag-deep-dive/,
+page,Introduction to Agentic Applications,https://www.playfulpython.com/intro-agentic/,
+page,Agentic Applications Deep Dive,https://www.playfulpython.com/agentic-deep-dive/,
+page,Courses,https://www.playfulpython.com/courses/,
+page,About this site,https://www.playfulpython.com/about/,
+page,Subscribe,https://www.playfulpython.com/subscribe/,
+page,Signin,https://www.playfulpython.com/signin/,
+page,Terms of Service,https://www.playfulpython.com/terms-of-service/,
+page,Privacy Policy,https://www.playfulpython.com/privacy-policy/,
+page,About Playful Python,https://www.playfulpython.com/about-2/,

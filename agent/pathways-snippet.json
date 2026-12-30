@@ -1,0 +1,10 @@
+{
+  "namespace": "Koenig",
+  "nodes": [
+    {
+      "type": "html",
+      "version": 1,
+      "html": "<script type=\"application/json\" id=\"learning-pathways\">\n{\n  \"pathways\": [\n    {\n      \"title\": \"RAG Engineering\",\n      \"description\": \"Build AI applications grounded in your own data.\",\n      \"courses\": [\"ai-enhanced-coding\", \"intro-rag\", \"rag-deep-dive\"]\n    },\n    {\n      \"title\": \"Agent Engineering\",\n      \"description\": \"Build and evaluate agents that use tools.\",\n      \"courses\": [\"ai-enhanced-coding\", \"intro-agentic\", \"agentic-deep-dive\"]\n    },\n    {\n      \"title\": \"Full AI Application Development\",\n      \"description\": \"Progress from AI-assisted coding to retrieval and agents.\",\n      \"courses\": [\n        \"ai-enhanced-coding\",\n        \"intro-rag\",\n        \"rag-deep-dive\",\n        \"intro-agentic\",\n        \"agentic-deep-dive\"\n      ]\n    }\n  ]\n}\n</script>"
+    }
+  ]
+}

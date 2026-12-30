@@ -1,131 +1,110 @@
-# Playful Python homepage requirements
+# Course catalog and learning pathways
 
-**Milestone 1 · The Sunday Review**
+## 1. Purpose and scope
 
-This milestone replaces the Ghost homepage with an editorial front page for Siddharta Govindaraj’s writing on Python and AI. Readers come first. The page should give them a useful story immediately, a reason to subscribe and a clear route to hands-on training.
+Redesign [the Courses page](http://localhost:2368/courses/) so engineers can compare individual workshops and training managers can plan a sequence for their team. After the initial theme implementation, editors must be able to manage both through Ghost Admin without a theme change or rebuild.
 
-This document defines the required behavior. [TASKS.md](TASKS.md) tracks implementation and testing. The [redesign strategy](../agent/REDESIGN.md) describes the wider project.
+Use the [responsive mockup](course-catalog.html) and [Sunday Review design system](DESIGN_SYSTEM.md) as visual references. The mockup illustrates the layout with sample data. Ghost determines the actual courses, featured status and ordering.
 
-**Course selection decision:** The three workshops in the mockup illustrate one possible selection. The homepage must display individual courses chosen in Ghost Admin. The selection rules in section 5 supersede the earlier proposal for three fixed course families.
+Keep the existing catalog URL, individual [course sales pages](COURSE_PAGE_REQUIREMENTS.md), homepage promotion rules, navigation and member access intact. This milestone does not require separate pathway pages.
 
-## 1. Goals and scope
+## 2. Page layout
 
-| Audience | What the homepage must enable |
+1. Open with a short introduction to hands-on AI training for engineering teams. Retain the offer to tailor training, the limit of 20 participants per batch and the commitment to spend at least half the time on labs and discussion. Pair the introduction with the Playful Python mascot.
+2. Present **All workshops** as a compact grid with a direct link to **Learning pathways** when pathways are available. Replace the manual course index and repeated long descriptions with links to the individual course pages.
+3. Show the visual pathway diagram below the cards and provide a link back to the workshops. Explain that sequences are suggestions and teams can combine modules or skip familiar topics.
+
+Use warm paper, serif headings, green links, fine dividing lines and consistent card spacing. Keep the grid easy to scan, with three columns on wide screens, two at intermediate widths and one on phones. Allow any course count. The optional pathway callout shown in the mockup is a navigation aid and must never count as a course.
+
+## 3. Dynamic workshop catalog
+
+Fetch all published Ghost **pages** tagged `#course` using the internal tag slug `hash-course`. Exclude posts, drafts, unpublished pages and untagged pages. Keep the catalog page itself untagged. The extra `#homepage-course` tag only controls homepage promotion.
+
+```hbs
+{{#get "pages" filter="tag:hash-course" order="featured desc, updated_at desc" limit="all"}}
+    {{!-- Render one linked card per page. --}}
+{{/get}}
+```
+
+Show featured courses first, newest update first within that group. Follow with all other courses, also newest update first. Use Ghost's Featured checkbox and update timestamp. A course appears once in the grid regardless of pathway membership. Do not hard-code course names, URLs, counts or positions in the theme.
+
+| Card content | Ghost source |
 | --- | --- |
-| Returning readers and newsletter subscribers | Find the lead story, scan other recent writing and continue into the archive without repeated signup prompts. |
-| New readers | Understand who writes Playful Python, sample a public article and subscribe to the intended newsletter. |
-| Developers and training buyers | Find AI Training in one click, compare promoted workshops and open a course or the full catalog. |
-| Search engines and AI search agents | Discover the author, topics, public articles and training through descriptive text and links in the initial HTML. |
-| Editors | Change the lead, course selection, summaries and artwork through Ghost Admin without editing or redeploying the theme. |
+| Title and destination | Page title and Ghost URL |
+| Short outcome or audience summary | Custom excerpt |
+| Featured indicator | Featured checkbox, with a visible text label |
+| Duration | Course booking information, when reliably available |
+| Optional illustration | Page feature image and alt text |
 
-Only the homepage changes visually. Preserve existing post, page, course, author, tag, archive and authentication views. The post and course mockups are references for later milestones. New topic hubs, automated catalog generation, newsletter email redesign, course rewrites and production deployment are outside this milestone.
+Make the whole card a single accessible link with a clear “View workshop” action. Align actions across each row. Let long titles wrap. Missing excerpts, images or durations must leave a usable card without empty placeholders. Keep the catalog server-rendered and navigable without JavaScript. Show a brief empty state when no courses qualify.
 
-## 2. Design system
+## 4. Editing learning pathways in Ghost
 
-Use the [Sunday Review design system](DESIGN_SYSTEM.md) as the single source of truth for visual styling, responsive layout, illustrations and interaction states.
+Use **one HTML card** in the body of the Courses page. Store the configuration as non-executable JSON in a script element with the unique ID `learning-pathways`. Editors can add, remove, rename and reorder pathways and their courses in this card. No pathway tags, separate pages or theme edits are required.
 
-## 3. Homepage structure and story selection
+Example HTML card using the five workshops currently linked from the catalog.
 
-Follow the [homepage composition](DESIGN_SYSTEM.md#5-homepage-composition) and its reading order across devices. Replace the existing homepage sidebar, hero, repeated grids and tag carousel. Keep secondary navigation, social links and copyright in the footer without repeating the signup form.
+```html
+<script type="application/json" id="learning-pathways">
+{
+  "pathways": [
+    {
+      "title": "RAG Engineering",
+      "description": "Build AI applications grounded in your own data.",
+      "courses": ["ai-enhanced-coding", "intro-rag", "rag-deep-dive"]
+    },
+    {
+      "title": "Agent Engineering",
+      "description": "Build and evaluate agents that use tools.",
+      "courses": ["ai-enhanced-coding", "intro-agentic", "agentic-deep-dive"]
+    },
+    {
+      "title": "Full AI Application Development",
+      "description": "Progress from AI-assisted coding to retrieval and agents.",
+      "courses": [
+        "ai-enhanced-coding",
+        "intro-rag",
+        "rag-deep-dive",
+        "intro-agentic",
+        "agentic-deep-dive"
+      ]
+    }
+  ]
+}
+</script>
+```
 
-- Include Latest, Python, Artificial Intelligence, AI Training, About and Subscribe. Keep search and sign-in or account controls accessible. Respect the existing Ghost Portal or custom authentication configuration.
-- Follow the [masthead and subtitle specification](DESIGN_SYSTEM.md#header). Link the masthead home and retain a link to the author profile outside the masthead. Subscribe moves to the newsletter band. AI Training always leads to the catalog, even if the homepage has no promoted courses.
-- Use the most recently published featured post for the lead. If none is featured, use the latest published post. Show its topic, title, custom excerpt or plain-text fallback, descriptive link and optional feature image.
-- Use the lead title as the single H1. Give the digest an H2 and its stories H3 titles, lowercase topic labels. Select the three newest remaining posts by excluding the lead before rendering.
-- With fewer stories, show only available items and collapse empty regions. With no posts, give the publication a meaningful H1 and keep signup, training and navigation usable.
-- Prefer topic links to articles outside the lead and digest. Fall back to a verified topic destination when there is no distinct article. Never expose private tags as public labels or restricted article bodies as summaries.
+- The root object contains a `pathways` array. Each entry has a nonempty `title`, an optional plain-text `description` and a `courses` array of page slugs without slashes or domains.
+- Array order determines pathway order from left to right and course order from top to bottom. Preserve both on mobile. Featuring or updating a course must never reorder a pathway.
+- A workshop can belong to multiple pathways or none. Resolve slugs against the same published course collection used for the grid. Use current titles and URLs. Keep course metadata out of the JSON.
+- When changing a course slug, update every reference in the HTML card. Use valid JSON with double quotes, no comments and no trailing commas. Save the page to publish changes.
+- The example is illustrative. It includes AI-Enhanced Coding in both specialist paths. The mockup starts those paths at the introductory workshop. Editors choose the final sequences. The old catalog mentions Prompt Engineering without a linked course page. Include it only once a matching course exists.
 
-## 4. Newsletter behavior
+## 5. Pathway diagram
 
-Use Ghost’s member signup flow and target the intended Playful Python newsletter explicitly. Do not opt readers into every newsletter. Avoid unverified promises about frequency.
+Use a shared heading such as **Building AI applications** branching into parallel pathway columns. Give each column a distinct heading, description when supplied, workshop count and total duration when known. Connect the course links vertically to show progression. Each node opens the corresponding workshop page.
 
-| State | Required behavior |
-| --- | --- |
-| Eligible visitor | Show a labeled email field, Subscribe button and a visible route to sign in. |
-| Submitting | Indicate progress, keep the layout stable and prevent repeat submissions. |
-| Confirmation pending | Ask the reader to check their inbox. Do not report a confirmed subscription prematurely. |
-| Failure | Explain the issue, retain the address and allow retry. Announce the error to assistive technology. |
-| Confirmed subscriber | Replace the pitch with the latest issue and newsletter preferences. Update the header action accordingly. |
-| Signed in, status unknown | Offer newsletter preferences. Membership alone does not prove subscription. |
-| Signup disabled | Remove the signup form and offer archive access from the header and band. |
+Use semantic ordered lists and decorative connectors. Keep the sequence understandable without color or connector lines. Stack complete pathways on small screens, retaining each heading with its steps. Avoid a fixed-width canvas, clipped labels and horizontal scrolling.
 
-## 5. Course promotion through Ghost
+Calculate counts from visible courses and sum durations separately for each path. Omit the total if any visible step lacks a reliable duration. Never present a partial sum as the full duration. The existing [course editing workflow](COURSE_EDITING.md) uses a booking HTML card. Confirm a consistent machine-readable duration source and unit during implementation before enabling totals.
 
-**Editors control which courses appear.** Each course is a Ghost page. Its catalog membership and homepage promotion are separate choices.
+## 6. Validation and fallback behavior
 
-| Published page tags | Homepage result |
-| --- | --- |
-| Neither tag | Excluded |
-| `#course` only | Catalog course, excluded from the homepage |
-| `#homepage-course` only | Excluded because the page is not marked as a course |
-| Both `#course` and `#homepage-course` | Included once |
+- Parse the card as data, validate its structure and render labels as text. Use Ghost-provided course URLs. Never evaluate the JSON as code or display raw configuration to visitors.
+- If the card is absent, empty or malformed, keep the catalog usable. Hide the diagram and links to it when no valid pathways remain, including when JavaScript is unavailable.
+- Skip invalid entries and unknown, unpublished or untagged courses. Preserve the order of remaining steps, recalculate counts and omit paths with no visible steps. Keep other valid paths available.
+- Provide actionable diagnostics in editor preview for invalid JSON, malformed entries and unresolved slugs. Keep diagnostics and unpublished content out of public output.
 
-Draft, unpublished and deleted pages must never appear. Removing only `#homepage-course` ends promotion while retaining the course page and its catalog classification. This milestone does not change how the existing catalog lists courses.
+## 7. Acceptance checks
 
-### Rendering contract
+- Publish, edit, feature, unfeature, untag and unpublish course pages in Ghost Admin. Verify membership and both sorting groups without rebuilding. Check a course tagged only `#course` appears in the catalog without homepage promotion.
+- Test zero, one, five and more than six courses, long titles and missing optional fields. Verify each card and pathway link opens the correct page.
+- Paste the example card into Ghost, save, reopen and verify it survives the editor round trip. With the listed one- and two-day workshops, expect 3, 3 and 5 courses totaling 5, 5 and 8 days respectively when durations are available.
+- Reorder pathways and steps, reuse a course across paths and update a course title. Verify catalog sorting and pathway sequencing remain independent.
+- Test absent and invalid JSON, an empty array, an unknown slug, a draft course, a missing duration and a path with no remaining courses. Check preview diagnostics and public fallbacks separately.
+- Review at 320, 390, 768, 1024 and 1440 px. Check keyboard navigation, visible focus, reading order, wrapping, connectors, jump links and horizontal overflow. Disable JavaScript and follow the course links.
+- Confirm homepage promotions, individual workshop pages and member access remain unchanged.
 
-- Render the selected pages server-side using `partials/featured-courses.hbs`. Query Ghost pages with `filter="tag:hash-course+tag:hash-homepage-course"` and `limit="all"`. Do not hardcode course names, links, images, positions or a three-course limit.
-- Use a reusable `partials/course-card.hbs` for each result. Read the title, custom excerpt, feature image, image alt text and canonical page URL from Ghost. Omit absent descriptions and artwork cleanly. Link directly to the individual course using descriptive text.
-- Follow the [training section design](DESIGN_SYSTEM.md#training) and link to the verified catalog at `/courses/`. Omit the whole section when no courses qualify. Otherwise show every eligible course, including those without artwork.
+## 8. Optional extensions
 
-### Editorial workflow
-
-1. Create or edit a Ghost page with a course title, description and optional feature image.
-2. Add `#course` to classify it. Add `#homepage-course` when it should appear on the homepage.
-3. Publish and verify the homepage link. Subsequent edits to the title, excerpt, slug or image must flow through automatically.
-4. Remove the promotion tag to take it off the homepage, or unpublish the page to withdraw it entirely.
-
-## 6. Illustration requirements
-
-Custom artwork is optional for every article and course. Store content-specific images in Ghost as feature images. Publishing new material must never depend on generating an illustration or deploying theme assets.
-
-Follow the [illustration system](DESIGN_SYSTEM.md#6-illustration-system). Support existing photos, screenshots and diagrams alongside new artwork.
-
-## 7. Discovery, accessibility and compatibility
-
-- Render public headlines, summaries, bylines, navigation, course links and topic links in the initial HTML. Ensure readers can follow real anchors with JavaScript disabled. Avoid client-side deduplication as the primary selection mechanism.
-- Provide a complete chronological archive. If there is no dedicated archive, expose remaining first-page posts and an ordinary next-page link. Use ordinary Newer posts and Older posts links with or without JavaScript. Never skip the articles between the curated selection and page two.
-- Review the homepage title and description for Python and AI coverage. Preserve Ghost’s canonical URL, sharing metadata, structured data, `ghost_head` and `ghost_foot`. Avoid duplicate metadata. Search visibility is a goal, not a guaranteed ranking.
-- Use semantic landmarks, a skip link, keyboard-accessible menus, visible focus, descriptive anchors, labeled form controls and announced feedback. Support reduced motion, 200% zoom and 320px screens without horizontal page scrolling.
-- Scope homepage templates and styles so other routes retain their navigation, member access, forms, pagination and visual design.
-
-## 8. Acceptance criteria
-
-The milestone is complete when the following checks pass in Ghost.
-
-- [ ] Desktop and mobile previews pass the [design review checklist](DESIGN_SYSTEM.md#review-checklist).
-- [ ] Featured, unfeatured, sparse and empty post collections produce sensible layouts. The lead never repeats in the digest.
-- [ ] A test reader can submit, receive and confirm a subscription. Error, retry, existing member, confirmed subscriber and signup-disabled states behave as specified.
-- [ ] Changing either course tag, publication status, title, excerpt, URL or image updates the homepage without a theme rebuild. Verify the [course-count cases](TASKS.md#6-feature-individual-courses-from-ghost).
-- [ ] Readers can reach the catalog even with no promoted courses. Public stories, course pages, topic destinations and the complete archive are reachable without JavaScript.
-- [ ] Keyboard, contrast, zoom, mobile menu, image loading and supported color scheme checks pass. No restricted content leaks into public markup.
-- [ ] The production build and Ghost theme validation pass. Representative non-home routes retain their previous behavior.
-- [ ] The editor workflow and site-specific settings are documented, and desktop and mobile previews are available for review before release.
-
-Before launch, verify the actual newsletter, topic URLs, archive route, catalog links and initial course selection in the target Ghost installation. The mockup supplies examples, not production configuration.
-
----
-
-## Post page requirements
-
-### Alternate post templates
-
-Migrate Centered, Classic, Inline image, No image and Video to the [specified openings](DESIGN.md#alternate-post-templates). Preserve filenames, existing Ghost assignments, URLs and metadata. All five must match the default post’s navigation, article controls, access handling and footer.
-
-- Switching templates changes only the opening. Respect Ghost’s title visibility setting and leave no gaps for absent media.
-- Keep headlines clear of artwork, captions and players at all five test widths and 200% zoom. Keep public content and links usable without JavaScript.
-- Render the article body once. Show each video or embed once and preserve its controls. Locked responses must contain only Ghost’s permitted preview and access prompt within the content area, with no protected media URLs or private body text.
-
-
-### Headline and feature image
-
-On the default post page, place the feature image at the top of the article, followed by its optional caption and then the headline on a solid page background. No part of the headline may overlap the image at any viewport width or zoom level. Let long headlines wrap naturally below the image. If there is no feature image, start with the headline and leave no empty image space.
-
-- [ ] Verify that a multiline headline stays fully below light, dark and visually busy feature images at all five test widths and at 200% zoom.
-
-## 404 page acceptance criteria
-
-- [x] Missing top-level and nested public URLs retain their requested address and return HTTP 404. The title identifies the error. The public response contains no theme diagnostics or stack traces.
-- [x] The [404 page](DESIGN.md#404-page) has the shared header and footer, a working skip link, one main landmark, a 404 label and one **Page not found** H1.
-- [x] With scripts disabled, keyboard users can follow **Back to home** to the homepage and **Browse the archive** to the homepage archive from either URL.
-- [x] Recovery links have visible focus and targets at least 44px high. Content wraps without horizontal overflow at the five supported widths.
+Save a starter HTML card as a Ghost snippet for reuse. If a pathway later gets its own sales page, an optional pathway URL could link to it. Neither extension is required for the catalog.

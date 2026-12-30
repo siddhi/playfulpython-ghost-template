@@ -1,0 +1,837 @@
+{
+  "namespace": "Koenig",
+  "nodes": [
+    {
+      "type": "html",
+      "version": 1,
+      "html": "<aside aria-label=\"Team training details\">\n<strong>₹1,80,000 + GST</strong>\n<p>Per batch of up to 20 participants</p>\n<dl>\n<dt>Duration</dt><dd>2 days · [confirm hours]</dd>\n<dt>Delivery</dt><dd>In person or online</dd>\n<dt>Customisation</dt><dd>Available for teams</dd>\n<dt>Experience</dt><dd>All levels · [confirm prerequisites]</dd>\n<dt>Lab languages</dt><dd>[Confirm languages]</dd>\n<dt>Lab licences</dt><dd>Supplied by the client</dd>\n</dl>\n<a class=\"course-button\" href=\"mailto:train@playfulpython.com\">Enquire about team training</a>\n<p><a href=\"#curriculum\">View course outline</a></p>\n</aside>"
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Can your team maintain the code AI writes?"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "A feature takes twenty minutes to generate and two hours to fix. The agent built a new abstraction where a utility already existed. The tests pass, but they miss the failure that prompted the change."
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Start by tracing the existing behaviour. Give the assistant a small task, check its assumptions and review the diff against your team’s standards."
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "markdown",
+      "version": 1,
+      "markdown": "## What you’ll learn\n\n1. **Navigate unfamiliar codebases**\n   - Map the architecture.\n   - Trace one request and verify the generated documentation against source.\n2. **Plan features with AI**\n   - Break a ticket into tasks.\n   - Compare two designs and specify constraints before coding.\n3. **Work with coding agents**\n   - Choose between chat, inline edits and agents.\n   - Give subagents a focused task and relevant files.\n4. **Maintain engineering quality**\n   - Check project conventions.\n   - Replace a generated abstraction with an existing utility.\n5. **Test, debug and review**\n   - Find edge cases and investigate failures.\n   - Review a pull request for gaps in test coverage.\n6. **Connect development tools**\n   - Expose tools through Model Context Protocol (MCP).\n   - Link GitHub reviews to Jira updates."
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Learn by doing"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "[Confirm the catalogue’s 50% lab and discussion commitment and these exercises.]"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "The unfamiliar repository"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Follow a request from the route to the database. Mark every claim in the generated diagram that you can verify in code."
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "The feature request"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Turn a ticket into a plan, agree on a failing test and ask an agent to implement the smallest change that passes it."
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "The troublesome pull request"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Review a patch that replaces a list with a set to remove duplicates. Which callers depend on order? Write a test that exposes the change."
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Workshop agenda"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "paragraph",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "[Proposed sequence for instructor review]"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Day 1 · Working with AI coding assistants"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "01. Understanding the tools",
+      "content": "<p>Set up Copilot, Cursor or Claude Code. Try the same edit in chat and agent mode to decide when to delegate.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "02. Understanding existing software",
+      "content": "<p>Trace a request through an unfamiliar repository. Check an AI-generated architecture map against the call sites.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "03. Designing with AI",
+      "content": "<p>Turn a ticket into acceptance criteria. Compare two implementation plans and explain the trade-offs.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "04. Implementing features",
+      "content": "<p>Ask an agent for one small change. Inspect the diff against existing naming and error-handling conventions.</p>"
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Day 2 · Building reliable workflows"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "05. Testing and debugging",
+      "content": "<p>Reproduce a boundary failure. Generate a regression test and check that it fails before applying the fix.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "06. Engineering quality",
+      "content": "<p>Review a generated pull request. Find an invented API and refactor duplicated logic into a shared utility.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "07. Connecting external tools",
+      "content": "<p>Use MCP to read a GitHub review and draft a Jira update. Check the proposed action before approving it.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "08. Advanced agent workflows",
+      "content": "<p>Delegate exploration and test design to separate subagents. Reconcile their findings into one implementation plan.</p>"
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Is this workshop right for your team?"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Who this is for"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "list",
+      "version": 1,
+      "children": [
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Developers maintaining existing projects"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 1
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Technical leads setting review standards"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 2
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Teams adopting AI coding tools"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 3
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "listType": "bullet",
+      "start": 1,
+      "tag": "ul"
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "What your organisation gains"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h3"
+    },
+    {
+      "type": "list",
+      "version": 1,
+      "children": [
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Shared practices for reviewing generated code"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 1
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Ways to fit agents into existing workflows"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 2
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "A starting point for internal guidelines on agent risks"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 3
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "listType": "bullet",
+      "start": 1,
+      "tag": "ul"
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Participant feedback"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "extended-quote",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "[Insert an approved developer quotation and attribution.]"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "extended-quote",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "[Insert an approved manager quotation and attribution.]"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "What’s included"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "list",
+      "version": 1,
+      "children": [
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "[Verify live instruction, exercises and Q&A]"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 1
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "[Verify repositories, slides, prompts and support]"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 2
+        },
+        {
+          "type": "listitem",
+          "version": 1,
+          "children": [
+            {
+              "type": "extended-text",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "The client supplies lab licences. [Confirm travel costs.]"
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "value": 3
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "listType": "bullet",
+      "start": 1,
+      "tag": "ul"
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Get a taste of the workshop"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "bookmark",
+      "version": 1,
+      "url": "/first-agent/",
+      "metadata": {
+        "title": "Building a read-only coding agent",
+        "description": "Give the agent a search tool and ask where the application loads its settings.",
+        "publisher": "Playful Python"
+      }
+    },
+    {
+      "type": "bookmark",
+      "version": 1,
+      "url": "/reviewing-ai-code/",
+      "metadata": {
+        "title": "Would you merge this AI-generated patch?",
+        "description": "Ask a coding assistant to remove duplicates from a list.",
+        "publisher": "Playful Python"
+      }
+    },
+    {
+      "type": "bookmark",
+      "version": 1,
+      "url": "/environment-tools-hatch/",
+      "metadata": {
+        "title": "Environment Tools: Hatch",
+        "description": "Now let us take a look at another tool for managing python environments: Hatch.\n\nAbout - HatchModern, extensible Python project managementHatchOfek Lev\n\nHatch is primarily used when you want to manage multiple environments for a single codebase.\n\nFor example, you have an application that should run on both Python 3.10 and 3,11.",
+        "publisher": "Playful Python"
+      }
+    },
+    {
+      "type": "horizontalrule",
+      "version": 1
+    },
+    {
+      "type": "extended-heading",
+      "version": 1,
+      "children": [
+        {
+          "type": "extended-text",
+          "version": 1,
+          "detail": 0,
+          "format": 0,
+          "mode": "normal",
+          "style": "",
+          "text": "Frequently asked questions"
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "tag": "h2"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "What does the fee cover and how many can attend?",
+      "content": "<p>The fee is ₹1,80,000 plus GST per batch for up to 20 participants. The client supplies lab licences.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Are travel and accommodation included?",
+      "content": "<p>[Confirm travel and accommodation charges.]</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Can you teach at our office?",
+      "content": "<p>In-person training is available. Share your location and proposed dates.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Do we need coding or AI experience?",
+      "content": "<p>[Confirm programming and AI prerequisites.]</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Which languages can we use?",
+      "content": "<p>Ask about adapting the labs to your stack. [Confirm languages.]</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "What should we install?",
+      "content": "<p>[Add setup instructions and a preflight check.]</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Do we need paid licences?",
+      "content": "<p>Your organisation supplies the licences for the labs. Please share any enterprise tool restrictions when enquiring.</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "Will we share proprietary code?",
+      "content": "<p>[Confirm repository and data handling policy.]</p>"
+    },
+    {
+      "type": "toggle",
+      "version": 1,
+      "heading": "What can we use afterwards?",
+      "content": "<p>[Confirm materials and follow-up support.]</p>"
+    }
+  ]
+}

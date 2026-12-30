@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI training · Playful Python</title>
+<style>
+@font-face{font-family:Libre;src:url(../assets/build/libre-baskerville-latin-wght-normal.woff2)}
+@font-face{font-family:Source;src:url(../assets/build/source-sans-3-latin-wght-normal.woff2)}
+@font-face{font-family:Mono;src:url(../assets/build/inconsolata-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 60px;max-width:1340px;background:#fcf8ef;color:#1b130f;font:18px/1.4 Source,sans-serif;--g:#326b36;--line:#c9bfae}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:var(--g);text-decoration:underline}header,nav,section,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:18px 0;border-bottom:2px solid}strong,h1,h2,h3{font-family:Libre,Georgia;line-height:1.23;margin:0;letter-spacing:-.045em}strong{font-size:26px}em,nav a:last-child,b,small{color:var(--g)}nav{font-weight:600;gap:30px}
+section{padding:32px 0}img{width:32%;max-height:244px;object-fit:contain}h1{font-size:clamp(38px,5vw,68px);margin:9px 0 14px}p{margin:0;color:#605349;max-width:55ch}section p{font-size:21px}small,b{font:700 15px Mono,monospace;letter-spacing:.045em}b{display:block;margin-top:19px}h2{font-size:31px}.row{padding:14px 0;border-top:1px solid}.row a{color:var(--g);font-weight:600}
+.grid,.paths{display:grid;grid-template-columns:repeat(3,1fr)}.grid{background:#c9bfae;gap:1px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.grid a{background:#fffef9;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:244px}.grid a:hover,.grid a:last-child{background:#eaf0db;text-decoration:none}.grid a:hover h3{text-decoration:underline}h3{font-size:24px;font-weight:600}.grid b{margin:auto 0 0;padding-top:6px}i{float:right;font:22px/16px Source}aside{margin-top:56px;scroll-margin:20px}.paths{gap:24px;position:relative;padding-top:26px}.paths:before{content:"";position:absolute;left:calc(16.666% - 8px);right:calc(16.666% - 8px);height:1px;background:#887666}
+article{text-align:center}article>*{display:block;position:relative;border:1px solid var(--line);padding:15px 10px;border-radius:8px;background:#fffef9;margin-bottom:20px}article>*:before,.root:after{content:"";position:absolute;left:50%;bottom:100%;height:27px;border-left:1px solid #887666;z-index:-1}article a:before{height:21px}article h3{background:#eaf0db;font-size:21px}article small{display:block;margin-top:7px}.root{position:relative;width:fit-content;margin:28px auto 26px;padding:12px 26px;color:white;background:#222e23;border-radius:7px;font-weight:600}.root:after{top:100%}footer{margin-top:24px;padding-top:16px;border-top:1px solid}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.paths{gap:12px}.paths:before{left:calc(16.666% - 4px);right:calc(16.666% - 4px)}}
+@media(max-width:720px){.grid,.paths{display:block}.grid a{border-bottom:1px solid var(--line);min-height:0;padding:20px}.paths:before,article h3:before,.root:after{display:none}article{margin-bottom:36px}section{display:block}img{display:block;width:60%;margin:18px auto 0}nav a:first-child,nav a:nth-child(2){display:none}strong{font-size:20px}section p{font-size:18px}.row,footer{flex-wrap:wrap;gap:8px}h2{font-size:26px}.root{margin-bottom:14px}}
+</style>
+<header><a href="http://localhost:2368/"><strong>Playful Python<em>.</em></strong></a><nav><a href="http://localhost:2368/">Home</a><a href="http://localhost:2368/about/">About</a><a href="#courses">AI Training</a></nav></header>
+<main><section><div><small>team workshops</small><h1>AI training for engineers</h1><p>Learn to code with AI, build search over your own data, or design agents that use tools. Choose a workshop or combine several into a learning pathway.</p><b>Up to 20 participants · At least 50% labs and discussion</b></div><img src="artwork/python-laptop.svg" alt=""></section>
+<div class="row" id="courses"><h2>All workshops</h2><a href="#paths">Explore learning pathways ↓</a></div>
+<div class="grid"></div>
+<aside id="paths"><div class="row"><h2>Learning pathways</h2></div><p>Follow each column from top to bottom. Your team can skip familiar topics or combine workshops across paths.</p>
+<div class="root">Building AI applications</div><div class="paths"></div></aside></main>
+<footer>Playful Python · Siddharta Govindaraj<a href="#courses">Back to workshops ↑</a></footer>
+<script>
+const courses=[
+['ai-enhanced-coding','AI-Enhanced Coding',2,'Use Copilot, Cursor and Claude Code to explore a codebase, plan changes and review generated code.','AI-Enhanced Coding'],
+['intro-rag','Introduction to Retrieval Augmented Generation',1,'Build a question-answering app that looks up relevant passages in your own documents.','Introduction to RAG'],
+['intro-agentic','Introduction to Agentic Applications',1,'Build your first agent and teach it when to call a tool to complete a task.','Introduction to Agentic Applications'],
+['rag-deep-dive','Retrieval Augmented Generation Deep Dive',2,'Evaluate retrieval quality and trace incorrect answers back to their source.','RAG Deep Dive'],
+['agentic-deep-dive','Agentic Applications Deep Dive',2,'Give agents memory, coordinate multiple steps and test how reliably they finish a task.','Agentic Applications Deep Dive']
+]
+const url=i=>'http://localhost:2368/'+courses[i][0]+'/'
+document.querySelector('.grid').innerHTML=courses.map(([slug,name,d,desc],i)=>`<a href="${url(i)}"><small>${i<2?'★ featured &nbsp;·&nbsp; ':''}${d} day${d>1?'s':''}</small><h3>${name}</h3><p>${desc}</p><b>View workshop <i>→</i></b></a>`).join('')+'<a href="#paths"><small>learning pathways</small><h3>Planning a series for your team?</h3><p>Compare three suggested sequences, from a focused three-day workshop series to the full eight-day programme.</p><b>Compare pathways <i>↓</i></b></a>'
+document.querySelector('.paths').innerHTML=[['RAG engineering',1,3],['Agent engineering',2,4],['Full AI programme',0,1,3,2,4]].map(([name,...ids])=>`<article><h3>${name}<small>${ids.length} workshops · ${ids.reduce((s,i)=>s+courses[i][2],0)} days</small></h3>${ids.map(i=>`<a href="${url(i)}">${courses[i][4]}</a>`).join('')}</article>`).join('')
+</script></html>

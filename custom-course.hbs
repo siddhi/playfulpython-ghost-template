@@ -1,0 +1,45 @@
+{{!< layout}}
+<div class="sunday-review course">
+  {{#post}}
+    {{> "review-header"}}
+    <main id="site-main" class="review-width">
+      <article class="course-layout">
+        <header id="overview">
+          <a href="/courses/">← All courses</a>
+          <h1>{{title}}</h1>
+          <p>{{custom_excerpt}}</p>
+          {{#if access}}<p>Taught by <a href="#instructor">Siddharta Govindaraj</a></p>{{/if}}
+          {{#if feature_image}}{{> "review-image" lead=true}}{{/if}}
+        </header>
+        {{#if access}}
+          {{!-- Native dividers separate the ten editable blocks. Split only Ghost's access-checked HTML. --}}
+          {{#foreach (split (content) separator="<hr>")}}
+            {{#if @first}}
+              <div class="course-rail">{{this}}</div>
+              <nav aria-label="Course sections">
+                <a href="#overview">Overview</a>
+                <a href="#outcomes">Outcomes</a>
+                <a href="#curriculum">Curriculum</a>
+                <a href="#instructor">Instructor</a>
+                <a href="#faqs">FAQs</a>
+              </nav>
+            {{else}}
+              {{#match @index 6}}{{> "course-instructor"}}{{/match}}
+              {{!-- Older HTML cards already supply their own outcomes anchor. --}}
+              <section class="course-block"
+                {{#match @index 2}}{{#match this "~" 'id="outcomes"'}}{{else}}id="outcomes"{{/match}}{{/match}}
+                {{#match @index 4}}id="curriculum"{{/match}}
+                {{#match @index 9}}id="faqs"{{/match}}>
+                {{this}}
+              </section>
+            {{/if}}
+          {{/foreach}}
+          {{> "course-enquiry"}}
+        {{else}}
+          <div>{{content}}</div>
+        {{/if}}
+      </article>
+    </main>
+  {{/post}}
+  {{> "review-footer"}}
+</div>

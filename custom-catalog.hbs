@@ -1,0 +1,56 @@
+{{!< layout}}
+<div class="sunday-review review-page">
+  {{#post}}
+    {{> "review-header"}}
+    <main id="site-main" class="review-width catalog">
+      {{#if access}}
+        <header>
+          <div>
+            <h1>AI training for engineers</h1>
+            <p>Learn to code with AI, search your own data or build agents that use tools. We tailor hands-on workshops to your team.</p>
+            <strong>Up to 20 people per batch · At least 50% of the time on labs and discussion</strong>
+          </div>
+          <img src="{{asset "python-laptop.svg"}}" width="600" height="400" alt="">
+        </header>
+        <div class="catalog-heading" id="workshops">
+          <h2>All workshops</h2>
+          <a href="#pathways" hidden>Explore learning pathways ↓</a>
+        </div>
+        <div class="catalog-grid">
+          {{#get "pages" filter="tag:hash-course" order="featured desc, updated_at desc" limit="all"}}
+            {{#foreach pages}}
+              <a href="{{url}}" data-workshop="{{slug}}">
+                {{#if featured}}<strong>Featured</strong>{{/if}}
+                <h3>{{title}}</h3>
+                {{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{/if}}
+                {{#if access}}
+                  {{#foreach (split (content) separator="<hr>")}}
+                    {{#if @first}}
+                      {{#match this "~" "<dt>Duration</dt><dd>1 day ·"}}<span data-days="1">1 day</span>{{/match}}
+                      {{#match this "~" "<dt>Duration</dt><dd>2 days ·"}}<span data-days="2">2 days</span>{{/match}}
+                    {{/if}}
+                  {{/foreach}}
+                {{/if}}
+                <b>View workshop →</b>
+              </a>
+            {{else}}
+              <p>No workshops are available right now.</p>
+            {{/foreach}}
+          {{/get}}
+        </div>
+        <div hidden data-config>{{content}}</div>
+        <section id="pathways" hidden>
+          <h2>Learning pathways</h2>
+          <p>Try one of these sequences, combine modules or skip topics your team already knows.</p>
+          <h3>Building AI applications</h3>
+          <div class="branches"></div>
+          <a href="#workshops">↑ All workshops</a>
+        </section>
+      {{else}}
+        <h1>{{title}}</h1>
+        {{content}}
+      {{/if}}
+    </main>
+  {{/post}}
+  {{> "review-footer"}}
+</div>

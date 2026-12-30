@@ -1,4 +1,5 @@
 import './review-code';
+import './course';
 /*
   Main Entry
   ---------
@@ -73,3 +74,6 @@ if (workshops.length > 1) {
   const selected = Math.floor(Math.random() * workshops.length);
   workshops.forEach((link, index) => { link.hidden = index !== selected; });
 }
+import { initCatalog } from './catalog';
+
+document.querySelectorAll<HTMLElement>('main.catalog').forEach(initCatalog);

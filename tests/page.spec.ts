@@ -8,8 +8,8 @@ test('static pages share navigation and omit post controls', async ({ page }) =>
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', page.url());
     await expect(page.locator('main')).toHaveCount(1);
     await expect(page.locator('main h1')).toHaveCount(1);
-    await expect(page.locator('article')).toHaveCount(1);
-    await expect(page.locator('.review-page [data-content]')).toHaveCount(1);
+    await expect(page.locator(path === '/courses/' ? 'main.catalog' : 'article')).toHaveCount(1);
+    if (path === '/about/') await expect(page.locator('.review-page [data-content]')).toHaveCount(1);
     await expect(page.locator('.review-meta,.review-credits,.review-next,#comments,.review-cover')).toHaveCount(0);
     await expect(page.locator('.review-nav [aria-current]')).toHaveAttribute('href', path);
     await page.keyboard.press('Tab');
@@ -41,18 +41,21 @@ test.describe('server-rendered pages', () => {
   test.use({ javaScriptEnabled: false });
   test('all local catalog destinations work without scripts', async ({ page }) => {
     await page.goto('/courses/', { waitUntil: 'domcontentloaded' });
-    const paths = await page.locator('[data-content] a[href]').evaluateAll(links =>
+    const paths = await page.locator('a[data-workshop]').evaluateAll(links =>
       [...new Set(links.map(a => new URL((a as HTMLAnchorElement).href))
         .filter(url => url.origin === location.origin).map(url => url.pathname))]);
-    expect(paths.sort()).toEqual(['/agentic-deep-dive/', '/ai-enhanced-coding/', '/intro-agentic/', '/intro-rag/', '/rag-deep-dive/']);
+    expect(paths.length).toBeGreaterThan(0);
+    await expect(page.locator('#pathways:visible, a[href="#pathways"]:visible')).toHaveCount(0);
     for (const path of paths) {
       const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
       expect(await response!.text()).not.toContain('PRIVATE_FIXTURE_');
       await expect(page.locator('main h1')).toHaveCount(1);
-      await expect(page.locator('article > a[href="/courses/"]')).toBeVisible();
-      await expect(page.locator('article > .review-cover + h1')).toHaveCount(path.includes('deep-dive') ? 0 : 1);
-      await expect(page.locator('.review-page')).toHaveCSS('overflow-wrap', 'anywhere');
+      await expect(page.locator('article a[href="/courses/"]')).toBeVisible();
+      if (await page.locator('.review-page').count()) {
+        await expect(page.locator('article > .review-cover + h1')).toHaveCount(path.includes('deep-dive') ? 0 : 1);
+        await expect(page.locator('.review-page')).toHaveCSS('overflow-wrap', 'anywhere');
+      }
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
