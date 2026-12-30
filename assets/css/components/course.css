@@ -2,9 +2,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding-block: clamp(2rem, 5vw, 5rem);
-  row-gap: 2rem;
 
   & > * { min-width: 0; }
+  /* The desktop rail spans fixed rows. Space only the visible blocks. */
+  & > :is(nav, .course-block) { margin-top: 2rem; }
+  @media (width < 62rem) {
+    & > .course-rail { margin-top: 2rem; }
+  }
+  & > .course-optional:has(> h2:only-child) { display: none; }
   & [id], & :focus { scroll-margin-block: 2rem; }
   & :focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
   & a { color: var(--forest); text-decoration: underline; text-underline-offset: .18em; }

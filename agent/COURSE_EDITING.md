@@ -20,7 +20,8 @@ The local published page at `/ai-enhanced-coding/` uses Course with the original
    ```
 
 6. Use H3 day headings and duplicate native toggles for modules and questions. Give each module a task and a skill. Keep two H3 and list pairs for the audience and benefits. Replace both sample quotes with attributed, approved feedback. Add the approved lab example and brochure in their respective sections. Recreate the three local bookmarks with verified public URLs before release.
-7. Preview all twelve sections in order. Check the instructor appears once before feedback, test the outline, jump links, email, articles and downloads, and review at mobile and desktop widths. Confirm the instructor profile, activity split, lab schedule, licences, privacy, costs and support. Remove every placeholder and obtain approval before publishing.
+7. **Participant feedback**, **What’s included** and **Get a taste of the workshop** are optional. To hide any of them, leave just its H2 heading between the dividers. Remove sample content and blank paragraphs. Keep all nine dividers and the headings. Adding content below a heading makes its section visible again.
+8. Preview the page in order. Check the instructor appears once, test the outline, jump links, email, articles and downloads, and review at mobile and desktop widths. Confirm the instructor profile, activity split, lab schedule, licences, privacy, costs and support. Remove every placeholder and obtain approval before publishing.
 
 ## Manage the workshop catalog
 

@@ -18,6 +18,33 @@ function preview(slug: string) {
   }
 }
 
+test.describe('optional workshop sections', () => {
+  test.use({ javaScriptEnabled: false });
+  test('only heading-only feedback, inclusions and reading disappear', async ({ page, baseURL }) => {
+    test.skip(baseURL !== 'http://localhost:2368', 'Local drafts only');
+    const url = preview('workshop-preview-agents') ?? preview('workshop-preview-coding');
+    test.skip(!url, 'Install local course drafts first');
+    await page.goto(url!, { waitUntil: 'domcontentloaded' });
+    const sections = page.locator('.course-layout > .course-optional');
+    await expect(sections.locator('h2')).toHaveText([/feedback/i, /included/i, /taste/i]);
+    for (const section of await sections.all()) {
+      await expect(section).toBeVisible();
+      await section.evaluate(el => el.replaceChildren(el.querySelector('h2')!));
+      await expect(section).toBeHidden();
+    }
+    await expect(page.locator('#instructor')).toBeVisible();
+    await expect(page.locator('#faqs')).toBeVisible();
+    await sections.nth(1).evaluate(el => {
+      const item = document.createElement('p');
+      item.textContent = 'Workshop materials';
+      el.append(item);
+    });
+    await expect(sections.nth(1)).toBeVisible();
+    await expect(sections.first()).toBeHidden();
+    await expect(sections.last()).toBeHidden();
+  });
+});
+
 for (const [course, days, groups, modules, questions] of [
   ['coding', '2 days', 6, 8, 9],
   ['agents', '1 day', 2, 2, 2],

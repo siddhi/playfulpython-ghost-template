@@ -26,7 +26,8 @@
             {{else}}
               {{#match @index 6}}{{> "course-instructor"}}{{/match}}
               {{!-- Older HTML cards already supply their own outcomes anchor. --}}
-              <section class="course-block"
+              {{!-- Preserve the divider positions for feedback, inclusions and workshop previews. --}}
+              <section class="course-block{{#match @index ">=" 6}}{{#match @index "<" 9}} course-optional{{/match}}{{/match}}"
                 {{#match @index 2}}{{#match this "~" 'id="outcomes"'}}{{else}}id="outcomes"{{/match}}{{/match}}
                 {{#match @index 4}}id="curriculum"{{/match}}
                 {{#match @index 9}}id="faqs"{{/match}}>
